@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1760" width="1440" height="1760">
+  <defs>
+    <style>
+      .display { font-family: 'Inter Tight', 'Inter', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="1760" fill="#F6F4EF"/>
+
+  <!-- TOP NAV -->
+  <rect x="0" y="0" width="1440" height="60" fill="#F6F4EF"/>
+  <line x1="0" y1="60" x2="1440" y2="60" stroke="#111113" stroke-width="1.2"/>
+  <g transform="translate(160, 0)">
+    <g transform="translate(0, 16)">
+      <rect x="0" y="0" width="28" height="28" rx="4" fill="#E03E1A"/>
+      <text class="mono" x="14" y="19" text-anchor="middle" fill="#F6F4EF" font-size="12" font-weight="800">JR</text>
+      <text class="mono" x="40" y="19" fill="#6E6D68" font-size="12">INDEX  /</text>
+      <text class="display" x="108" y="19" fill="#111113" font-size="15" font-weight="800">RINOVA PLAYGROUND</text>
+    </g>
+    <g transform="translate(932, 17)">
+      <rect x="0" y="0" width="82" height="26" rx="3" fill="#FFFFFF" stroke="#111113"/>
+      <rect x="2" y="2" width="38" height="22" rx="2" fill="#111113"/>
+      <text class="mono" x="21" y="17" text-anchor="middle" fill="#F6F4EF" font-size="10.5" font-weight="700">中</text>
+      <text class="mono" x="61" y="17" text-anchor="middle" fill="#4A4A52" font-size="10.5">EN</text>
+      <rect x="96" y="0" width="92" height="26" rx="3" fill="#FFFFFF" stroke="#111113"/>
+      <text class="mono" x="142" y="17" text-anchor="middle" fill="#111113" font-size="10.5" font-weight="600">← INDEX</text>
+    </g>
+  </g>
+
+  <!-- SPEC SHEET HEADER -->
+  <g transform="translate(160, 96)">
+    <!-- Industrial Spec Strip -->
+    <rect x="0" y="0" width="1120" height="36" fill="#111113"/>
+    <text class="mono" x="16" y="22" fill="#E03E1A" font-size="11" font-weight="700">SPEC SHEET // JR-01</text>
+    <text class="mono" x="220" y="22" fill="#F6F4EF" font-size="11">CATEGORY: RINOVA TOOLCHAIN</text>
+    <text class="mono" x="1104" y="22" text-anchor="end" fill="#86EFAC" font-size="11">● STATUS: ACTIVE · NPM 0.1.5</text>
+
+    <!-- Left: Title + Hardware Nameplate Parameter Table -->
+    <text class="display" x="0" y="104" fill="#111113" font-size="56" font-weight="800" letter-spacing="-2">RINOVA PLAYGROUND</text>
+    <text class="sans" x="0" y="144" fill="#4A4A52" font-size="16">面向 Vue 3 的「文件即场景」组件演示框架：放一个 .vue 文件，</text>
+    <text class="sans" x="0" y="168" fill="#4A4A52" font-size="16">自动生成侧栏导航、源码高亮、I/O 面板与 API 契约表。</text>
+
+    <!-- 4-Cell Spec Parameter Plate -->
+    <g transform="translate(0, 198)">
+      <rect x="0" y="0" width="580" height="122" rx="4" fill="#FFFFFF" stroke="#111113"/>
+      <line x1="290" y1="0" x2="290" y2="122" stroke="#D6D2C9"/>
+      <line x1="0" y1="61" x2="580" y2="61" stroke="#D6D2C9"/>
+      <text class="mono" x="16" y="24" fill="#6E6D68" font-size="10">VERSION</text>
+      <text class="mono" x="16" y="46" fill="#111113" font-size="13.5" font-weight="700">npm 0.1.5 (0.3 dev)</text>
+      <text class="mono" x="306" y="24" fill="#6E6D68" font-size="10">RUNTIME</text>
+      <text class="mono" x="306" y="46" fill="#111113" font-size="13.5" font-weight="700">Vue 3 + Vite 8</text>
+      <text class="mono" x="16" y="84" fill="#6E6D68" font-size="10">LICENSE</text>
+      <text class="mono" x="16" y="106" fill="#111113" font-size="13.5" font-weight="700">MIT Open Source</text>
+      <text class="mono" x="306" y="84" fill="#6E6D68" font-size="10">REPOSITORY</text>
+      <text class="mono" x="306" y="106" fill="#1D4ED8" font-size="13" font-weight="600">jove-rina/rinova ↗</text>
+    </g>
+
+    <!-- Right: Inverted Carbon Terminal (High Visual Anchor) -->
+    <g transform="translate(616, 62)">
+      <rect x="0" y="0" width="504" height="258" rx="4" fill="#111113"/>
+      <line x1="0" y1="44" x2="504" y2="44" stroke="#2A2A32"/>
+      <rect x="16" y="18" width="8" height="8" fill="#E03E1A"/>
+      <text class="mono" x="32" y="26" fill="#F6F4EF" font-size="11" font-weight="600">INSTALL // PNPM CLI</text>
+      <rect x="424" y="12" width="64" height="22" rx="2" fill="#E03E1A"/>
+      <text class="mono" x="456" y="27" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">COPY</text>
+
+      <text class="mono" x="20" y="80" fill="#71717A" font-size="12"># 1. Add dev dependency</text>
+      <text class="mono" x="20" y="106" fill="#E03E1A" font-size="13" font-weight="700">$</text>
+      <text class="mono" x="36" y="106" fill="#F6F4EF" font-size="13">pnpm add -D</text>
+      <text class="mono" x="132" y="106" fill="#93C5FD" font-size="13">@rinova/playground</text>
+
+      <text class="mono" x="20" y="148" fill="#71717A" font-size="12"># 2. Launch scene workbench</text>
+      <text class="mono" x="20" y="174" fill="#E03E1A" font-size="13" font-weight="700">$</text>
+      <text class="mono" x="36" y="174" fill="#F6F4EF" font-size="13">pnpm rinova-playground dev</text>
+
+      <line x1="20" y1="204" x2="484" y2="204" stroke="#2A2A32"/>
+      <text class="mono" x="20" y="232" fill="#86EFAC" font-size="11.5">✓ 12 .vue scenes mounted in 184ms</text>
+    </g>
+  </g>
+
+  <!-- 01 / INTERFACE PLATE (Architectural Print Frame) -->
+  <g transform="translate(160, 464)">
+    <text class="mono" x="0" y="12" fill="#E03E1A" font-size="11" font-weight="700" letter-spacing="1.8">01 / INTERFACE PLATE</text>
+    <rect x="0" y="26" width="1120" height="380" rx="4" fill="#FFFFFF" stroke="#111113" stroke-width="1.2"/>
+    <rect x="20" y="46" width="1080" height="300" rx="2" fill="#F6F4EF" stroke="#D6D2C9"/>
+    <line x1="240" y1="46" x2="240" y2="346" stroke="#D6D2C9"/>
+    <line x1="760" y1="46" x2="760" y2="346" stroke="#D6D2C9"/>
+
+    <text class="mono" x="38" y="80" fill="#6E6D68" font-size="10.5">SCENES</text>
+    <rect x="36" y="96" width="184" height="28" rx="2" fill="#111113"/>
+    <text class="mono" x="48" y="114" fill="#F6F4EF" font-size="11">DataTable.demo.vue</text>
+    <text class="mono" x="48" y="148" fill="#4A4A52" font-size="11">CommandBar.demo.vue</text>
+    <text class="mono" x="48" y="176" fill="#4A4A52" font-size="11">SplitPane.demo.vue</text>
+
+    <text class="mono" x="264" y="80" fill="#6E6D68" font-size="10.5">API CONTRACT TABLE (AUTO-GENERATED)</text>
+    <rect x="264" y="96" width="472" height="224" fill="#FFFFFF" stroke="#111113"/>
+    <line x1="264" y1="132" x2="736" y2="132" stroke="#111113"/>
+    <text class="mono" x="282" y="118" fill="#111113" font-size="10.5" font-weight="700">PROP</text>
+    <text class="mono" x="420" y="118" fill="#111113" font-size="10.5" font-weight="700">TYPE</text>
+    <text class="mono" x="600" y="118" fill="#111113" font-size="10.5" font-weight="700">DEFAULT</text>
+    <text class="mono" x="282" y="164" fill="#111113" font-size="11">columns</text>
+    <text class="mono" x="420" y="164" fill="#1D4ED8" font-size="11">ColumnDef[]</text>
+    <text class="mono" x="600" y="164" fill="#6E6D68" font-size="11">required</text>
+    <line x1="280" y1="184" x2="720" y2="184" stroke="#EAE7E0"/>
+    <text class="mono" x="282" y="212" fill="#111113" font-size="11">density</text>
+    <text class="mono" x="420" y="212" fill="#E03E1A" font-size="11">'compact' | 'std'</text>
+    <text class="mono" x="600" y="212" fill="#6E6D68" font-size="11">'compact'</text>
+
+    <text class="mono" x="784" y="80" fill="#E03E1A" font-size="10.5" font-weight="700">SOURCE VIEW</text>
+    <text class="mono" x="784" y="116" fill="#6E6D68" font-size="11">&lt;script setup lang="ts"&gt;</text>
+    <text class="mono" x="784" y="140" fill="#1D4ED8" font-size="11">const density = ref('compact')</text>
+    <text class="mono" x="784" y="164" fill="#6E6D68" font-size="11">&lt;/script&gt;</text>
+    <text class="mono" x="784" y="200" fill="#111113" font-size="11" font-weight="600">&lt;DataTable :density="density" /&gt;</text>
+
+    <text class="mono" x="20" y="382" fill="#4A4A52" font-size="11">PLATE 01 — LIVE WORKBENCH, API CONTRACT &amp; SHIKI SOURCE PANEL</text>
+    <text class="mono" x="1100" y="382" text-anchor="end" fill="#6E6D68" font-size="11">SCALE 1:1</text>
+  </g>
+
+  <!-- 02 / CAPABILITIES GRID -->
+  <g transform="translate(160, 922)">
+    <text class="mono" x="0" y="12" fill="#E03E1A" font-size="11" font-weight="700" letter-spacing="1.8">02 / TECHNICAL CAPABILITIES</text>
+    <rect x="0" y="28" width="1120" height="256" rx="4" fill="#FFFFFF" stroke="#111113" stroke-width="1.2"/>
+    <line x1="373" y1="28" x2="373" y2="284" stroke="#111113"/>
+    <line x1="746" y1="28" x2="746" y2="284" stroke="#111113"/>
+    <line x1="0" y1="156" x2="1120" y2="156" stroke="#111113"/>
+
+    <g transform="translate(24, 62)">
+      <text class="mono" x="0" y="0" fill="#E03E1A" font-size="11" font-weight="700">01 // FILE-AS-SCENE</text>
+      <text class="sans" x="0" y="30" fill="#111113" font-size="15" font-weight="700">零样板自动发现</text>
+      <text class="sans" x="0" y="54" fill="#4A4A52" font-size="13">放入 .vue 文件即可生成完整演示页。</text>
+    </g>
+    <g transform="translate(397, 62)">
+      <text class="mono" x="0" y="0" fill="#E03E1A" font-size="11" font-weight="700">02 // API CONTRACT</text>
+      <text class="sans" x="0" y="30" fill="#111113" font-size="15" font-weight="700">类型契约自动提取</text>
+      <text class="sans" x="0" y="54" fill="#4A4A52" font-size="13">自动解析 Props / Events / Slots / Types。</text>
+    </g>
+    <g transform="translate(770, 62)">
+      <text class="mono" x="0" y="0" fill="#E03E1A" font-size="11" font-weight="700">03 // SHIKI SOURCE</text>
+      <text class="sans" x="0" y="30" fill="#111113" font-size="15" font-weight="700">构建期语法高亮</text>
+      <text class="sans" x="0" y="54" fill="#4A4A52" font-size="13">支持源码一键复制与视口宽度切换。</text>
+    </g>
+    <g transform="translate(24, 190)">
+      <text class="mono" x="0" y="0" fill="#E03E1A" font-size="11" font-weight="700">04 // MARKDOWN</text>
+      <text class="sans" x="0" y="30" fill="#111113" font-size="15" font-weight="700">文档与场景混排</text>
+      <text class="sans" x="0" y="54" fill="#4A4A52" font-size="13">原生支持 Markdown 页面与统一侧栏。</text>
+    </g>
+    <g transform="translate(397, 190)">
+      <text class="mono" x="0" y="0" fill="#E03E1A" font-size="11" font-weight="700">05 // AGENT MANIFEST</text>
+      <text class="sans" x="0" y="30" fill="#111113" font-size="15" font-weight="700">面向 AI 可读清单</text>
+      <text class="sans" x="0" y="54" fill="#4A4A52" font-size="13">输出结构化契约供 Agent 准确调用。</text>
+    </g>
+    <g transform="translate(770, 190)">
+      <text class="mono" x="0" y="0" fill="#E03E1A" font-size="11" font-weight="700">06 // VITE 8 NATIVE</text>
+      <text class="sans" x="0" y="30" fill="#111113" font-size="15" font-weight="700">复用原生配置</text>
+      <text class="sans" x="0" y="54" fill="#4A4A52" font-size="13">毫秒级 HMR，不引入独立打包管线。</text>
+    </g>
+  </g>
+
+  <!-- 03 / PROBLEM VS SOLUTION + PREV/NEXT -->
+  <g transform="translate(160, 1264)">
+    <text class="mono" x="0" y="12" fill="#E03E1A" font-size="11" font-weight="700" letter-spacing="1.8">03 / ARCHITECTURE RATIONALE</text>
+
+    <rect x="0" y="28" width="548" height="170" rx="4" fill="#FFFFFF" stroke="#111113"/>
+    <rect x="20" y="48" width="84" height="22" rx="2" fill="#E03E1A"/>
+    <text class="mono" x="62" y="63" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">PROBLEM</text>
+    <text class="display" x="20" y="106" fill="#111113" font-size="19" font-weight="800">传统组件文档配置重、容易过期</text>
+    <text class="sans" x="20" y="136" fill="#4A4A52" font-size="13.5">独立维护 Storybook 配置与手写 Props 表格，在迭代中极易与源码脱节。</text>
+
+    <rect x="572" y="28" width="548" height="170" rx="4" fill="#FFFFFF" stroke="#111113"/>
+    <rect x="592" y="48" width="90" height="22" rx="2" fill="#15803D"/>
+    <text class="mono" x="637" y="63" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">SOLUTION</text>
+    <text class="display" x="592" y="106" fill="#111113" font-size="19" font-weight="800">以 .vue 场景文件为单一真相源</text>
+    <text class="sans" x="592" y="136" fill="#4A4A52" font-size="13.5">构建期自动扫描并提取类型契约，演示、源码与 Agent 清单始终 100% 同步。</text>
+  </g>
+
+  <g transform="translate(160, 1528)">
+    <line x1="0" y1="0" x2="1120" y2="0" stroke="#111113" stroke-width="1.2"/>
+    <rect x="0" y="28" width="548" height="92" rx="4" fill="#FFFFFF" stroke="#111113"/>
+    <text class="mono" x="24" y="60" fill="#6E6D68" font-size="11">← PREVIOUS SPEC (JR-07)</text>
+    <text class="display" x="24" y="92" fill="#111113" font-size="20" font-weight="800">Axure Utilities</text>
+
+    <rect x="572" y="28" width="548" height="92" rx="4" fill="#111113"/>
+    <text class="mono" x="1096" y="60" text-anchor="end" fill="#E03E1A" font-size="11" font-weight="700">NEXT SPEC (JR-02) →</text>
+    <text class="display" x="1096" y="92" text-anchor="end" fill="#F6F4EF" font-size="20" font-weight="800">Rinova Devtools</text>
+  </g>
+</svg>

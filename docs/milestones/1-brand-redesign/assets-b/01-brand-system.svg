@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" width="1440" height="980">
+  <defs>
+    <style>
+      .display { font-family: 'Inter Tight', 'Inter', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <!-- Warm Alabaster Paper Canvas -->
+  <rect width="1440" height="980" fill="#F6F4EF"/>
+
+  <!-- Top Press Header -->
+  <g transform="translate(64, 42)">
+    <text class="mono" x="0" y="14" fill="#E03E1A" font-size="11" font-weight="600" letter-spacing="2">PROPOSAL B · SWISS DAYLIGHT PRESS · DESIGN SYSTEM</text>
+    <text class="display" x="0" y="60" fill="#111113" font-size="40" font-weight="800" letter-spacing="-1.6">JOVE RINA — DAYLIGHT SYSTEM.</text>
+    <text class="mono" x="1312" y="14" text-anchor="end" fill="#6E6D68" font-size="11" letter-spacing="1.2">SPEC BOARD B-01 / 04 · 1440 × 980</text>
+    <text class="sans" x="1312" y="54" text-anchor="end" fill="#4A4A52" font-size="13">瑞士白昼印务 · 模数印章、纸墨朱红色系、粗黑出版排版与工业组件</text>
+  </g>
+  <line x1="64" y1="120" x2="1376" y2="120" stroke="#111113" stroke-width="1.5"/>
+
+  <!-- SECTION 01: BRAND SEAL (Top Left) -->
+  <g transform="translate(64, 148)">
+    <text class="mono" x="0" y="12" fill="#111113" font-size="11" font-weight="700" letter-spacing="1.6">01 / BRAND SEAL — JR MODULAR STAMP</text>
+
+    <!-- Primary Seal Card -->
+    <rect x="0" y="28" width="410" height="294" rx="4" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+    <!-- Modular Grid Background -->
+    <g transform="translate(115, 56)" opacity="0.22">
+      <rect x="0" y="0" width="180" height="180" fill="none" stroke="#111113" stroke-width="0.75"/>
+      <line x1="45" y1="0" x2="45" y2="180" stroke="#111113" stroke-width="0.75"/>
+      <line x1="90" y1="0" x2="90" y2="180" stroke="#111113" stroke-width="0.75"/>
+      <line x1="135" y1="0" x2="135" y2="180" stroke="#111113" stroke-width="0.75"/>
+      <line x1="0" y1="45" x2="180" y2="45" stroke="#111113" stroke-width="0.75"/>
+      <line x1="0" y1="90" x2="180" y2="90" stroke="#111113" stroke-width="0.75"/>
+      <line x1="0" y1="135" x2="180" y2="135" stroke="#111113" stroke-width="0.75"/>
+    </g>
+
+    <!-- Large JR Vermilion Seal -->
+    <g transform="translate(141, 82)">
+      <rect x="0" y="0" width="128" height="128" rx="10" fill="#E03E1A"/>
+      <!-- Negative-space J + R Geometric Bars -->
+      <path d="M 32 30 H 54 V 78 C 54 90 45 98 32 98 H 24 V 82 H 32 C 36 82 38 79 38 74 V 30 Z" fill="#F6F4EF"/>
+      <path d="M 66 30 H 92 C 102 30 108 37 108 47 C 108 55 103 61 95 63 L 109 98 H 91 L 79 66 H 82 V 98 H 66 V 30 Z M 82 44 V 54 H 88 C 91 54 93 52 93 49 C 93 46 91 44 88 44 H 82 Z" fill="#F6F4EF"/>
+      <!-- Corner calibration square -->
+      <rect x="24" y="30" width="10" height="10" fill="#111113"/>
+    </g>
+
+    <line x1="0" y1="286" x2="410" y2="286" stroke="#D6D2C9"/>
+    <text class="mono" x="16" y="309" fill="#4A4A52" font-size="10.5">4PX MODULE GRID · INDUSTRIAL SEAL</text>
+    <text class="mono" x="394" y="309" text-anchor="end" fill="#E03E1A" font-size="10.5" font-weight="600">MIN 16PX</text>
+
+    <!-- Lockup Variants -->
+    <rect x="0" y="338" width="200" height="72" rx="4" fill="#FFFFFF" stroke="#111113"/>
+    <g transform="translate(18, 360)">
+      <rect x="0" y="0" width="28" height="28" rx="4" fill="#E03E1A"/>
+      <text class="mono" x="14" y="19" text-anchor="middle" fill="#F6F4EF" font-size="13" font-weight="800">JR</text>
+      <text class="display" x="40" y="20" fill="#111113" font-size="16" font-weight="800" letter-spacing="-0.4">JOVE RINA</text>
+    </g>
+
+    <rect x="210" y="338" width="200" height="72" rx="4" fill="#111113"/>
+    <g transform="translate(228, 360)">
+      <rect x="0" y="0" width="28" height="28" rx="4" fill="#E03E1A"/>
+      <text class="mono" x="14" y="19" text-anchor="middle" fill="#F6F4EF" font-size="13" font-weight="800">JR</text>
+      <text class="display" x="40" y="20" fill="#F6F4EF" font-size="16" font-weight="800" letter-spacing="-0.4">JOVE RINA</text>
+    </g>
+  </g>
+
+  <!-- SECTION 02: COLOR SYSTEM (Top Right) -->
+  <g transform="translate(506, 148)">
+    <text class="mono" x="0" y="12" fill="#111113" font-size="11" font-weight="700" letter-spacing="1.6">02 / PAPER, INK &amp; VERMILION PALETTE (WCAG AUDITED)</text>
+
+    <!-- Row 1: Paper & Neutrals -->
+    <g transform="translate(0, 28)">
+      <rect x="0" y="0" width="206" height="114" rx="4" fill="#F6F4EF" stroke="#111113"/>
+      <text class="mono" x="14" y="24" fill="#6E6D68" font-size="10">--bg-paper</text>
+      <text class="display" x="14" y="74" fill="#111113" font-size="15" font-weight="700">Alabaster Paper</text>
+      <text class="mono" x="14" y="96" fill="#4A4A52" font-size="11">#F6F4EF · CANVAS</text>
+
+      <rect x="220" y="0" width="206" height="114" rx="4" fill="#FFFFFF" stroke="#111113"/>
+      <text class="mono" x="234" y="24" fill="#6E6D68" font-size="10">--bg-sheet</text>
+      <text class="display" x="234" y="74" fill="#111113" font-size="15" font-weight="700">Pure Sheet</text>
+      <text class="mono" x="234" y="96" fill="#4A4A52" font-size="11">#FFFFFF · SURFACE</text>
+
+      <rect x="440" y="0" width="206" height="114" rx="4" fill="#EAE7E0" stroke="#111113"/>
+      <text class="mono" x="454" y="24" fill="#6E6D68" font-size="10">--bg-grid</text>
+      <text class="display" x="454" y="74" fill="#111113" font-size="15" font-weight="700">Stone Tone</text>
+      <text class="mono" x="454" y="96" fill="#4A4A52" font-size="11">#EAE7E0 · SUBTLE</text>
+
+      <rect x="660" y="0" width="210" height="114" rx="4" fill="#111113"/>
+      <text class="mono" x="674" y="24" fill="#A1A1AA" font-size="10">--text-ink / --bg-ink</text>
+      <text class="display" x="674" y="74" fill="#F6F4EF" font-size="15" font-weight="700">Carbon Ink</text>
+      <text class="mono" x="674" y="96" fill="#A1A1AA" font-size="11">#111113 · 17.1:1 AAA</text>
+    </g>
+
+    <!-- Row 2: Accents & Signals -->
+    <g transform="translate(0, 156)">
+      <rect x="0" y="0" width="286" height="122" rx="4" fill="#E03E1A"/>
+      <text class="mono" x="16" y="24" fill="#F6F4EF" font-size="10" font-weight="600">--brand-vermilion · PRIMARY</text>
+      <text class="display" x="16" y="78" fill="#FFFFFF" font-size="20" font-weight="800">Signal Vermilion</text>
+      <text class="mono" x="16" y="102" fill="#FDE7E1" font-size="11">#E03E1A · 4.6:1 AA</text>
+
+      <rect x="300" y="0" width="182" height="122" rx="4" fill="#FFFFFF" stroke="#111113"/>
+      <rect x="314" y="14" width="154" height="36" rx="2" fill="#1D4ED8"/>
+      <text class="display" x="314" y="78" fill="#111113" font-size="14" font-weight="700">Blueprint Cobalt</text>
+      <text class="mono" x="314" y="100" fill="#1D4ED8" font-size="11">#1D4ED8 · 6.1:1</text>
+
+      <rect x="496" y="0" width="180" height="122" rx="4" fill="#FFFFFF" stroke="#111113"/>
+      <rect x="510" y="14" width="152" height="36" rx="2" fill="#15803D"/>
+      <text class="display" x="510" y="78" fill="#111113" font-size="14" font-weight="700">Signal Forest</text>
+      <text class="mono" x="510" y="100" fill="#15803D" font-size="11">#15803D · 4.7:1</text>
+
+      <rect x="690" y="0" width="180" height="122" rx="4" fill="#FFFFFF" stroke="#111113"/>
+      <text class="sans" x="706" y="34" fill="#111113" font-size="13" font-weight="700">#111113 · 17.1:1</text>
+      <text class="sans" x="706" y="64" fill="#4A4A52" font-size="13" font-weight="500">#4A4A52 · 8.1:1</text>
+      <text class="sans" x="706" y="94" fill="#6E6D68" font-size="13">#6E6D68 · 4.8:1 AA</text>
+    </g>
+
+    <!-- Rule Strip -->
+    <g transform="translate(0, 294)">
+      <rect x="0" y="0" width="870" height="116" rx="4" fill="#FFFFFF" stroke="#111113"/>
+      <text class="mono" x="18" y="26" fill="#111113" font-size="11" font-weight="700" letter-spacing="1.2">SWISS SURFACE RULE · ZERO BLUR SHADOWS · 1PX SOLID INK BORDERS</text>
+      <rect x="18" y="44" width="620" height="22" fill="#F6F4EF" stroke="#111113"/>
+      <rect x="644" y="44" width="154" height="22" fill="#111113"/>
+      <rect x="804" y="44" width="38" height="22" fill="#E03E1A"/>
+      <rect x="846" y="44" width="10" height="22" fill="#1D4ED8"/>
+      <text class="sans" x="18" y="92" fill="#4A4A52" font-size="12">彻底放弃模糊光晕与渐变玻璃；用实心 1px 炭黑框线、精准留白与高对比印刷油墨感建立高级调性。</text>
+    </g>
+  </g>
+
+  <line x1="64" y1="590" x2="1376" y2="590" stroke="#111113" stroke-width="1.5"/>
+
+  <!-- SECTION 03: TYPOGRAPHY (Bottom Left) -->
+  <g transform="translate(64, 618)">
+    <text class="mono" x="0" y="12" fill="#111113" font-size="11" font-weight="700" letter-spacing="1.6">03 / TYPOGRAPHY — NEO-GROTESQUE HEAVY × INDUSTRIAL MONO</text>
+
+    <rect x="0" y="28" width="640" height="296" rx="4" fill="#FFFFFF" stroke="#111113"/>
+
+    <text class="mono" x="24" y="56" fill="#6E6D68" font-size="10">DISPLAY · 68–92PX · INTER TIGHT 800 · TIGHT TRACKING -0.04EM</text>
+    <text class="display" x="24" y="114" fill="#111113" font-size="48" font-weight="800" letter-spacing="-2.2">BUILT TO STAY</text>
+    <text class="display" x="348" y="114" fill="#E03E1A" font-size="48" font-weight="800" letter-spacing="-2.2">INVISIBLE.</text>
+
+    <line x1="24" y1="136" x2="616" y2="136" stroke="#D6D2C9"/>
+
+    <text class="mono" x="24" y="160" fill="#6E6D68" font-size="10">CATALOGUE INDEX HEADING · 32PX · WEIGHT 700</text>
+    <text class="display" x="24" y="196" fill="#111113" font-size="26" font-weight="700" letter-spacing="-0.8">01 — 开源工具目录 / OPEN SOURCE INDEX</text>
+
+    <line x1="24" y1="216" x2="616" y2="216" stroke="#D6D2C9"/>
+
+    <text class="mono" x="24" y="240" fill="#6E6D68" font-size="10">BODY 15PX + TECHNICAL SPEC MONO 12PX</text>
+    <text class="sans" x="24" y="266" fill="#4A4A52" font-size="14">从 AI Agent 技能、IDE 插件到前端工具链与桌面应用——每一行代码都经跨模型审查与实机验证。</text>
+    <text class="mono" x="24" y="298" fill="#1D4ED8" font-size="12">SPEC JR-01 · npm 0.1.5 · gzip 30.5KB · ISSUE 2026.12 · MIT</text>
+  </g>
+
+  <!-- SECTION 04: INDUSTRIAL COMPONENTS (Bottom Right) -->
+  <g transform="translate(736, 618)">
+    <text class="mono" x="0" y="12" fill="#111113" font-size="11" font-weight="700" letter-spacing="1.6">04 / INDUSTRIAL PRESS COMPONENTS</text>
+
+    <rect x="0" y="28" width="640" height="296" rx="4" fill="#FFFFFF" stroke="#111113"/>
+
+    <!-- Row 1: Buttons & Lang Switch -->
+    <g transform="translate(24, 52)">
+      <text class="mono" x="0" y="0" fill="#6E6D68" font-size="10">CARBON INK CTA / RULED SECONDARY / FLAT LANG SWITCH</text>
+
+      <rect x="0" y="14" width="182" height="42" rx="4" fill="#111113"/>
+      <text class="mono" x="91" y="40" text-anchor="middle" fill="#F6F4EF" font-size="12.5" font-weight="600">EXPLORE INDEX →</text>
+
+      <rect x="196" y="14" width="154" height="42" rx="4" fill="#FFFFFF" stroke="#111113" stroke-width="1.2"/>
+      <text class="mono" x="273" y="40" text-anchor="middle" fill="#111113" font-size="12.5" font-weight="600">GITHUB ORG ↗</text>
+
+      <!-- Minimalist Press Language Toggle -->
+      <rect x="478" y="18" width="114" height="34" rx="4" fill="#F6F4EF" stroke="#111113"/>
+      <rect x="481" y="21" width="52" height="28" rx="2" fill="#111113"/>
+      <text class="mono" x="507" y="39" text-anchor="middle" fill="#F6F4EF" font-size="11" font-weight="700">中文</text>
+      <text class="mono" x="562" y="39" text-anchor="middle" fill="#4A4A52" font-size="11" font-weight="600">EN</text>
+    </g>
+
+    <!-- Row 2: Stamps & Tags -->
+    <g transform="translate(24, 134)">
+      <text class="mono" x="0" y="0" fill="#6E6D68" font-size="10">DATE STAMPS &amp; SPEC BADGES</text>
+
+      <rect x="0" y="14" width="90" height="26" rx="2" fill="#E03E1A"/>
+      <text class="mono" x="45" y="31" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">2026.11</text>
+
+      <rect x="102" y="14" width="102" height="26" rx="2" fill="#111113"/>
+      <text class="mono" x="153" y="31" text-anchor="middle" fill="#F6F4EF" font-size="11">SPEC JR-01</text>
+
+      <rect x="216" y="14" width="92" height="26" rx="2" fill="#EAE7E0" stroke="#D6D2C9"/>
+      <text class="mono" x="262" y="31" text-anchor="middle" fill="#111113" font-size="11">npm 0.1.5</text>
+
+      <rect x="320" y="14" width="122" height="26" rx="2" fill="#E8F5EC" stroke="#15803D"/>
+      <text class="mono" x="381" y="31" text-anchor="middle" fill="#15803D" font-size="11" font-weight="600">122 TESTS OK</text>
+    </g>
+
+    <!-- Row 3: High-Contrast Inverted Ink Terminal -->
+    <g transform="translate(24, 202)">
+      <text class="mono" x="0" y="0" fill="#6E6D68" font-size="10">INVERTED CARBON TERMINAL (HIGH VISUAL ANCHOR ON PAPER)</text>
+      <rect x="0" y="12" width="592" height="86" rx="4" fill="#111113"/>
+      <line x1="0" y1="42" x2="592" y2="42" stroke="#2A2A30"/>
+      <rect x="14" y="21" width="8" height="8" fill="#E03E1A"/>
+      <text class="mono" x="30" y="29" fill="#A1A1AA" font-size="10.5">TERMINAL // QUICK INSTALL</text>
+      <rect x="512" y="18" width="66" height="19" rx="2" fill="#E03E1A"/>
+      <text class="mono" x="545" y="31" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">COPY</text>
+      <text class="mono" x="16" y="74" fill="#E03E1A" font-size="13" font-weight="700">$</text>
+      <text class="mono" x="32" y="74" fill="#F6F4EF" font-size="13">pnpm add -D</text>
+      <text class="mono" x="128" y="74" fill="#93C5FD" font-size="13">@rinova/playground</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1520" width="390" height="1520">
+  <defs>
+    <style>
+      .display { font-family: 'Inter Tight', 'Inter', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="390" height="1520" fill="#F6F4EF"/>
+
+  <!-- MOBILE TOP NAV -->
+  <rect x="0" y="0" width="390" height="56" fill="#F6F4EF"/>
+  <line x1="0" y1="56" x2="390" y2="56" stroke="#111113" stroke-width="1.2"/>
+  <g transform="translate(20, 14)">
+    <rect x="0" y="0" width="26" height="26" rx="4" fill="#E03E1A"/>
+    <text class="mono" x="13" y="18" text-anchor="middle" fill="#F6F4EF" font-size="11" font-weight="800">JR</text>
+    <text class="display" x="34" y="19" fill="#111113" font-size="15" font-weight="800">JOVE RINA</text>
+  </g>
+  <g transform="translate(292, 15)">
+    <rect x="0" y="0" width="78" height="26" rx="3" fill="#FFFFFF" stroke="#111113"/>
+    <rect x="2" y="2" width="36" height="22" rx="2" fill="#111113"/>
+    <text class="mono" x="20" y="17" text-anchor="middle" fill="#F6F4EF" font-size="10" font-weight="700">中</text>
+    <text class="mono" x="58" y="17" text-anchor="middle" fill="#4A4A52" font-size="10">EN</text>
+  </g>
+
+  <!-- MOBILE HERO -->
+  <g transform="translate(20, 82)">
+    <rect x="0" y="0" width="8" height="8" fill="#E03E1A"/>
+    <text class="mono" x="16" y="8" fill="#111113" font-size="9.5" font-weight="700" letter-spacing="1.2">ISSUE 2026.12 · 07 RELEASES</text>
+
+    <text class="display" x="0" y="66" fill="#111113" font-size="44" font-weight="800" letter-spacing="-1.8">TOOLS BUILT</text>
+    <text class="display" x="0" y="114" fill="#111113" font-size="44" font-weight="800" letter-spacing="-1.8">INVISIBLE</text>
+    <text class="display" x="208" y="114" fill="#E03E1A" font-size="44" font-weight="800">.</text>
+
+    <text class="sans" x="0" y="148" fill="#4A4A52" font-size="14">好的工具应该让人感觉不到工具的存在。</text>
+    <text class="sans" x="0" y="170" fill="#4A4A52" font-size="14">AI 技能、IDE 插件与前端工具链全部开源。</text>
+
+    <!-- Compact Daylight Topographic Strip -->
+    <g transform="translate(0, 194)">
+      <rect x="0" y="0" width="350" height="86" rx="4" fill="#EAE7E0" stroke="#111113"/>
+      <path d="M 0 64 Q 90 36 180 54 T 350 38" fill="none" stroke="#111113" stroke-width="1.2"/>
+      <path d="M 0 50 Q 90 22 180 40 T 350 24" fill="none" stroke="#E03E1A" stroke-width="1.1" stroke-dasharray="4 3"/>
+      <circle cx="240" cy="36" r="3.5" fill="#E03E1A"/>
+      <text class="mono" x="10" y="18" fill="#4A4A52" font-size="9">FIG.01 · DAYLIGHT TOPOGRAPHY</text>
+    </g>
+
+    <!-- Full-width Industrial CTAs -->
+    <rect x="0" y="302" width="350" height="46" rx="4" fill="#111113"/>
+    <text class="mono" x="175" y="330" text-anchor="middle" fill="#F6F4EF" font-size="12.5" font-weight="700">BROWSE CATALOGUE ↓</text>
+    <rect x="0" y="358" width="350" height="44" rx="4" fill="#FFFFFF" stroke="#111113" stroke-width="1.2"/>
+    <text class="mono" x="175" y="385" text-anchor="middle" fill="#111113" font-size="12.5" font-weight="600">GITHUB ORG ↗</text>
+  </g>
+
+  <!-- MOBILE CATALOGUE INDEX -->
+  <g transform="translate(20, 524)">
+    <line x1="0" y1="0" x2="350" y2="0" stroke="#111113" stroke-width="1.5"/>
+    <text class="mono" x="0" y="28" fill="#E03E1A" font-size="10.5" font-weight="700" letter-spacing="1.6">01 / OPEN SOURCE INDEX</text>
+    <text class="display" x="0" y="60" fill="#111113" font-size="26" font-weight="800">CATALOGUE (07)</text>
+
+    <!-- Expanded Row 01 -->
+    <g transform="translate(0, 78)">
+      <rect x="0" y="0" width="350" height="236" rx="4" fill="#FFFFFF" stroke="#111113"/>
+      <rect x="0" y="0" width="4" height="236" fill="#E03E1A"/>
+      <text class="mono" x="16" y="28" fill="#E03E1A" font-size="11" font-weight="700">01 // RINOVA TOOLCHAIN</text>
+      <text class="display" x="16" y="58" fill="#111113" font-size="20" font-weight="800">Rinova Playground</text>
+      <text class="sans" x="16" y="84" fill="#4A4A52" font-size="13">Vue 3「文件即场景」组件演示框架，</text>
+      <text class="sans" x="16" y="104" fill="#4A4A52" font-size="13">自动生成侧栏、源码与 API 契约。</text>
+      <rect x="16" y="122" width="318" height="58" rx="3" fill="#111113"/>
+      <text class="mono" x="28" y="144" fill="#A1A1AA" font-size="9.5">QUICK INSTALL</text>
+      <text class="mono" x="28" y="166" fill="#E03E1A" font-size="11">$</text>
+      <text class="mono" x="42" y="166" fill="#F6F4EF" font-size="11">pnpm add -D @rinova/playground</text>
+      <text class="mono" x="16" y="212" fill="#1D4ED8" font-size="11" font-weight="600">OPEN SPEC SHEET ↗</text>
+      <text class="mono" x="334" y="212" text-anchor="end" fill="#6E6D68" font-size="11">npm 0.1.5</text>
+    </g>
+
+    <!-- Compact Index Rows 02-07 -->
+    <g transform="translate(0, 336)">
+      <line x1="0" y1="0" x2="350" y2="0" stroke="#111113"/>
+      <text class="mono" x="0" y="34" fill="#6E6D68" font-size="11">02</text>
+      <text class="display" x="32" y="34" fill="#111113" font-size="16" font-weight="700">Rinova Devtools</text>
+      <text class="mono" x="350" y="34" text-anchor="end" fill="#4A4A52" font-size="11">v0.1.0 ↗</text>
+      <line x1="0" y1="54" x2="350" y2="54" stroke="#D6D2C9"/>
+
+      <text class="mono" x="0" y="88" fill="#6E6D68" font-size="11">03</text>
+      <text class="display" x="32" y="88" fill="#111113" font-size="16" font-weight="700">Void Desktop</text>
+      <text class="mono" x="350" y="88" text-anchor="end" fill="#4A4A52" font-size="11">v0.4.0 ↗</text>
+      <line x1="0" y1="108" x2="350" y2="108" stroke="#D6D2C9"/>
+
+      <text class="mono" x="0" y="142" fill="#6E6D68" font-size="11">04</text>
+      <text class="display" x="32" y="142" fill="#111113" font-size="16" font-weight="700">Rina Hermes ACP</text>
+      <text class="mono" x="350" y="142" text-anchor="end" fill="#4A4A52" font-size="11">v0.3.2 ↗</text>
+      <line x1="0" y1="162" x2="350" y2="162" stroke="#D6D2C9"/>
+
+      <text class="mono" x="0" y="196" fill="#6E6D68" font-size="11">05</text>
+      <text class="display" x="32" y="196" fill="#111113" font-size="16" font-weight="700">WeChat Integration</text>
+      <text class="mono" x="350" y="196" text-anchor="end" fill="#4A4A52" font-size="11">v1.9.0 ↗</text>
+      <line x1="0" y1="216" x2="350" y2="216" stroke="#D6D2C9"/>
+
+      <text class="mono" x="0" y="250" fill="#6E6D68" font-size="11">06</text>
+      <text class="display" x="32" y="250" fill="#111113" font-size="16" font-weight="700">Windows Migration</text>
+      <text class="mono" x="350" y="250" text-anchor="end" fill="#4A4A52" font-size="11">v1.0.1 ↗</text>
+      <line x1="0" y1="270" x2="350" y2="270" stroke="#D6D2C9"/>
+
+      <text class="mono" x="0" y="304" fill="#6E6D68" font-size="11">07</text>
+      <text class="display" x="32" y="304" fill="#111113" font-size="16" font-weight="700">Axure Utilities</text>
+      <text class="mono" x="350" y="304" text-anchor="end" fill="#4A4A52" font-size="11">v2.0.0 ↗</text>
+      <line x1="0" y1="324" x2="350" y2="324" stroke="#111113" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <!-- MOBILE COLOPHON FOOTER -->
+  <g transform="translate(20, 1344)">
+    <rect x="0" y="0" width="350" height="140" rx="4" fill="#111113"/>
+    <rect x="20" y="24" width="24" height="24" rx="3" fill="#E03E1A"/>
+    <text class="mono" x="32" y="40" text-anchor="middle" fill="#F6F4EF" font-size="10" font-weight="800">JR</text>
+    <text class="display" x="54" y="42" fill="#F6F4EF" font-size="16" font-weight="800">JOVE RINA PRESS</text>
+    <text class="mono" x="20" y="82" fill="#A1A1AA" font-size="10.5">GitHub · jove-rina</text>
+    <text class="mono" x="20" y="106" fill="#71717A" font-size="10">MIT / CC0 · Static Build</text>
+  </g>
+</svg>

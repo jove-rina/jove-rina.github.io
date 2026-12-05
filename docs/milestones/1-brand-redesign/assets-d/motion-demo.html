@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jove Rina — Motion & Transition Demo (方案 D · Obsidian Atelier × Spatial Lab)</title>
+<style>
+  :root {
+    --bg-canvas: #09090b;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181d;
+    --bg-well: #0a0a0d;
+    --bg-overlay: rgba(9, 9, 11, 0.84);
+    --bg-amber-tint: #15120e;
+    --bg-amber-badge: #241c11;
+    --bg-teal-badge: #132422;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-amber: rgba(232, 168, 85, 0.45);
+    --border-amber-muted: #3d2e1a;
+    --border-teal: #1e4a44;
+
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --text-inverse: #09090b;
+
+    --brand-amber: #e8a855;
+    --brand-amber-bright: #f3c47d;
+    --brand-amber-deep: #d9943b;
+    --signal-teal: #5eead4;
+
+    --gradient-cta: linear-gradient(135deg, #f3c47d 0%, #d9943b 100%);
+    --gradient-rim: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.6) 50%, transparent 100%);
+
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    --radius-pill: 999px;
+
+    --font-display: 'Instrument Serif', 'Playfair Display', Georgia, 'Songti SC', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg-canvas); color: var(--text-primary); line-height: 1.65; overflow-x: hidden; min-height: 100vh; }
+
+  ::selection { background: rgba(232, 168, 85, 0.28); color: var(--text-primary); }
+  button, a { font-family: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+  /* Page Transition Curtain */
+  .transition-veil {
+    position: fixed; inset: 0; z-index: 500; pointer-events: none;
+    background: radial-gradient(70% 50% at 50% 45%, rgba(232, 168, 85, 0.08), rgba(9, 9, 11, 0.96) 72%);
+    opacity: 0; transform: scale(1.03);
+    transition: opacity 280ms var(--ease-out-expo), transform 360ms var(--ease-out-expo);
+  }
+  .transition-veil.active { opacity: 1; transform: scale(1); pointer-events: all; }
+  .transition-scanline {
+    position: fixed; top: 64px; left: 0; right: 0; height: 1.5px; z-index: 510;
+    background: var(--gradient-rim); transform: scaleX(0); opacity: 0; pointer-events: none;
+    transition: transform 420ms var(--ease-out-expo), opacity 300ms ease;
+  }
+  .transition-scanline.active { transform: scaleX(1); opacity: 1; }
+
+  /* Top Navigation */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 100;
+    background: var(--bg-overlay); backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    border-bottom: 1px solid var(--border-hairline); padding: 0 40px;
+    animation: navDrop 580ms var(--ease-out-expo) both;
+  }
+  @keyframes navDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  .nav-progress {
+    position: absolute; left: 0; bottom: -1px; height: 1.5px; width: 100%;
+    background: linear-gradient(90deg, rgba(232, 168, 85, 0.15), var(--brand-amber), var(--brand-amber-bright));
+    transform-origin: left center; transform: scaleX(0); pointer-events: none;
+  }
+  .nav-inner { max-width: 1240px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .nav-brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-link { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer; background: none; border: none; }
+  .brand-mark { width: 24px; height: 24px; transition: transform 420ms var(--ease-spring); }
+  .brand-link:hover .brand-mark { transform: rotate(45deg) scale(1.06); }
+  .nav-crumb { display: none; align-items: center; gap: 10px; font-size: 14px; color: var(--text-primary); font-weight: 600; }
+  .nav-crumb.visible { display: inline-flex; animation: fadeSlideIn 340ms var(--ease-out-expo) both; }
+  .nav-crumb .sep { color: var(--text-muted); font-family: var(--font-mono); font-weight: 400; }
+
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links.hidden { display: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-secondary); text-decoration: none; position: relative; padding: 6px 0; transition: color 180ms ease; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 50%; bottom: -4px; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--brand-amber); transform: translateX(-50%) scale(0); transition: transform 280ms var(--ease-spring);
+  }
+  .nav-links a.active::after { transform: translateX(-50%) scale(1); }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .pill-btn {
+    height: 32px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline); color: var(--text-secondary); font-family: var(--font-mono); font-size: 11px;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none;
+    transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+  }
+  .pill-btn:hover { border-color: var(--border-amber); color: var(--text-primary); background: var(--bg-subtle); }
+  .pill-btn.amber { color: var(--brand-amber); }
+
+  .lang-toggle {
+    position: relative; width: 84px; height: 32px; padding: 3px; border-radius: var(--radius-pill);
+    background: var(--bg-elevated); border: 1px solid var(--border-hairline); display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  }
+  .lang-thumb {
+    position: absolute; top: 3px; left: 3px; width: 38px; height: 24px; border-radius: var(--radius-pill);
+    background: #22222a; transition: transform 260ms var(--ease-spring); pointer-events: none;
+  }
+  .lang-toggle[data-active="en"] .lang-thumb { transform: translateX(38px); }
+  .lang-toggle button { position: relative; z-index: 1; height: 100%; border: none; background: transparent; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: color 180ms ease; }
+  .lang-toggle button[aria-pressed="true"] { color: var(--text-primary); }
+
+  .lang-switching [data-zh] { opacity: 0.35; filter: blur(2px); transform: translateY(2px); }
+  [data-zh] { transition: opacity 220ms ease, filter 220ms ease, transform 220ms var(--ease-out-expo); }
+
+  /* View Containers */
+  .view { display: none; opacity: 0; transform: translateY(10px) scale(0.992); transition: opacity 420ms var(--ease-out-expo), transform 480ms var(--ease-out-expo); }
+  .view.active { display: block; }
+  .view.shown { opacity: 1; transform: translateY(0) scale(1); }
+  .view.leaving { opacity: 0; transform: scale(0.975); filter: blur(4px); }
+
+  /* HERO */
+  .hero { position: relative; min-height: 100vh; padding: 112px 40px 0; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  #nebula-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .hero-veil {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.68) 38%, rgba(9, 9, 11, 0.12) 70%, transparent 100%),
+                linear-gradient(180deg, rgba(9, 9, 11, 0.45) 0%, transparent 24%, transparent 72%, #09090b 100%);
+  }
+  .container { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; }
+  .container-detail { max-width: 1160px; }
+
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(350px, 5fr); gap: 56px; align-items: center; padding: 36px 0 56px; }
+
+  .mask-line { display: block; overflow: hidden; padding-bottom: 4px; }
+  .mask-inner { display: inline-block; transform: translateY(112%); opacity: 0; transition: transform 760ms var(--ease-out-expo), opacity 520ms ease; }
+  .hero-ready .mask-inner { transform: translateY(0); opacity: 1; }
+  .hero-ready .delay-1 { transition-delay: 80ms; }
+  .hero-ready .delay-2 { transition-delay: 170ms; }
+  .hero-ready .delay-3 { transition-delay: 260ms; }
+  .hero-ready .delay-4 { transition-delay: 350ms; }
+
+  .fade-enter { opacity: 0; transform: translateY(14px); transition: opacity 560ms var(--ease-out-expo), transform 620ms var(--ease-out-expo); }
+  .hero-ready .fade-enter { opacity: 1; transform: translateY(0); }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 14px; border-radius: var(--radius-pill);
+    background: var(--bg-amber-tint); border: 1px solid var(--border-amber-muted); font-family: var(--font-mono);
+    font-size: 10.5px; letter-spacing: 0.14em; color: var(--brand-amber); margin-bottom: 24px;
+  }
+  .dot-amber { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-amber); }
+  .dot-teal { width: 6px; height: 6px; border-radius: 50%; background: var(--signal-teal); animation: pulseTeal 2.4s ease-out infinite; }
+  @keyframes pulseTeal {
+    0% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(94, 234, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0); }
+  }
+
+  .hero-title { font-size: clamp(48px, 5.4vw, 76px); font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; margin-bottom: 22px; }
+  .hero-title .italic-accent { font-family: var(--font-display); font-style: italic; font-weight: 400; color: var(--brand-amber); font-size: clamp(54px, 6vw, 84px); letter-spacing: -0.015em; }
+  .hero-lead { font-size: 17px; color: var(--text-secondary); max-width: 560px; line-height: 1.65; margin-bottom: 32px; }
+
+  .cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    position: relative; height: 46px; padding: 0 24px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; overflow: hidden;
+    will-change: transform; transition: transform 220ms var(--ease-out-expo), border-color 180ms ease, background 180ms ease, filter 180ms ease;
+  }
+  .btn-primary { background: var(--gradient-cta); color: var(--text-inverse); border: none; }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+    transform: translateX(-120%); transition: transform 640ms var(--ease-out-expo);
+  }
+  .btn-primary:hover::after { transform: translateX(120%); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: rgba(17, 17, 20, 0.85); border: 1px solid var(--border-strong); color: var(--text-primary); font-weight: 500; }
+  .btn-secondary:hover { border-color: var(--border-amber); background: var(--bg-subtle); }
+  .btn .arrow { display: inline-block; transition: transform 220ms var(--ease-spring); }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* 1px Optical Specular Border Card */
+  .specular-card {
+    position: relative; background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); overflow: hidden;
+    transition: border-color 220ms ease, background 220ms ease, transform 280ms var(--ease-out-expo);
+  }
+  .specular-card::before {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+    background: radial-gradient(280px circle at var(--mx, -200px) var(--my, -200px), rgba(232, 168, 85, 0.55), transparent 65%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 280ms ease; pointer-events: none;
+  }
+  .specular-card:hover::before { opacity: 1; }
+  .specular-card::after { content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 1px; background: var(--gradient-rim); opacity: 0.5; pointer-events: none; }
+
+  /* Hero Live Ledger */
+  .ledger { padding: 16px; background: rgba(17, 17, 20, 0.9); backdrop-filter: blur(16px); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48); }
+  .ledger-head { display: flex; align-items: center; gap: 8px; padding: 4px 8px 14px; border-bottom: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--text-secondary); }
+  .ledger-count { margin-left: auto; color: var(--brand-amber); }
+  .ledger-list { list-style: none; padding: 8px 0; display: flex; flex-direction: column; gap: 4px; }
+  .ledger-row {
+    width: 100%; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 12px; border-radius: 8px;
+    border: 1px solid transparent; background: transparent; text-align: left; cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease;
+  }
+  .ledger-row:hover, .ledger-row.featured { background: var(--bg-subtle); border-color: var(--border-hairline); }
+  .ledger-row:hover { border-color: var(--border-amber); }
+  .ledger-idx { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); width: 20px; }
+  .ledger-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .ledger-ver { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; padding: 2px 8px; border-radius: 5px; color: var(--text-secondary); }
+  .ledger-row.featured .ledger-ver, .ledger-row:hover .ledger-ver { background: var(--bg-amber-badge); border: 1px solid var(--border-amber-muted); color: var(--brand-amber); }
+  .ledger-arrow { font-size: 13px; color: var(--text-muted); transition: transform 220ms var(--ease-spring), color 180ms ease; }
+  .ledger-row:hover .ledger-arrow { color: var(--brand-amber); transform: translate(2px, -2px); }
+  .ledger-foot { padding: 12px 8px 2px; border-top: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
+
+  /* Metric Strip */
+  .metric-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); margin-top: 12px; }
+  .metric-cell { display: flex; align-items: center; gap: 14px; padding: 24px 20px; border-right: 1px solid var(--border-hairline); }
+  .metric-cell:last-child { border-right: none; }
+  .metric-num { font-family: var(--font-mono); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .metric-num.amber { color: var(--brand-amber); }
+  .metric-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .metric-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Sections & Reveal */
+  .section { padding: 96px 40px; }
+  .section-border { border-top: 1px solid var(--border-hairline); }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--brand-amber); text-transform: uppercase; margin-bottom: 10px; }
+  .section-title { font-size: clamp(28px, 2.8vw, 38px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
+  .section-hint { font-size: 14px; color: var(--text-secondary); }
+
+  .reveal { opacity: 0; transform: translateY(18px); filter: blur(3px); transition: opacity 560ms var(--ease-out-expo), transform 620ms var(--ease-out-expo), filter 560ms var(--ease-out-expo); }
+  .reveal.in { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+  /* Bento */
+  .bento-row-1 { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; margin-bottom: 20px; }
+  .bento-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .bento-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .project-card { display: flex; flex-direction: column; padding: 22px; text-decoration: none; cursor: pointer; text-align: left; }
+  .project-card:hover { background: #141418; transform: translateY(-2px); }
+  .schematic-box {
+    height: 162px; border-radius: var(--radius-md); background: var(--bg-well); border: 1px solid var(--border-hairline);
+    margin-bottom: 18px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  }
+  .sch-bar { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .sch-dot { width: 6px; height: 6px; border-radius: 50%; background: #2c2c34; }
+  .sch-tab-active { color: var(--brand-amber); margin-left: 10px; }
+  .sch-stage { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 10px; }
+  .sch-demo-btn { padding: 8px 16px; border-radius: var(--radius-pill); background: var(--gradient-cta); color: var(--text-inverse); font-size: 11px; font-weight: 600; transition: transform 320ms var(--ease-spring), box-shadow 320ms ease; }
+  .project-card:hover .sch-demo-btn { transform: scale(1.06); box-shadow: 0 8px 24px rgba(232, 168, 85, 0.25); }
+  .sch-props { font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); background: #111116; border: 1px solid var(--border-hairline); border-radius: 6px; padding: 8px 10px; line-height: 1.6; transition: border-color 240ms ease; }
+  .project-card:hover .sch-props { border-color: var(--border-amber-muted); }
+  .sch-props .hi { color: var(--brand-amber); }
+
+  .card-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .card-kicker.amber { color: var(--brand-amber); }
+  .card-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .card-title { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  .card-arrow { font-size: 16px; color: var(--text-muted); transition: transform 240ms var(--ease-spring), color 180ms ease; }
+  .project-card:hover .card-arrow { color: var(--brand-amber); transform: translate(3px, -3px); }
+  .card-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.65; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tag { font-family: var(--font-mono); font-size: 10.5px; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--bg-subtle); border: 1px solid var(--border-hairline); color: var(--text-secondary); }
+  .tag.amber { background: var(--bg-amber-badge); border-color: var(--border-amber-muted); color: var(--brand-amber); }
+
+  /* Updates & Focus */
+  .updates-table { border-top: 1px solid var(--border-hairline); }
+  .update-row { display: grid; grid-template-columns: 110px 250px 1fr 32px; gap: 20px; align-items: baseline; padding: 20px 8px; border-bottom: 1px solid var(--border-hairline); cursor: pointer; transition: background 180ms ease, padding-left 220ms var(--ease-out-expo); }
+  .update-row:hover { background: rgba(255, 255, 255, 0.02); padding-left: 16px; }
+  .update-date { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); }
+  .update-proj { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .update-text { font-size: 14px; color: var(--text-secondary); }
+  .update-go { text-align: right; color: var(--text-muted); transition: color 180ms ease, transform 220ms var(--ease-spring); }
+  .update-row:hover .update-go { color: var(--brand-amber); transform: translate(2px, -2px); }
+
+  .focus-matrix { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); overflow: hidden; }
+  .focus-cell { padding: 28px 24px; border-right: 1px solid var(--border-hairline); transition: background 200ms ease; }
+  .focus-cell:last-child { border-right: none; }
+  .focus-cell:hover { background: rgba(232, 168, 85, 0.03); }
+  .focus-num { font-family: var(--font-mono); font-size: 11px; color: var(--brand-amber); margin-bottom: 12px; }
+  .focus-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .focus-desc { font-size: 13px; color: var(--text-secondary); }
+
+  /* PROJECT DETAIL */
+  .detail-hero { padding: 116px 40px 56px; position: relative; }
+  .detail-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 42% at 62% 16%, rgba(232, 168, 85, 0.14), transparent 70%); }
+  .detail-hero-grid { display: grid; grid-template-columns: minmax(0, 6.2fr) minmax(380px, 5.8fr); gap: 40px; align-items: start; }
+  .detail-h1 { font-size: clamp(36px, 4vw, 54px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 14px; }
+  .detail-sub { font-size: 16px; color: var(--text-secondary); margin-bottom: 28px; max-width: 540px; }
+
+  .install-box { background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); overflow: hidden; }
+  .install-bar { height: 44px; padding: 0 12px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; }
+  .pm-tabs { position: relative; display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius-pill); background: var(--bg-canvas); border: 1px solid var(--border-hairline); }
+  .pm-pill { position: absolute; top: 3px; left: 3px; height: 24px; width: 56px; border-radius: var(--radius-pill); background: var(--bg-amber-badge); border: 1px solid var(--border-amber-muted); transition: transform 280ms var(--ease-spring); pointer-events: none; }
+  .pm-tab { position: relative; z-index: 1; width: 56px; height: 24px; border: none; background: transparent; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: color 180ms ease; }
+  .pm-tab.active { color: var(--brand-amber); }
+
+  .copy-btn { height: 26px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-primary); font-family: var(--font-mono); font-size: 10.5px; cursor: pointer; transition: all 200ms var(--ease-spring); }
+  .copy-btn:hover { border-color: var(--border-amber); }
+  .copy-btn.copied { background: var(--bg-teal-badge); border-color: var(--border-teal); color: var(--signal-teal); transform: scale(1.04); }
+  .install-body { padding: 20px; background: var(--bg-well); font-family: var(--font-mono); font-size: 13px; }
+  .cmd-line { display: flex; align-items: center; gap: 10px; transition: opacity 180ms ease, transform 220ms var(--ease-out-expo); }
+  .cmd-line.swap { opacity: 0; transform: translateY(4px); }
+  .cmd-prompt { color: var(--brand-amber); font-weight: 600; }
+  .cmd-meta { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); }
+
+  .topo-card { padding: 20px; }
+  .topo-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; color: var(--text-secondary); margin-bottom: 14px; }
+  .topo-node-btn { cursor: pointer; }
+  .topo-line { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 1.4; transition: stroke 260ms ease, stroke-width 260ms ease; }
+  .topo-line.active { stroke: var(--brand-amber); stroke-width: 2; }
+  .topo-rect { fill: #141418; stroke: #24242c; transition: fill 220ms ease, stroke 220ms ease; }
+  .topo-node-btn.active .topo-rect, .topo-node-btn:hover .topo-rect { fill: #1b1610; stroke: var(--brand-amber); }
+  .topo-caption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between; }
+  .topo-caption span.hi { color: var(--brand-amber); }
+
+  .stage-card { overflow: hidden; }
+  .stage-bar { height: 48px; padding: 0 20px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .vp-switch { position: relative; display: inline-flex; padding: 3px; border-radius: var(--radius-pill); background: var(--bg-canvas); border: 1px solid var(--border-hairline); }
+  .vp-thumb { position: absolute; top: 3px; left: 3px; width: 72px; height: 22px; border-radius: var(--radius-pill); background: var(--bg-amber-badge); border: 1px solid var(--border-amber-muted); transition: transform 300ms var(--ease-spring); }
+  .vp-btn { position: relative; z-index: 1; width: 72px; height: 22px; border: none; background: transparent; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); cursor: pointer; transition: color 180ms ease; }
+  .vp-btn.active { color: var(--brand-amber); font-weight: 600; }
+
+  .stage-canvas-outer { padding: 20px; background: #070709; display: flex; justify-content: center; }
+  .stage-viewport {
+    width: 100%; max-width: 1120px; background: var(--bg-well); border: 1px solid var(--border-hairline); border-radius: var(--radius-md);
+    display: grid; grid-template-columns: 200px 1fr 260px; min-height: 270px; overflow: hidden;
+    transition: max-width 480ms var(--ease-out-expo), border-color 240ms ease;
+  }
+  .stage-viewport.vp-tablet { max-width: 700px; grid-template-columns: 1fr 220px; border-color: var(--border-amber-muted); }
+  .stage-viewport.vp-tablet .stage-sidebar { display: none; }
+  .stage-viewport.vp-mobile { max-width: 370px; grid-template-columns: 1fr; border-color: var(--border-amber); }
+  .stage-viewport.vp-mobile .stage-sidebar, .stage-viewport.vp-mobile .stage-log { display: none; }
+
+  .stage-sidebar { padding: 16px; border-right: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 11px; }
+  .stage-scene { padding: 7px 10px; border-radius: 6px; margin-top: 6px; color: var(--text-secondary); }
+  .stage-scene.active { background: var(--bg-amber-badge); border: 1px solid var(--border-amber-muted); color: var(--brand-amber); }
+  .stage-center { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .stage-contract { background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 8px; padding: 14px 16px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.9; }
+  .stage-log { padding: 16px; border-left: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px; }
+  .log-entry { animation: logPop 320ms var(--ease-out-expo) both; }
+  .log-entry.hi { color: var(--brand-amber); }
+  @keyframes logPop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .evo-grid { display: grid; grid-template-columns: 1fr 72px 1fr; align-items: center; }
+  .evo-card { padding: 26px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border-hairline); }
+  .evo-card.amber { background: var(--bg-amber-tint); border-color: var(--border-amber-muted); }
+  .evo-connector { position: relative; height: 2px; background: rgba(232, 168, 85, 0.35); overflow: hidden; }
+  .evo-connector::after {
+    content: ''; position: absolute; top: -1px; left: -24px; width: 24px; height: 4px;
+    background: linear-gradient(90deg, transparent, var(--brand-amber-bright), transparent);
+    animation: flowPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes flowPulse { from { transform: translateX(0); } to { transform: translateX(104px); } }
+
+  /* Floating Command Dock & Spring Modal */
+  .cmd-dock {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 150;
+    width: min(500px, calc(100vw - 32px)); height: 50px; padding: 0 12px 0 18px; border-radius: var(--radius-pill);
+    background: rgba(17, 17, 20, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-amber-muted); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(232, 168, 85, 0.12);
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+    transition: transform 260ms var(--ease-spring), border-color 200ms ease, box-shadow 240ms ease;
+  }
+  .cmd-dock:hover { transform: translateX(-50%) translateY(-2px); border-color: var(--brand-amber); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(232, 168, 85, 0.14); }
+  .cmd-dock-text { font-size: 13px; color: var(--text-secondary); flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kbd { font-family: var(--font-mono); font-size: 10.5px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); border: 1px solid var(--border-hairline); color: var(--brand-amber); }
+
+  .cmd-backdrop {
+    position: fixed; inset: 0; z-index: 300; background: rgba(4, 4, 6, 0.72); backdrop-filter: blur(8px);
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 14vh;
+    opacity: 0; pointer-events: none; transition: opacity 220ms ease;
+  }
+  .cmd-backdrop.open { opacity: 1; pointer-events: all; }
+  .cmd-modal {
+    width: min(620px, calc(100vw - 32px)); background: var(--bg-elevated); border: 1px solid var(--border-amber);
+    border-radius: 16px; box-shadow: 0 32px 96px rgba(0, 0, 0, 0.78); overflow: hidden;
+    transform: translateY(16px) scale(0.96); transition: transform 320ms var(--ease-spring);
+  }
+  .cmd-backdrop.open .cmd-modal { transform: translateY(0) scale(1); }
+  .cmd-input-row { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border-hairline); }
+  .cmd-input { flex: 1; border: none; background: transparent; color: var(--text-primary); font-size: 15px; outline: none; }
+  .cmd-results { max-height: 340px; overflow-y: auto; padding: 8px; }
+  .cmd-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 10px; border: 1px solid transparent; background: transparent; text-align: left; cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+  .cmd-item.selected, .cmd-item:hover { background: var(--bg-subtle); border-color: var(--border-amber-muted); }
+  .cmd-item-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .cmd-item-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .cmd-item-cmd { font-family: var(--font-mono); font-size: 11px; color: var(--brand-amber); }
+
+  .motion-lab {
+    position: fixed; right: 20px; bottom: 24px; z-index: 160; display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px; border-radius: var(--radius-pill); background: rgba(17, 17, 20, 0.9);
+    border: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary);
+  }
+  .motion-lab button { border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-primary); font-family: var(--font-mono); font-size: 10px; padding: 3px 8px; border-radius: var(--radius-pill); cursor: pointer; }
+  .motion-lab button.active { border-color: var(--border-amber); color: var(--brand-amber); }
+
+  .footer { padding: 40px 40px 104px; border-top: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  .footer-inner { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+  body.reduced-motion .reveal, body.reduced-motion .mask-inner, body.reduced-motion .fade-enter { opacity: 1 !important; transform: none !important; filter: none !important; }
+
+  @keyframes fadeSlideIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+
+  @media (max-width: 960px) {
+    .nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero, .section, .detail-hero { padding-left: 20px; padding-right: 20px; }
+    .hero-grid, .detail-hero-grid, .bento-row-1, .bento-row-2, .bento-row-3, .focus-matrix, .evo-grid { grid-template-columns: 1fr; }
+    .metric-strip { grid-template-columns: 1fr 1fr; }
+    .update-row { grid-template-columns: 1fr; gap: 4px; }
+    .stage-viewport { grid-template-columns: 1fr; }
+    .stage-sidebar, .stage-log { display: none; }
+    .motion-lab { display: none; }
+    .evo-connector { height: 28px; width: 2px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="transition-veil" id="transition-veil"></div>
+<div class="transition-scanline" id="transition-scanline"></div>
+
+<header class="nav">
+  <div class="nav-progress" id="nav-progress"></div>
+  <div class="nav-inner">
+    <div class="nav-brand-group">
+      <button class="brand-link" id="brand-home-btn" title="返回首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+          <polygon points="16,2 30,16 16,30 2,16" stroke="#F4F4F6" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M16 6.5 L23 13.5 L16 20.5 L11.5 16" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 20.5 L22 25" stroke="#E8A855" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="16" cy="13.5" r="2.2" fill="#E8A855"/>
+        </svg>
+        <span>Jove Rina</span>
+      </button>
+      <span class="nav-crumb" id="nav-crumb"><span class="sep">/</span><span id="crumb-name">Rinova Playground</span></span>
+    </div>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#projects" class="active" data-zh="项目" data-en="Projects">项目</a>
+      <a href="#updates" data-zh="更新" data-en="Updates">更新</a>
+      <a href="#focus" data-zh="核心" data-en="Focus">核心</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="pill-btn amber" id="nav-cmd-btn">⌘K <span data-zh="跳转" data-en="Jump">跳转</span></button>
+      <div class="lang-toggle" id="lang-toggle" data-active="zh" role="group" aria-label="Language">
+        <div class="lang-thumb"></div>
+        <button type="button" data-set-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="pill-btn" id="nav-back-btn" style="display:none">← <span data-zh="首页" data-en="Home">首页</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="view active shown" id="view-home">
+  <section class="hero" id="hero-section">
+    <canvas id="nebula-canvas"></canvas>
+    <div class="hero-veil"></div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow fade-enter"><span class="dot-amber"></span><span data-zh="开源工坊 · 动效交互原型" data-en="OPEN SOURCE ATELIER · MOTION DEMO">开源工坊 · 动效交互原型</span></div>
+          <h1 class="hero-title">
+            <span class="mask-line"><span class="mask-inner delay-1" data-zh="精心打磨，" data-en="Tools crafted">精心打磨，</span></span>
+            <span class="mask-line"><span class="mask-inner delay-2 italic-accent" data-zh="隐于无形。" data-en="to disappear.">隐于无形。</span></span>
+          </h1>
+          <p class="hero-lead fade-enter delay-3" data-zh="Jove Rina 打造面向 AI Agent 与现代开发者的精密开源工具——移动鼠标感受光场视差，点击任意项目体验空间转场。" data-en="Jove Rina crafts precision open-source tools for AI Agents and modern developers — move your pointer for optical parallax, click any project for spatial transitions.">
+            Jove Rina 打造面向 AI Agent 与现代开发者的精密开源工具——移动鼠标感受光场视差，点击任意项目体验空间转场。
+          </p>
+          <div class="cta-row fade-enter delay-4">
+            <a href="#projects" class="btn btn-primary magnetic"><span data-zh="探索项目" data-en="Explore Projects">探索项目</span> <span class="arrow">→</span></a>
+            <button type="button" class="btn btn-secondary magnetic" id="hero-open-lab"><span data-zh="体验详情页空间转场" data-en="Try Spatial Lab Transition">体验详情页空间转场</span> <span class="arrow">↗</span></button>
+          </div>
+        </div>
+
+        <aside class="specular-card ledger fade-enter delay-4">
+          <div class="ledger-head">
+            <span class="dot-teal"></span>
+            <span data-zh="实时构建 · 持续交付" data-en="LIVE · BUILDING IN PUBLIC">实时构建 · 持续交付</span>
+            <span class="ledger-count">04 ACTIVE</span>
+          </div>
+          <ul class="ledger-list">
+            <li><button class="ledger-row featured" data-open-project="rinova-playground"><span class="ledger-idx">01</span><span class="ledger-name">Rinova Playground</span><span class="ledger-ver">npm 0.1.5</span><span class="ledger-arrow">↗</span></button></li>
+            <li><button class="ledger-row" data-open-project="rinova-devtools"><span class="ledger-idx">02</span><span class="ledger-name">Rinova Devtools</span><span class="ledger-ver">v0.1.0</span><span class="ledger-arrow">↗</span></button></li>
+            <li><button class="ledger-row" data-open-project="rinova-void"><span class="ledger-idx">03</span><span class="ledger-name">Void Desktop</span><span class="ledger-ver">v0.4.0</span><span class="ledger-arrow">↗</span></button></li>
+            <li><button class="ledger-row" data-open-project="rina-hermes-acp"><span class="ledger-idx">04</span><span class="ledger-name">Rina Hermes ACP</span><span class="ledger-ver">v0.3.2</span><span class="ledger-arrow">↗</span></button></li>
+          </ul>
+          <div class="ledger-foot">ALL OPEN SOURCE · MIT / CC0 · CLICK ANY ROW TO TRANSITION</div>
+        </aside>
+      </div>
+
+      <div class="metric-strip fade-enter delay-4">
+        <div class="metric-cell"><div class="metric-num" data-count="7" data-pad="2">00</div><div><div class="metric-title" data-zh="开源项目" data-en="Open Source Projects">开源项目</div><div class="metric-sub">GitHub · jove-rina</div></div></div>
+        <div class="metric-cell"><div class="metric-num amber" data-count="3" data-pad="2">00</div><div><div class="metric-title" data-zh="Rinova 工具链" data-en="Rinova Toolchain">Rinova 工具链</div><div class="metric-sub">Playground · Devtools · Void</div></div></div>
+        <div class="metric-cell"><div class="metric-num" data-count="2" data-pad="2">00</div><div><div class="metric-title" data-zh="Hermes 技能" data-en="Hermes Skills">Hermes 技能</div><div class="metric-sub">WeChat · Migration</div></div></div>
+        <div class="metric-cell"><div class="metric-num amber" data-count="100" data-suffix="%">0%</div><div><div class="metric-title" data-zh="跨模型审查" data-en="Cross-Model QA">跨模型审查</div><div class="metric-sub">Verified on real devices</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">01 / PROJECTS</div>
+          <h2 class="section-title" data-zh="开源作品矩阵" data-en="Selected Open Source">开源作品矩阵</h2>
+        </div>
+        <p class="section-hint" data-zh="移动光标感受 1px 琥珀金属光边，点击任意卡片进入交互详情页" data-en="Hover for 1px optical specular edges · Click any card for spatial lab">移动光标感受 1px 琥珀金属光边，点击任意卡片进入交互详情页</p>
+      </div>
+
+      <div class="bento-row-1">
+        <button class="specular-card project-card reveal" data-open-project="rinova-playground">
+          <div class="schematic-box">
+            <div class="sch-bar"><span class="sch-dot"></span><span class="sch-dot"></span><span class="sch-dot"></span><span class="sch-tab-active">Button.demo.vue</span><span style="margin-left:10px">API Contract</span><span style="margin-left:10px">Source</span></div>
+            <div class="sch-stage">
+              <div class="sch-demo-btn">Primary Action</div>
+              <div class="sch-props"><div>PROPS / EVENTS</div><div class="hi">variant: 'amber'</div><div>size: 'md' · loading: false</div></div>
+            </div>
+          </div>
+          <div class="card-kicker amber"><span>RINOVA TOOLCHAIN · FLAGSHIP</span></div>
+          <div class="card-title-row"><span class="card-title">Rinova Playground</span><span class="card-arrow">↗</span></div>
+          <p class="card-desc" data-zh="面向 Vue 3 的「文件即场景」组件演示框架：放一个 .vue 自动生成侧栏、源码与 API 契约。" data-en="Vue 3 component playground where one .vue file becomes a full scene with sidebar, source and API contract.">面向 Vue 3 的「文件即场景」组件演示框架：放一个 .vue 自动生成侧栏、源码与 API 契约。</p>
+          <div class="tag-row"><span class="tag">Vue 3</span><span class="tag">Vite 8</span><span class="tag amber">npm 0.1.5</span></div>
+        </button>
+
+        <button class="specular-card project-card reveal" style="transition-delay:80ms" data-open-project="rina-hermes-acp">
+          <div class="schematic-box">
+            <div class="sch-bar"><span class="dot-teal"></span><span style="color:var(--brand-amber);margin-left:4px">HERMES ACP · STREAMING</span></div>
+            <div class="sch-stage" style="flex-direction:column;align-items:stretch;justify-content:center;gap:8px">
+              <div class="sch-props"><div style="color:var(--text-primary)">MCP tool call approved ✓</div><div>Streaming diff into Cursor sidebar...</div></div>
+              <div class="sch-demo-btn" style="text-align:center">Apply to Codebase →</div>
+            </div>
+          </div>
+          <div class="card-kicker"><span>IDE PLUGIN · VS CODE / CURSOR</span></div>
+          <div class="card-title-row"><span class="card-title">Rina Hermes ACP</span><span class="card-arrow">↗</span></div>
+          <p class="card-desc" data-zh="在 VS Code / Cursor 侧边栏直接与 Hermes Agent 协作：流式回复、权限审批与 MCP 转发。" data-en="Chat with Hermes Agent right in your VS Code / Cursor sidebar with streaming, approvals and MCP forwarding.">在 VS Code / Cursor 侧边栏直接与 Hermes Agent 协作：流式回复、权限审批与 MCP 转发。</p>
+          <div class="tag-row"><span class="tag">VS Code</span><span class="tag">Cursor</span><span class="tag amber">v0.3.2</span></div>
+        </button>
+      </div>
+
+      <div class="bento-row-2">
+        <button class="specular-card project-card reveal" data-open-project="rinova-void">
+          <div class="card-kicker"><span>DESKTOP TOOLBOX · v0.4.0</span><span class="card-arrow">↗</span></div>
+          <div class="card-title" style="margin-bottom:8px">Void</div>
+          <p class="card-desc" data-zh="Tauri 2 + Vue 3 桌面工具箱：托盘常驻订阅服务、系统取色器与多图裁剪编辑器。" data-en="Tauri 2 + Vue 3 desktop toolbox living in the tray: subscription manager, color picker & image editor.">Tauri 2 + Vue 3 桌面工具箱：托盘常驻订阅服务、系统取色器与多图裁剪编辑器。</p>
+          <div class="tag-row"><span class="tag">Tauri 2</span><span class="tag">macOS</span><span class="tag">Windows</span></div>
+        </button>
+
+        <button class="specular-card project-card reveal" style="transition-delay:70ms" data-open-project="rinova-devtools">
+          <div class="card-kicker"><span>FRONTEND DEBUG · 30.5KB GZIP</span><span class="card-arrow">↗</span></div>
+          <div class="card-title" style="margin-bottom:8px">Rinova Devtools</div>
+          <p class="card-desc" data-zh="框架无关前端调试面板：Shadow DOM 隔离、网络重放、存储与日志插件，一行接入任意 Web 应用。" data-en="Framework-agnostic debugging panel with Shadow DOM isolation, request replay and plugins.">框架无关前端调试面板：Shadow DOM 隔离、网络重放、存储与日志插件，一行接入任意 Web 应用。</p>
+          <div class="tag-row"><span class="tag">Vanilla TS</span><span class="tag">Shadow DOM</span><span class="tag amber">v0.1.0</span></div>
+        </button>
+      </div>
+
+      <div class="bento-row-3">
+        <button class="specular-card project-card reveal" data-open-project="hermes-wechat-integration">
+          <div class="card-kicker"><span>HERMES SKILL · v1.9.0</span><span class="card-arrow">↗</span></div>
+          <div class="card-title" style="font-size:17px;margin-bottom:6px">WeChat Integration</div>
+          <p class="card-desc" style="font-size:13px">官方 iLink Bot API、QR 登录、双层门控授权与多 Profile 隔离。</p>
+        </button>
+        <button class="specular-card project-card reveal" style="transition-delay:60ms" data-open-project="hermes-windows-migration">
+          <div class="card-kicker"><span>HERMES SKILL · v1.0.1</span><span class="card-arrow">↗</span></div>
+          <div class="card-title" style="font-size:17px;margin-bottom:6px">Windows Migration</div>
+          <p class="card-desc" style="font-size:13px">零删除将 Hermes Agent 数据从 C 盘增量迁移至自定义目录。</p>
+        </button>
+        <button class="specular-card project-card reveal" style="transition-delay:120ms" data-open-project="axure-utilities">
+          <div class="card-kicker"><span>EXTENSION · v2.0.0</span><span class="card-arrow">↗</span></div>
+          <div class="card-title" style="font-size:17px;margin-bottom:6px">Axure Utilities</div>
+          <p class="card-desc" style="font-size:13px">从蓝湖 Axure 原型框选提取内容，组装为结构化 Markdown 文档。</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border" id="updates">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="kicker">02 / UPDATES</div><h2 class="section-title" data-zh="最近更新" data-en="Recent Releases">最近更新</h2></div></div>
+      <div class="updates-table reveal">
+        <div class="update-row" data-open-project="rinova-devtools"><span class="update-date">2026.11</span><span class="update-proj">Rinova Devtools v0.1.0</span><span class="update-text">框架无关调试面板首发：Shadow DOM 隔离、网络重放、插件扩展，gzip 30.5KB。</span><span class="update-go">↗</span></div>
+        <div class="update-row" data-open-project="rinova-playground"><span class="update-date">2026.11</span><span class="update-proj">Rinova Playground 0.3</span><span class="update-text">新增 API 契约表、Markdown 内容页与视口宽度滑块；npm 稳定版 0.1.5。</span><span class="update-go">↗</span></div>
+        <div class="update-row" data-open-project="rinova-void"><span class="update-date">2026.07</span><span class="update-proj">Void v0.4.0 · Hermes ACP v0.3.2</span><span class="update-text">Void 加入多图裁剪与 ICO 批量导出；ACP 落地 L0-L5 环境自愈。</span><span class="update-go">↗</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border" id="focus">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="kicker">03 / FOCUS</div><h2 class="section-title" data-zh="核心原则" data-en="Four Principles">核心原则</h2></div></div>
+      <div class="focus-matrix reveal">
+        <div class="focus-cell"><div class="focus-num">01</div><div class="focus-title">AI-Native</div><p class="focus-desc">为 Agent 设计契约清单、MCP 工具与协议，让 AI 能读能跑。</p></div>
+        <div class="focus-cell"><div class="focus-num">02</div><div class="focus-title">Craft Tools</div><p class="focus-desc">每件作品均经设计、实测与打磨，克制细节，开箱即用。</p></div>
+        <div class="focus-cell"><div class="focus-num">03</div><div class="focus-title">Cross-Model QA</div><p class="focus-desc">关键项目经多模型、多轮独立审查，代码与文档逐条收敛。</p></div>
+        <div class="focus-cell"><div class="focus-num">04</div><div class="focus-title">Open Source</div><p class="focus-desc">MIT / CC0 开放许可，纯静态零追踪构建，持续共建。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="footer-inner"><span>JOVE RINA ATELIER · MOTION &amp; TRANSITION PROTOTYPE (PROPOSAL D)</span><span>PRESS ⌘K / CTRL+K ANYWHERE</span></div></footer>
+</main>
+
+<!-- VIEW 2: PROJECT DETAIL -->
+<main class="view" id="view-detail">
+  <section class="detail-hero">
+    <div class="container container-detail">
+      <div class="detail-hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot-amber"></span><span id="detail-kicker">NODE 01 · RINOVA TOOLCHAIN</span></div>
+          <h1 class="detail-h1" id="detail-title">Rinova Playground</h1>
+          <p class="detail-sub" id="detail-sub">面向 Vue 3 与 AI Agent 的「文件即场景」组件实验台——放入 .vue 自动衍生交互画布、源码视图与机器可读 API 契约。</p>
+
+          <div class="install-box">
+            <div class="install-bar">
+              <div class="pm-tabs" id="pm-tabs">
+                <div class="pm-pill" id="pm-pill"></div>
+                <button class="pm-tab active" data-pm="0">pnpm</button>
+                <button class="pm-tab" data-pm="1">npm</button>
+                <button class="pm-tab" data-pm="2">bun</button>
+              </div>
+              <button class="copy-btn" id="copy-cmd-btn">Copy</button>
+            </div>
+            <div class="install-body">
+              <div class="cmd-line" id="cmd-line"><span class="cmd-prompt">$</span><span id="cmd-text">pnpm add -D @rinova/playground</span></div>
+              <div class="cmd-meta" id="cmd-meta">npm 0.1.5 · MIT · Click tabs to switch package manager</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specular-card topo-card">
+          <div class="topo-head"><span>LIVE ARCHITECTURE TOPOLOGY</span><span style="color:var(--brand-amber)">HOVER / CLICK NODES</span></div>
+          <div class="topo-svg-wrap">
+            <svg viewBox="0 0 520 236" width="100%" height="236" id="topo-svg">
+              <path id="path-0" class="topo-line" d="M 136 118 C 194 118, 194 42, 256 42"/>
+              <path id="path-1" class="topo-line active" d="M 136 118 L 256 118"/>
+              <path id="path-2" class="topo-line" d="M 136 118 C 194 118, 194 194, 256 194"/>
+              <circle r="4" fill="#E8A855" id="topo-pulse"><animateMotion dur="1.9s" repeatCount="indefinite" id="topo-anim" path="M 136 118 L 256 118"/></circle>
+              <rect x="6" y="82" width="130" height="72" rx="10" fill="#18181D" stroke="#32323C"/>
+              <text x="71" y="108" text-anchor="middle" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9.5">SOURCE</text>
+              <text x="71" y="132" text-anchor="middle" fill="#F4F4F6" font-family="Inter, sans-serif" font-size="13" font-weight="600" id="topo-src">*.demo.vue</text>
+
+              <g class="topo-node-btn" data-node="0">
+                <rect class="topo-rect" x="256" y="14" width="256" height="54" rx="10"/>
+                <circle cx="276" cy="41" r="3.5" fill="#E8A855"/>
+                <text x="292" y="37" fill="#F4F4F6" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Interactive Live Stage</text>
+                <text x="292" y="54" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9.5">HMR + Responsive Width Slider</text>
+              </g>
+              <g class="topo-node-btn active" data-node="1">
+                <rect class="topo-rect" x="256" y="91" width="256" height="54" rx="10"/>
+                <circle cx="276" cy="118" r="3.5" fill="#E8A855"/>
+                <text x="292" y="114" fill="#F4F4F6" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">API Contract + Manifest</text>
+                <text x="292" y="131" fill="#E8A855" font-family="JetBrains Mono, monospace" font-size="9.5">Props · Events · Slots · AI-Readable</text>
+              </g>
+              <g class="topo-node-btn" data-node="2">
+                <rect class="topo-rect" x="256" y="168" width="256" height="54" rx="10"/>
+                <circle cx="276" cy="195" r="3.5" fill="#E8A855"/>
+                <text x="292" y="191" fill="#F4F4F6" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Shiki Highlighted Source</text>
+                <text x="292" y="208" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9.5">Zero-Runtime Build Highlight</text>
+              </g>
+            </svg>
+          </div>
+          <div class="topo-caption"><span id="topo-detail-text">自动提取 TypeScript Props / Events / Slots，生成 AI 可读契约。</span><span class="hi">ACTIVE</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container container-detail">
+      <div class="kicker">01 / INTERACTIVE STAGE PREVIEW</div>
+      <div class="specular-card stage-card">
+        <div class="stage-bar">
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px"><span class="dot-amber"></span><span>DataTable.demo.vue</span></div>
+          <div class="vp-switch" id="vp-switch">
+            <div class="vp-thumb" id="vp-thumb"></div>
+            <button class="vp-btn active" data-vp="desktop">Desktop</button>
+            <button class="vp-btn" data-vp="tablet">Tablet</button>
+            <button class="vp-btn" data-vp="mobile">Mobile</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-secondary)"><span class="dot-teal"></span><span>LIVE SANDBOX</span></div>
+        </div>
+        <div class="stage-canvas-outer">
+          <div class="stage-viewport" id="stage-viewport">
+            <div class="stage-sidebar">
+              <div style="color:var(--text-muted);font-size:10px;margin-bottom:8px">SCENES</div>
+              <div class="stage-scene active">DataTable.demo.vue</div>
+              <div class="stage-scene">CommandBar.demo.vue</div>
+              <div class="stage-scene">AgentStream.demo.vue</div>
+            </div>
+            <div class="stage-center">
+              <div class="stage-contract">
+                <div>columns: <span style="color:var(--text-secondary)">ColumnDef[]</span></div>
+                <div style="color:var(--brand-amber)">streaming: boolean = true</div>
+                <div>onRowAction: <span style="color:var(--text-secondary)">(row) =&gt; void</span></div>
+              </div>
+              <div><button class="btn btn-primary magnetic" id="sim-event-btn" style="height:38px;font-size:12.5px">Simulate Event +</button></div>
+            </div>
+            <div class="stage-log" id="stage-log">
+              <div style="color:var(--text-muted);font-size:10px">EVENT LOG STREAM</div>
+              <div class="log-entry">[12:04:01] mounted scene</div>
+              <div class="log-entry hi">[12:04:02] manifest synced ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border" style="padding-top:64px">
+    <div class="container container-detail">
+      <div class="kicker">02 / EVOLUTION FLOW</div>
+      <div class="evo-grid">
+        <div class="evo-card"><div class="kicker" style="color:var(--text-muted)">LEGACY WORKFLOW</div><div class="card-title" style="font-size:18px;margin-bottom:8px">配置繁重，文档与代码快速割裂</div><p class="card-desc" style="margin:0">维护独立文档构建链与手写类型表，AI 无法直接读取真实接口。</p></div>
+        <div class="evo-connector"></div>
+        <div class="evo-card amber"><div class="kicker">ATELIER WORKFLOW</div><div class="card-title" style="font-size:18px;margin-bottom:8px">单一 .vue 真相源，人机同步可读</div><p class="card-desc" style="margin:0">场景、源码、API 契约与 Agent 清单自动衍生，零维护漂移。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="footer-inner"><span>PROJECT SPATIAL LAB · CLICK TOP-LEFT LOGO OR ← HOME TO TRANSITION BACK</span><span>PRESS ⌘K / CTRL+K TO SWITCH PROJECTS</span></div></footer>
+</main>
+
+<button class="cmd-dock" id="cmd-dock" aria-label="Open command palette">
+  <span class="dot-amber"></span>
+  <span class="cmd-dock-text" data-zh="按 ⌘K 或点此唤醒指令岛，秒速检索工具或复制命令..." data-en="Press ⌘K or click to search tools or copy install commands...">按 ⌘K 或点此唤醒指令岛，秒速检索工具或复制命令...</span>
+  <span class="kbd" id="kbd-label">⌘K</span>
+</button>
+
+<div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="cmd-modal">
+    <div class="cmd-input-row">
+      <span class="dot-amber"></span>
+      <input class="cmd-input" id="cmd-input" type="text" placeholder="输入关键词：Vue / Cursor / 调试 / 微信 / 桌面..." autocomplete="off" />
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+  </div>
+</div>
+
+<div class="motion-lab" title="对比开启动效与 prefers-reduced-motion 降级效果">
+  <span>MOTION</span>
+  <button id="toggle-motion-btn" class="active">FULL</button>
+  <button id="replay-hero-btn">REPLAY</button>
+</div>
+
+<script>
+(() => {
+  const PROJECTS = [
+    { slug: 'rinova-playground', name: 'Rinova Playground', kicker: 'NODE 01 · RINOVA TOOLCHAIN', sub: '面向 Vue 3 与 AI Agent 的「文件即场景」组件实验台——放入 .vue 自动衍生交互画布、源码视图与机器可读 API 契约。', src: '*.demo.vue', cmds: ['pnpm add -D @rinova/playground', 'npm i -D @rinova/playground', 'bun add -d @rinova/playground'], meta: 'npm 0.1.5 · MIT · Vue 3 + Vite 8', keys: 'vue 组件 演示 playground api' },
+    { slug: 'rina-hermes-acp', name: 'Rina Hermes ACP', kicker: 'NODE 02 · IDE PLUGIN', sub: '在 VS Code / Cursor 侧边栏直接与 Hermes Agent 协作：流式回复、代码块一键插入、权限审批与 MCP 转发。', src: 'hermes.acp', cmds: ['hermes acp --check', 'code --install-extension rina-acp', 'cursor --install-extension rina-acp'], meta: 'v0.3.2 · VS Code / Cursor · MCP', keys: 'vscode cursor ide acp agent 侧栏' },
+    { slug: 'rinova-devtools', name: 'Rinova Devtools', kicker: 'NODE 03 · FRONTEND DEBUG', sub: '框架无关前端调试面板：Shadow DOM 隔离、网络重放、存储与日志插件，一行接入任意 Web 应用。', src: 'mount()', cmds: ['pnpm add @rinova/devtools', 'npm i @rinova/devtools', 'bun add @rinova/devtools'], meta: 'v0.1.0 · 30.5KB gzip · 122 tests', keys: '调试 devtools shadow dom 网络 日志' },
+    { slug: 'rinova-void', name: 'Void Desktop', kicker: 'NODE 04 · DESKTOP TOOLBOX', sub: 'Tauri 2 + Vue 3 桌面工具箱：托盘常驻订阅服务、系统取色器与多图裁剪编辑器。', src: 'Void.app', cmds: ['brew install --cask rinova-void', 'winget install jove-rina.void', 'cargo tauri build'], meta: 'v0.4.0 · macOS / Windows · Tauri 2', keys: '桌面 void tauri 取色 图片 裁剪' },
+    { slug: 'hermes-wechat-integration', name: 'WeChat Integration', kicker: 'NODE 05 · HERMES SKILL', sub: 'Hermes Agent 微信集成技能：官方 iLink Bot API、QR 码登录、双层门控授权与多 Profile 隔离。', src: 'iLink Bot', cmds: ['hermes skill add wechat-integration', 'hermes login --qr', 'hermes start --profile main'], meta: 'v1.9.0 · WeChat · iLink API', keys: '微信 wechat bot 技能 hermes' },
+    { slug: 'hermes-windows-migration', name: 'Windows Migration', kicker: 'NODE 06 · HERMES SKILL', sub: '零删除将 Hermes Agent 数据从 C 盘迁移至自定义目录，支持增量复制与自动环境变量配置。', src: 'Hermes Dir', cmds: ['hermes skill add windows-migration', 'hermes migrate --to D:/Hermes', 'hermes verify'], meta: 'v1.0.1 · Windows · Zero-Delete', keys: 'windows 迁移 c盘 技能 hermes' },
+    { slug: 'axure-utilities', name: 'Axure Utilities', kicker: 'NODE 07 · BROWSER EXTENSION', sub: '从蓝湖 Axure 原型框选提取内容，一键组装为结构化 Markdown 文档。', src: 'Axure DOM', cmds: ['pnpm build:ext', 'Load dist/ in Chrome Extensions', 'Load dist/ in Edge Extensions'], meta: 'v2.0.0 · Chrome / Edge · Manifest V3', keys: 'axure 蓝湖 扩展 chrome markdown' },
+  ];
+
+  let currentProject = PROJECTS[0];
+  let currentView = 'home';
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById('kbd-label').textContent = 'Ctrl K';
+
+  const heroSection = document.getElementById('hero-section');
+  function triggerHeroEntrance() {
+    heroSection.classList.remove('hero-ready');
+    void heroSection.offsetWidth;
+    requestAnimationFrame(() => { heroSection.classList.add('hero-ready'); runCountUp(); });
+  }
+  function runCountUp() {
+    document.querySelectorAll('.metric-num[data-count]').forEach(el => {
+      const target = Number(el.dataset.count), pad = Number(el.dataset.pad || 0), suffix = el.dataset.suffix || '';
+      if (reducedMotion) { el.textContent = String(target).padStart(pad, '0') + suffix; return; }
+      const start = performance.now();
+      const tick = now => {
+        const p = Math.min(1, (now - start) / 760);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(eased * target)).padStart(pad, '0') + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', () => setTimeout(triggerHeroEntrance, 60));
+
+  // Interactive Optical Nebula + Stardust + Click Ripples
+  const canvas = document.getElementById('nebula-canvas');
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+  const pointer = { x: 0.65, y: 0.4, tx: 0.65, ty: 0.4 };
+  const ripples = [];
+  const stars = Array.from({ length: 68 }, (_, i) => ({
+    x: Math.random(), y: Math.random() * 0.78, r: 0.6 + Math.random() * 1.4,
+    amber: i % 8 === 0, phase: Math.random() * Math.PI * 2, depth: 0.3 + Math.random() * 0.9,
+  }));
+
+  function resizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.8);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (reducedMotion) drawFrame(0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  window.addEventListener('pointermove', e => {
+    pointer.tx = e.clientX / window.innerWidth;
+    pointer.ty = e.clientY / window.innerHeight;
+  }, { passive: true });
+
+  heroSection.addEventListener('click', e => {
+    if (reducedMotion || e.target.closest('button, a')) return;
+    const rect = heroSection.getBoundingClientRect();
+    ripples.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, t: 0 });
+  });
+
+  function drawFrame(time) {
+    pointer.x += (pointer.tx - pointer.x) * 0.045;
+    pointer.y += (pointer.ty - pointer.y) * 0.045;
+    ctx.clearRect(0, 0, w, h);
+
+    const gx = w * (0.64 + (pointer.x - 0.5) * 0.08);
+    const gy = h * (0.36 + (pointer.y - 0.5) * 0.07);
+    const g1 = ctx.createRadialGradient(gx, gy, 10, gx, gy, Math.max(w, h) * 0.52);
+    g1.addColorStop(0, 'rgba(232, 168, 85, 0.22)');
+    g1.addColorStop(0.38, 'rgba(138, 84, 34, 0.11)');
+    g1.addColorStop(0.75, 'rgba(20, 16, 18, 0.04)');
+    g1.addColorStop(1, 'rgba(9, 9, 11, 0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, w, h);
+
+    stars.forEach(s => {
+      const px = s.x * w + (pointer.x - 0.5) * -28 * s.depth;
+      const py = s.y * h + (pointer.y - 0.5) * -18 * s.depth;
+      const alpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(time * 0.0012 + s.phase));
+      ctx.beginPath();
+      ctx.arc(px, py, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.amber ? `rgba(232, 168, 85, ${alpha})` : `rgba(244, 244, 246, ${alpha * 0.7})`;
+      ctx.fill();
+    });
+
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.76);
+    for (let x = 0; x <= w; x += 24) {
+      const nx = x / w;
+      const wave = Math.sin(nx * 4.2 + time * 0.00018) * 18 + Math.cos(nx * 8.5 - 0.8) * 10;
+      ctx.lineTo(x, h * 0.74 - nx * 42 + wave + (pointer.y - 0.5) * 12);
+    }
+    ctx.strokeStyle = 'rgba(232, 168, 85, 0.18)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+    const rg = ctx.createLinearGradient(0, h * 0.62, 0, h);
+    rg.addColorStop(0, 'rgba(20, 20, 24, 0.84)');
+    rg.addColorStop(1, '#09090b');
+    ctx.fillStyle = rg;
+    ctx.fill();
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.t += 0.022;
+      if (rp.t >= 1) { ripples.splice(i, 1); continue; }
+      const ease = 1 - Math.pow(1 - rp.t, 3);
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, 12 + ease * 150, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(232, 168, 85, ${(1 - rp.t) * 0.42})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
+  function loop(t) { if (!reducedMotion && currentView === 'home') drawFrame(t); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+
+  // Scroll Progress
+  const progressBar = document.getElementById('nav-progress');
+  window.addEventListener('scroll', () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progressBar.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
+  }, { passive: true });
+
+  // 1px Optical Specular Border Tracking & Magnetic CTAs
+  document.querySelectorAll('.specular-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (reducedMotion) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('pointermove', e => {
+      if (reducedMotion) return;
+      const r = btn.getBoundingClientRect();
+      btn.style.transform = `translate(${(((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(1)}px, ${(((e.clientY - r.top) / r.height - 0.5) * 6).toFixed(1)}px)`;
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+  });
+
+  // Scroll Reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Spatial Page Transition
+  const viewHome = document.getElementById('view-home');
+  const viewDetail = document.getElementById('view-detail');
+  const veil = document.getElementById('transition-veil');
+  const scanline = document.getElementById('transition-scanline');
+  const navLinks = document.getElementById('nav-links');
+  const navCrumb = document.getElementById('nav-crumb');
+  const crumbName = document.getElementById('crumb-name');
+  const navBackBtn = document.getElementById('nav-back-btn');
+
+  function populateDetail(proj) {
+    currentProject = proj;
+    document.getElementById('detail-kicker').textContent = proj.kicker;
+    document.getElementById('detail-title').textContent = proj.name;
+    document.getElementById('detail-sub').textContent = proj.sub;
+    document.getElementById('topo-src').textContent = proj.src;
+    document.getElementById('cmd-meta').textContent = proj.meta + ' · Click tabs to switch';
+    crumbName.textContent = proj.name;
+    setPmTab(0, true);
+  }
+  function transitionTo(targetView, proj) {
+    if (proj) populateDetail(proj);
+    if (targetView === currentView && !proj) return;
+    const fromEl = currentView === 'home' ? viewHome : viewDetail;
+    const toEl = targetView === 'home' ? viewHome : viewDetail;
+    if (reducedMotion) {
+      fromEl.classList.remove('active', 'shown', 'leaving');
+      toEl.classList.add('active', 'shown');
+      currentView = targetView; syncNavState(); window.scrollTo(0, 0); return;
+    }
+    fromEl.classList.add('leaving');
+    veil.classList.add('active');
+    scanline.classList.add('active');
+    setTimeout(() => {
+      fromEl.classList.remove('active', 'shown', 'leaving');
+      currentView = targetView; syncNavState();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      toEl.classList.add('active');
+      requestAnimationFrame(() => {
+        toEl.classList.add('shown');
+        veil.classList.remove('active');
+        setTimeout(() => scanline.classList.remove('active'), 260);
+      });
+    }, 260);
+  }
+  function syncNavState() {
+    const isDetail = currentView === 'detail';
+    navLinks.classList.toggle('hidden', isDetail);
+    navCrumb.classList.toggle('visible', isDetail);
+    navBackBtn.style.display = isDetail ? 'inline-flex' : 'none';
+  }
+  document.querySelectorAll('[data-open-project]').forEach(el => {
+    el.addEventListener('click', () => transitionTo('detail', PROJECTS.find(x => x.slug === el.dataset.openProject) || PROJECTS[0]));
+  });
+  document.getElementById('hero-open-lab').addEventListener('click', () => transitionTo('detail', PROJECTS[0]));
+  document.getElementById('brand-home-btn').addEventListener('click', () => transitionTo('home'));
+  navBackBtn.addEventListener('click', () => transitionTo('home'));
+
+  // PM Switcher + Copy
+  const pmPill = document.getElementById('pm-pill');
+  const cmdLine = document.getElementById('cmd-line');
+  const cmdText = document.getElementById('cmd-text');
+  const copyBtn = document.getElementById('copy-cmd-btn');
+  function setPmTab(idx, instant = false) {
+    pmPill.style.transform = `translateX(${idx * 60}px)`;
+    document.querySelectorAll('.pm-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+    const nextCmd = currentProject.cmds[idx] || currentProject.cmds[0];
+    if (instant || reducedMotion) { cmdText.textContent = nextCmd; return; }
+    cmdLine.classList.add('swap');
+    setTimeout(() => { cmdText.textContent = nextCmd; cmdLine.classList.remove('swap'); }, 150);
+  }
+  document.querySelectorAll('.pm-tab').forEach(btn => btn.addEventListener('click', () => setPmTab(Number(btn.dataset.pm))));
+  let copyTimer = null;
+  copyBtn.addEventListener('click', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(cmdText.textContent).catch(() => {});
+    copyBtn.textContent = 'Copied ✓'; copyBtn.classList.add('copied');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1800);
+  });
+
+  // Architecture Topology Interactive Pulse
+  const topoPaths = ['M 136 118 C 194 118, 194 42, 256 42', 'M 136 118 L 256 118', 'M 136 118 C 194 118, 194 194, 256 194'];
+  const topoDescs = [
+    'Vite 8 原生 HMR 驱动实时预览舞台，支持多视口响应式宽度弹性切换。',
+    '自动提取 TypeScript Props / Events / Slots，生成 AI 可读契约清单。',
+    '构建期 Shiki 语法高亮，零浏览器运行时包体积负担，支持一键复制。'
+  ];
+  function selectTopoNode(idx) {
+    document.querySelectorAll('.topo-node-btn').forEach((n, i) => n.classList.toggle('active', i === idx));
+    document.querySelectorAll('.topo-line').forEach((l, i) => l.classList.toggle('active', i === idx));
+    document.getElementById('topo-anim').setAttribute('path', topoPaths[idx]);
+    document.getElementById('topo-detail-text').textContent = topoDescs[idx];
+  }
+  document.querySelectorAll('.topo-node-btn').forEach(node => {
+    const idx = Number(node.dataset.node);
+    node.addEventListener('mouseenter', () => selectTopoNode(idx));
+    node.addEventListener('click', () => selectTopoNode(idx));
+  });
+
+  // Stage Viewport Morph & Event Simulation
+  const vpThumb = document.getElementById('vp-thumb');
+  const vpBox = document.getElementById('stage-viewport');
+  const vpMap = { desktop: 0, tablet: 1, mobile: 2 };
+  document.querySelectorAll('.vp-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.vp;
+      vpThumb.style.transform = `translateX(${vpMap[mode] * 72}px)`;
+      document.querySelectorAll('.vp-btn').forEach(b => b.classList.toggle('active', b === btn));
+      vpBox.classList.remove('vp-tablet', 'vp-mobile');
+      if (mode === 'tablet') vpBox.classList.add('vp-tablet');
+      if (mode === 'mobile') vpBox.classList.add('vp-mobile');
+    });
+  });
+  let evCount = 3;
+  document.getElementById('sim-event-btn').addEventListener('click', () => {
+    const log = document.getElementById('stage-log');
+    const div = document.createElement('div');
+    div.className = 'log-entry hi';
+    div.textContent = `[${new Date().toTimeString().slice(0, 8)}] emit('select', #0${evCount++})`;
+    log.insertBefore(div, log.children[1]);
+    if (log.children.length > 7) log.lastElementChild.remove();
+  });
+
+  // Bilingual Toggle
+  const langToggle = document.getElementById('lang-toggle');
+  langToggle.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.setLang;
+      if (langToggle.dataset.active === lang) return;
+      langToggle.dataset.active = lang;
+      langToggle.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      document.body.classList.add('lang-switching');
+      setTimeout(() => {
+        document.querySelectorAll('[data-zh]').forEach(el => { el.textContent = lang === 'en' ? el.dataset.en : el.dataset.zh; });
+        document.body.classList.remove('lang-switching');
+      }, reducedMotion ? 0 : 140);
+    });
+  });
+
+  // ⌘K Command Palette (Safe DOM construction)
+  const cmdBackdrop = document.getElementById('cmd-backdrop');
+  const cmdInput = document.getElementById('cmd-input');
+  const cmdResults = document.getElementById('cmd-results');
+  let selIdx = 0, filtered = PROJECTS;
+
+  function renderCmdResults(q = '') {
+    const kw = q.trim().toLowerCase();
+    filtered = PROJECTS.filter(p => !kw || (p.name + p.sub + p.keys + p.cmds[0]).toLowerCase().includes(kw));
+    selIdx = 0;
+    cmdResults.textContent = '';
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'padding:20px;text-align:center;color:var(--text-muted);font-size:13px';
+      empty.textContent = '未找到匹配项目';
+      cmdResults.appendChild(empty);
+      return;
+    }
+    filtered.forEach((p, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'cmd-item' + (i === 0 ? ' selected' : '');
+      const left = document.createElement('div');
+      const title = document.createElement('div');
+      title.className = 'cmd-item-title';
+      title.textContent = p.name;
+      const sub = document.createElement('div');
+      sub.className = 'cmd-item-sub';
+      sub.textContent = p.meta;
+      left.appendChild(title); left.appendChild(sub);
+      const right = document.createElement('span');
+      right.className = 'cmd-item-cmd';
+      right.textContent = '$ ' + p.cmds[0];
+      btn.appendChild(left); btn.appendChild(right);
+      btn.addEventListener('click', () => { closeCmd(); transitionTo('detail', p); });
+      cmdResults.appendChild(btn);
+    });
+  }
+  function openCmd() { cmdBackdrop.classList.add('open'); cmdInput.value = ''; renderCmdResults(''); setTimeout(() => cmdInput.focus(), 60); }
+  function closeCmd() { cmdBackdrop.classList.remove('open'); }
+  document.getElementById('cmd-dock').addEventListener('click', openCmd);
+  document.getElementById('nav-cmd-btn').addEventListener('click', openCmd);
+  cmdBackdrop.addEventListener('click', e => { if (e.target === cmdBackdrop) closeCmd(); });
+  cmdInput.addEventListener('input', e => renderCmdResults(e.target.value));
+  window.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdBackdrop.classList.contains('open') ? closeCmd() : openCmd(); }
+    else if (e.key === 'Escape' && cmdBackdrop.classList.contains('open')) closeCmd();
+    else if (cmdBackdrop.classList.contains('open') && filtered.length) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = (selIdx + 1) % filtered.length; updateCmdSel(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = (selIdx - 1 + filtered.length) % filtered.length; updateCmdSel(); }
+      else if (e.key === 'Enter') { e.preventDefault(); const p = filtered[selIdx]; closeCmd(); transitionTo('detail', p); }
+    }
+  });
+  function updateCmdSel() { cmdResults.querySelectorAll('.cmd-item').forEach((el, i) => el.classList.toggle('selected', i === selIdx)); }
+
+  // Motion Lab Utility Controls
+  const motionBtn = document.getElementById('toggle-motion-btn');
+  motionBtn.addEventListener('click', () => {
+    reducedMotion = !reducedMotion;
+    document.body.classList.toggle('reduced-motion', reducedMotion);
+    motionBtn.textContent = reducedMotion ? 'REDUCED' : 'FULL';
+    motionBtn.classList.toggle('active', !reducedMotion);
+    if (reducedMotion) drawFrame(0);
+  });
+  document.getElementById('replay-hero-btn').addEventListener('click', () => {
+    if (currentView !== 'home') transitionTo('home');
+    setTimeout(triggerHeroEntrance, 300);
+  });
+})();
+</script>
+</body>
+</html>

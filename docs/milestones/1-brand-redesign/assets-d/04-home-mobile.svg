@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1540" width="390" height="1540">
+  <defs>
+    <style>
+      .serif { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <radialGradient id="mobNebula" cx="72%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#E8A855" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#704218" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberBtn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3C47D"/>
+      <stop offset="100%" stop-color="#D9943B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="390" height="1540" fill="#09090B"/>
+  <rect width="390" height="420" fill="url(#mobNebula)"/>
+
+  <!-- MOBILE TOP NAV -->
+  <rect x="0" y="0" width="390" height="56" fill="#09090B" fill-opacity="0.92"/>
+  <line x1="0" y1="56" x2="390" y2="56" stroke="#1E1E24"/>
+  <g transform="translate(20, 14)">
+    <polygon points="13,1 25,13 13,25 1,13" fill="none" stroke="#F4F4F6" stroke-width="1.6"/>
+    <path d="M 13 5 L 19.5 11.5 L 13 18 L 9 14" fill="none" stroke="#F4F4F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="13" cy="11.5" r="2" fill="#E8A855"/>
+    <text class="sans" x="34" y="18" fill="#F4F4F6" font-size="15" font-weight="600">Jove Rina</text>
+  </g>
+  <g transform="translate(284, 13)">
+    <rect x="0" y="0" width="86" height="30" rx="15" fill="#111114" stroke="#26262E"/>
+    <rect x="3" y="3" width="40" height="24" rx="12" fill="#22222A"/>
+    <text class="mono" x="23" y="19" text-anchor="middle" fill="#F4F4F6" font-size="10.5" font-weight="600">中</text>
+    <text class="mono" x="64" y="19" text-anchor="middle" fill="#71717A" font-size="10.5">EN</text>
+  </g>
+
+  <!-- MOBILE HERO -->
+  <g transform="translate(20, 86)">
+    <rect x="0" y="0" width="212" height="26" rx="13" fill="#151310" stroke="#3D2E1A"/>
+    <circle cx="14" cy="13" r="3" fill="#E8A855"/>
+    <text class="mono" x="25" y="17" fill="#E8A855" font-size="9.5" letter-spacing="1.2">OPEN SOURCE ATELIER</text>
+
+    <text class="sans" x="0" y="80" fill="#F4F4F6" font-size="42" font-weight="600" letter-spacing="-1.4">Tools crafted</text>
+    <text class="serif" x="0" y="128" fill="#E8A855" font-size="48" font-style="italic">to disappear.</text>
+
+    <text class="sans" x="0" y="164" fill="#A1A1AA" font-size="14.5">面向 AI Agent 与现代开发者的精密开源</text>
+    <text class="sans" x="0" y="186" fill="#A1A1AA" font-size="14.5">工具——开箱即用，持续交付。</text>
+
+    <rect x="0" y="214" width="350" height="48" rx="24" fill="url(#amberBtn)"/>
+    <text class="sans" x="175" y="243" text-anchor="middle" fill="#09090B" font-size="14" font-weight="600">Explore Projects →</text>
+
+    <rect x="0" y="274" width="350" height="46" rx="23" fill="#111114" stroke="#2E2E36"/>
+    <text class="sans" x="175" y="302" text-anchor="middle" fill="#F4F4F6" font-size="14" font-weight="500">GitHub Org ↗</text>
+  </g>
+
+  <!-- MOBILE LIVE LEDGER -->
+  <g transform="translate(20, 442)">
+    <rect x="0" y="0" width="350" height="218" rx="14" fill="#111114" stroke="#26262E"/>
+    <circle cx="18" cy="24" r="3" fill="#5EEAD4"/>
+    <text class="mono" x="28" y="28" fill="#A1A1AA" font-size="10" letter-spacing="1.2">LIVE · BUILDING IN PUBLIC</text>
+    <text class="mono" x="332" y="28" text-anchor="end" fill="#E8A855" font-size="10">04</text>
+    <line x1="16" y1="44" x2="334" y2="44" stroke="#202028"/>
+
+    <text class="sans" x="18" y="76" fill="#F4F4F6" font-size="13.5" font-weight="600">Rinova Playground</text>
+    <text class="mono" x="332" y="76" text-anchor="end" fill="#E8A855" font-size="11">npm 0.1.5 ↗</text>
+    <line x1="16" y1="92" x2="334" y2="92" stroke="#1C1C22"/>
+
+    <text class="sans" x="18" y="118" fill="#F4F4F6" font-size="13.5">Rinova Devtools</text>
+    <text class="mono" x="332" y="118" text-anchor="end" fill="#A1A1AA" font-size="11">v0.1.0 ↗</text>
+    <line x1="16" y1="134" x2="334" y2="134" stroke="#1C1C22"/>
+
+    <text class="sans" x="18" y="160" fill="#F4F4F6" font-size="13.5">Void Desktop</text>
+    <text class="mono" x="332" y="160" text-anchor="end" fill="#A1A1AA" font-size="11">v0.4.0 ↗</text>
+    <line x1="16" y1="176" x2="334" y2="176" stroke="#1C1C22"/>
+
+    <text class="sans" x="18" y="202" fill="#F4F4F6" font-size="13.5">Rina Hermes ACP</text>
+    <text class="mono" x="332" y="202" text-anchor="end" fill="#A1A1AA" font-size="11">v0.3.2 ↗</text>
+  </g>
+
+  <!-- 2×2 METRIC GRID -->
+  <g transform="translate(20, 684)">
+    <rect x="0" y="0" width="350" height="148" rx="14" fill="#111114" stroke="#222228"/>
+    <line x1="175" y1="0" x2="175" y2="148" stroke="#222228"/>
+    <line x1="0" y1="74" x2="350" y2="74" stroke="#222228"/>
+
+    <text class="mono" x="18" y="34" fill="#F4F4F6" font-size="22" font-weight="500">07</text>
+    <text class="sans" x="18" y="56" fill="#A1A1AA" font-size="11.5">Open Source Projects</text>
+
+    <text class="mono" x="193" y="34" fill="#E8A855" font-size="22" font-weight="500">03</text>
+    <text class="sans" x="193" y="56" fill="#A1A1AA" font-size="11.5">Rinova Toolchain</text>
+
+    <text class="mono" x="18" y="108" fill="#F4F4F6" font-size="22" font-weight="500">02</text>
+    <text class="sans" x="18" y="130" fill="#A1A1AA" font-size="11.5">Hermes Skills</text>
+
+    <text class="mono" x="193" y="108" fill="#E8A855" font-size="22" font-weight="500">100%</text>
+    <text class="sans" x="193" y="130" fill="#A1A1AA" font-size="11.5">Cross-Model QA</text>
+  </g>
+
+  <!-- MOBILE PROJECTS -->
+  <g transform="translate(20, 872)">
+    <text class="mono" x="0" y="12" fill="#E8A855" font-size="10.5" letter-spacing="1.8">01 / PROJECTS</text>
+    <text class="sans" x="0" y="42" fill="#F4F4F6" font-size="26" font-weight="600" letter-spacing="-0.6">Selected Open Source</text>
+
+    <g transform="translate(0, 62)">
+      <rect x="0" y="0" width="350" height="252" rx="14" fill="#111114" stroke="#26262E"/>
+      <rect x="14" y="14" width="322" height="104" rx="8" fill="#0B0B0E" stroke="#202028"/>
+      <line x1="14" y1="36" x2="336" y2="36" stroke="#1E1E26"/>
+      <text class="mono" x="26" y="29" fill="#E8A855" font-size="9.5">Button.demo.vue</text>
+      <rect x="116" y="60" width="118" height="32" rx="16" fill="url(#amberBtn)"/>
+      <text class="sans" x="175" y="80" text-anchor="middle" fill="#09090B" font-size="11" font-weight="600">Primary Action</text>
+
+      <text class="mono" x="16" y="144" fill="#E8A855" font-size="10">RINOVA TOOLCHAIN · FLAGSHIP</text>
+      <text class="sans" x="16" y="170" fill="#F4F4F6" font-size="18" font-weight="600">Rinova Playground</text>
+      <text class="sans" x="334" y="170" text-anchor="end" fill="#E8A855" font-size="16">↗</text>
+      <text class="sans" x="16" y="196" fill="#A1A1AA" font-size="13">面向 Vue 3 的「文件即场景」组件演示框架，</text>
+      <text class="sans" x="16" y="216" fill="#A1A1AA" font-size="13">点击进入带拓扑图与视口滑块的实验详情页。</text>
+      <text class="mono" x="16" y="238" fill="#71717A" font-size="10">Vue 3 · Vite 8 · npm 0.1.5</text>
+    </g>
+
+    <g transform="translate(0, 330)">
+      <rect x="0" y="0" width="350" height="156" rx="14" fill="#111114" stroke="#26262E"/>
+      <text class="mono" x="16" y="28" fill="#71717A" font-size="10">IDE PLUGIN · v0.3.2</text>
+      <text class="sans" x="334" y="28" text-anchor="end" fill="#A1A1AA" font-size="14">↗</text>
+      <text class="sans" x="16" y="58" fill="#F4F4F6" font-size="18" font-weight="600">Rina Hermes ACP</text>
+      <text class="sans" x="16" y="84" fill="#A1A1AA" font-size="13">在 VS Code / Cursor 侧边栏与 Hermes Agent</text>
+      <text class="sans" x="16" y="104" fill="#A1A1AA" font-size="13">对话：流式回复、权限审批与 MCP 转发。</text>
+      <text class="mono" x="16" y="136" fill="#E8A855" font-size="10">VS Code · Cursor · MCP</text>
+    </g>
+  </g>
+
+  <!-- MOBILE FLOATING AMBER ⌘K PILL -->
+  <g transform="translate(20, 1454)">
+    <rect x="0" y="0" width="350" height="54" rx="27" fill="#111114" fill-opacity="0.96" stroke="#3D2E1A" stroke-width="1.2"/>
+    <circle cx="28" cy="27" r="4.5" fill="#E8A855"/>
+    <text class="sans" x="48" y="32" fill="#A1A1AA" font-size="13">快速检索开源项目或复制安装命令...</text>
+    <rect x="292" y="14" width="42" height="26" rx="13" fill="#18181D" stroke="#2E2E38"/>
+    <text class="mono" x="313" y="31" text-anchor="middle" fill="#E8A855" font-size="10.5">⌘K</text>
+  </g>
+</svg>

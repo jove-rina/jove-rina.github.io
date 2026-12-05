@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" width="1440" height="980">
+  <defs>
+    <style>
+      .serif { font-family: 'Instrument Serif', 'Playfair Display', Georgia, 'Times New Roman', serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E8A855" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#E8A855" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3C47D"/>
+      <stop offset="100%" stop-color="#D9943B"/>
+    </linearGradient>
+    <linearGradient id="cardTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8A855" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8A855" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#E8A855" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1440" height="980" fill="#09090B"/>
+  <ellipse cx="260" cy="210" rx="340" ry="220" fill="url(#amberGlow)"/>
+
+  <!-- Header -->
+  <g transform="translate(64, 48)">
+    <text class="mono" x="0" y="14" fill="#E8A855" font-size="11" letter-spacing="2.2">JOVE RINA · DESIGN SYSTEM SPECIFICATION · V2.0</text>
+    <text class="sans" x="0" y="54" fill="#F4F4F6" font-size="34" font-weight="600" letter-spacing="-0.8">Obsidian Atelier</text>
+    <text class="serif" x="282" y="54" fill="#E8A855" font-size="38" font-style="italic">Brand System</text>
+    <text class="mono" x="1312" y="14" text-anchor="end" fill="#71717A" font-size="11" letter-spacing="1.2">ARTBOARD 01 / 04 · 1440 × 980</text>
+    <text class="sans" x="1312" y="48" text-anchor="end" fill="#A1A1AA" font-size="13">黑曜工坊 · 品牌识别、色彩审计、排版字阶与核心原子组件</text>
+  </g>
+  <line x1="64" y1="126" x2="1376" y2="126" stroke="#222228" stroke-width="1"/>
+
+  <!-- SECTION 01: BRAND MARK (Left Top) -->
+  <g transform="translate(64, 156)">
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.8">01 / BRAND MARK — JR PRISM</text>
+
+    <!-- Primary Mark Construction Grid Card -->
+    <rect x="0" y="28" width="410" height="296" rx="14" fill="#111114" stroke="#222228"/>
+    <line x1="20" y1="28" x2="390" y2="28" stroke="url(#cardTop)" stroke-width="1"/>
+
+    <!-- Construction Grid Lines -->
+    <g transform="translate(115, 62)" opacity="0.28">
+      <rect x="0" y="0" width="180" height="180" fill="none" stroke="#71717A" stroke-width="0.75" stroke-dasharray="3 3"/>
+      <line x1="90" y1="-16" x2="90" y2="196" stroke="#71717A" stroke-width="0.75" stroke-dasharray="3 3"/>
+      <line x1="-16" y1="90" x2="196" y2="90" stroke="#71717A" stroke-width="0.75" stroke-dasharray="3 3"/>
+      <circle cx="90" cy="90" r="72" fill="none" stroke="#71717A" stroke-width="0.75" stroke-dasharray="2 4"/>
+    </g>
+
+    <!-- JR Prism Large Emblem -->
+    <g transform="translate(141, 88)">
+      <!-- Outer chamfered diamond prism -->
+      <polygon points="64,4 124,64 64,124 4,64" fill="none" stroke="#F4F4F6" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Inner J/R interlocking facet lines -->
+      <path d="M 64 22 L 96 54 L 64 86 L 44 66" fill="none" stroke="#F4F4F6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 64 86 L 90 106" fill="none" stroke="#E8A855" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Amber Spark Core -->
+      <circle cx="64" cy="54" r="7" fill="#E8A855"/>
+    </g>
+
+    <text class="mono" x="20" y="302" fill="#A1A1AA" font-size="11">32×32 BASE GRID · 0.25X SAFE ZONE</text>
+    <text class="mono" x="390" y="302" text-anchor="end" fill="#E8A855" font-size="11">FAVICON + NAV</text>
+
+    <!-- Lockup Variants Row -->
+    <rect x="0" y="340" width="200" height="72" rx="10" fill="#111114" stroke="#222228"/>
+    <g transform="translate(22, 362)">
+      <polygon points="14,1 27,14 14,27 1,14" fill="none" stroke="#F4F4F6" stroke-width="1.8"/>
+      <path d="M 14 5.5 L 21 12.5 L 14 19.5 L 9.5 15" fill="none" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="12.5" r="2.2" fill="#E8A855"/>
+      <text class="sans" x="40" y="19" fill="#F4F4F6" font-size="16" font-weight="600" letter-spacing="-0.3">Jove Rina</text>
+    </g>
+
+    <rect x="212" y="340" width="198" height="72" rx="10" fill="#F4F4F6" stroke="#222228"/>
+    <g transform="translate(234, 362)">
+      <polygon points="14,1 27,14 14,27 1,14" fill="none" stroke="#09090B" stroke-width="1.8"/>
+      <path d="M 14 5.5 L 21 12.5 L 14 19.5 L 9.5 15" fill="none" stroke="#09090B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="12.5" r="2.2" fill="#C47E22"/>
+      <text class="sans" x="40" y="19" fill="#09090B" font-size="16" font-weight="600" letter-spacing="-0.3">Jove Rina</text>
+    </g>
+  </g>
+
+  <!-- SECTION 02: COLOR SYSTEM & WCAG (Right Top) -->
+  <g transform="translate(506, 156)">
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.8">02 / COLOR PALETTE &amp; WCAG CONTRAST AUDIT</text>
+
+    <!-- Row 1: Surfaces -->
+    <g transform="translate(0, 28)">
+      <!-- Swatch 1 -->
+      <rect x="0" y="0" width="206" height="114" rx="12" fill="#09090B" stroke="#2A2A32"/>
+      <text class="mono" x="14" y="24" fill="#A1A1AA" font-size="10">--bg-canvas</text>
+      <text class="sans" x="14" y="74" fill="#F4F4F6" font-size="14" font-weight="600">Obsidian Ink</text>
+      <text class="mono" x="14" y="96" fill="#71717A" font-size="11">#09090B · BASE</text>
+
+      <!-- Swatch 2 -->
+      <rect x="220" y="0" width="206" height="114" rx="12" fill="#111114" stroke="#2A2A32"/>
+      <text class="mono" x="234" y="24" fill="#A1A1AA" font-size="10">--bg-elevated</text>
+      <text class="sans" x="234" y="74" fill="#F4F4F6" font-size="14" font-weight="600">Atelier Surface</text>
+      <text class="mono" x="234" y="96" fill="#71717A" font-size="11">#111114 · CARD</text>
+
+      <!-- Swatch 3 -->
+      <rect x="440" y="0" width="206" height="114" rx="12" fill="#18181D" stroke="#2A2A32"/>
+      <text class="mono" x="454" y="24" fill="#A1A1AA" font-size="10">--bg-subtle</text>
+      <text class="sans" x="454" y="74" fill="#F4F4F6" font-size="14" font-weight="600">Graphite Well</text>
+      <text class="mono" x="454" y="96" fill="#71717A" font-size="11">#18181D · HOVER</text>
+
+      <!-- Swatch 4 -->
+      <rect x="660" y="0" width="210" height="114" rx="12" fill="#111114" stroke="#3F3F46"/>
+      <line x1="674" y1="48" x2="856" y2="48" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+      <text class="mono" x="674" y="24" fill="#A1A1AA" font-size="10">--border-hairline</text>
+      <text class="sans" x="674" y="74" fill="#F4F4F6" font-size="14" font-weight="600">1px Hairline</text>
+      <text class="mono" x="674" y="96" fill="#71717A" font-size="11">rgba(255,255,255,.08)</text>
+    </g>
+
+    <!-- Row 2: Brand & Signals -->
+    <g transform="translate(0, 156)">
+      <!-- Amber Primary -->
+      <rect x="0" y="0" width="280" height="122" rx="12" fill="#E8A855"/>
+      <text class="mono" x="16" y="24" fill="#09090B" font-size="10" font-weight="600">--brand-amber · PRIMARY ACCENT</text>
+      <text class="sans" x="16" y="78" fill="#09090B" font-size="18" font-weight="700">Atelier Amber</text>
+      <text class="mono" x="16" y="102" fill="#2A1D0B" font-size="11">#E8A855 · 9.8:1 AAA</text>
+
+      <!-- Signal Teal -->
+      <rect x="294" y="0" width="186" height="122" rx="12" fill="#111114" stroke="#222228"/>
+      <rect x="310" y="16" width="154" height="36" rx="6" fill="#5EEAD4"/>
+      <text class="sans" x="310" y="78" fill="#F4F4F6" font-size="14" font-weight="600">Signal Teal</text>
+      <text class="mono" x="310" y="100" fill="#5EEAD4" font-size="11">#5EEAD4 · 14.1:1 AAA</text>
+
+      <!-- Signal Rose -->
+      <rect x="494" y="0" width="180" height="122" rx="12" fill="#111114" stroke="#222228"/>
+      <rect x="510" y="16" width="148" height="36" rx="6" fill="#FB7185"/>
+      <text class="sans" x="510" y="78" fill="#F4F4F6" font-size="14" font-weight="600">Signal Rose</text>
+      <text class="mono" x="510" y="100" fill="#FB7185" font-size="11">#FB7185 · 7.4:1 AAA</text>
+
+      <!-- Text Hierarchy -->
+      <rect x="688" y="0" width="182" height="122" rx="12" fill="#111114" stroke="#222228"/>
+      <text class="sans" x="704" y="34" fill="#F4F4F6" font-size="13" font-weight="600">#F4F4F6 · 18.2:1</text>
+      <text class="sans" x="704" y="64" fill="#A1A1AA" font-size="13">#A1A1AA · 7.7:1</text>
+      <text class="sans" x="704" y="94" fill="#71717A" font-size="13">#71717A · 4.6:1 AA</text>
+    </g>
+
+    <!-- Usage Proportion Bar -->
+    <g transform="translate(0, 294)">
+      <rect x="0" y="0" width="870" height="118" rx="12" fill="#111114" stroke="#222228"/>
+      <text class="mono" x="18" y="26" fill="#A1A1AA" font-size="11" letter-spacing="1.2">COLOR RATIO RULE · 88% OBSIDIAN / 9% TEXT &amp; HAIRLINES / 3% AMBER &amp; TEAL</text>
+      <rect x="18" y="44" width="660" height="22" rx="4" fill="#18181D" stroke="#2E2E36"/>
+      <rect x="684" y="44" width="106" height="22" rx="4" fill="#A1A1AA"/>
+      <rect x="796" y="44" width="44" height="22" rx="4" fill="#E8A855"/>
+      <rect x="844" y="44" width="12" height="22" rx="4" fill="#5EEAD4"/>
+      <text class="sans" x="18" y="94" fill="#71717A" font-size="12">原则：彻底戒掉多色霓虹渐变与泛紫阴影；色彩只用来标识品牌核心、实时状态与关键动作。</text>
+    </g>
+  </g>
+
+  <line x1="64" y1="596" x2="1376" y2="596" stroke="#222228" stroke-width="1"/>
+
+  <!-- SECTION 03: TYPOGRAPHY (Bottom Left) -->
+  <g transform="translate(64, 624)">
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.8">03 / TYPOGRAPHY — EDITORIAL SERIF × GEOMETRIC SANS × TABULAR MONO</text>
+
+    <rect x="0" y="28" width="640" height="292" rx="14" fill="#111114" stroke="#222228"/>
+
+    <!-- Display Sample -->
+    <text class="mono" x="24" y="56" fill="#71717A" font-size="10">DISPLAY · 64–84PX · INTER 600 + INSTRUMENT SERIF ITALIC</text>
+    <text class="sans" x="24" y="108" fill="#F4F4F6" font-size="44" font-weight="600" letter-spacing="-1.6">Tools crafted</text>
+    <text class="serif" x="278" y="108" fill="#E8A855" font-size="50" font-style="italic">to disappear.</text>
+
+    <line x1="24" y1="130" x2="616" y2="130" stroke="#222228" stroke-width="1"/>
+
+    <!-- Section Title Sample -->
+    <text class="mono" x="24" y="156" fill="#71717A" font-size="10">SECTION H2 · 36PX · INTER / NOTO SANS SC 600</text>
+    <text class="sans" x="24" y="192" fill="#F4F4F6" font-size="26" font-weight="600" letter-spacing="-0.6">开源作品矩阵 · Open Source Craft</text>
+
+    <line x1="24" y1="212" x2="616" y2="212" stroke="#222228" stroke-width="1"/>
+
+    <!-- Body + Mono Sample -->
+    <text class="mono" x="24" y="236" fill="#71717A" font-size="10">BODY 14PX / 1.7 + MONO 12PX TABULAR-NUMS</text>
+    <text class="sans" x="24" y="262" fill="#A1A1AA" font-size="14">从 AI Agent 技能、IDE 插件到前端工具链与桌面应用——每件作品都经过跨模型审查与实机验证。</text>
+    <text class="mono" x="24" y="294" fill="#5EEAD4" font-size="12">01 / PROJECTS · npm 0.1.5 · gzip 30.5KB · 2026.11 · MIT</text>
+  </g>
+
+  <!-- SECTION 04: CORE COMPONENTS (Bottom Right) -->
+  <g transform="translate(736, 624)">
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.8">04 / CORE ATOMIC COMPONENTS</text>
+
+    <rect x="0" y="28" width="640" height="292" rx="14" fill="#111114" stroke="#222228"/>
+
+    <!-- Row 1: Buttons & Language Segmented Toggle -->
+    <g transform="translate(24, 52)">
+      <text class="mono" x="0" y="0" fill="#71717A" font-size="10">PRIMARY / SECONDARY CTA &amp; SEGMENTED LANG TOGGLE</text>
+
+      <!-- Primary CTA -->
+      <rect x="0" y="14" width="168" height="40" rx="20" fill="url(#amberFill)"/>
+      <text class="sans" x="84" y="39" text-anchor="middle" fill="#09090B" font-size="13" font-weight="600">Explore Projects →</text>
+
+      <!-- Secondary CTA -->
+      <rect x="182" y="14" width="150" height="40" rx="20" fill="#18181D" stroke="#32323C"/>
+      <text class="sans" x="257" y="39" text-anchor="middle" fill="#F4F4F6" font-size="13" font-weight="500">GitHub Org ↗</text>
+
+      <!-- Segmented Language Toggle (Replaces native select) -->
+      <rect x="466" y="18" width="126" height="32" rx="16" fill="#09090B" stroke="#2A2A32"/>
+      <rect x="470" y="22" width="58" height="24" rx="12" fill="#22222A"/>
+      <text class="mono" x="499" y="38" text-anchor="middle" fill="#F4F4F6" font-size="11" font-weight="600">中文</text>
+      <text class="mono" x="560" y="38" text-anchor="middle" fill="#71717A" font-size="11">EN</text>
+    </g>
+
+    <!-- Row 2: Badges & Tags -->
+    <g transform="translate(24, 134)">
+      <text class="mono" x="0" y="0" fill="#71717A" font-size="10">STATUS BADGES &amp; HAIRLINE META TAGS</text>
+
+      <rect x="0" y="14" width="132" height="26" rx="13" fill="#132422" stroke="#1E4A44"/>
+      <circle cx="15" cy="27" r="3.5" fill="#5EEAD4"/>
+      <text class="mono" x="26" y="31" fill="#5EEAD4" font-size="11">LIVE · 04 ACTIVE</text>
+
+      <rect x="144" y="14" width="96" height="26" rx="6" fill="#241C11" stroke="#5C401D"/>
+      <text class="mono" x="192" y="31" text-anchor="middle" fill="#E8A855" font-size="11">npm 0.1.5</text>
+
+      <rect x="252" y="14" width="72" height="26" rx="6" fill="#18181D" stroke="#2A2A32"/>
+      <text class="mono" x="288" y="31" text-anchor="middle" fill="#A1A1AA" font-size="11">Vue 3</text>
+
+      <rect x="334" y="14" width="76" height="26" rx="6" fill="#18181D" stroke="#2A2A32"/>
+      <text class="mono" x="372" y="31" text-anchor="middle" fill="#A1A1AA" font-size="11">Vite 8</text>
+
+      <rect x="420" y="14" width="98" height="26" rx="6" fill="#18181D" stroke="#2A2A32"/>
+      <text class="mono" x="469" y="31" text-anchor="middle" fill="#A1A1AA" font-size="11">Shadow DOM</text>
+    </g>
+
+    <!-- Row 3: Terminal Install Block -->
+    <g transform="translate(24, 202)">
+      <text class="mono" x="0" y="0" fill="#71717A" font-size="10">INSTALL BLOCK COMPONENT</text>
+      <rect x="0" y="12" width="592" height="84" rx="10" fill="#0B0B0E" stroke="#26262E"/>
+      <line x1="0" y1="42" x2="592" y2="42" stroke="#222228" stroke-width="1"/>
+      <text class="mono" x="14" y="31" fill="#A1A1AA" font-size="10.5">CLI · PNPM / NPM</text>
+      <rect x="514" y="19" width="66" height="18" rx="4" fill="#132422" stroke="#1E4A44"/>
+      <text class="mono" x="547" y="31" text-anchor="middle" fill="#5EEAD4" font-size="10">Copied ✓</text>
+      <text class="mono" x="16" y="72" fill="#E8A855" font-size="13">$</text>
+      <text class="mono" x="32" y="72" fill="#F4F4F6" font-size="13">pnpm add -D</text>
+      <text class="mono" x="128" y="72" fill="#5EEAD4" font-size="13">@rinova/playground</text>
+    </g>
+  </g>
+</svg>

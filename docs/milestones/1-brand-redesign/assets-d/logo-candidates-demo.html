@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JR Logo Candidates &amp; Motion Demo (3 款全新重构方案对比)</title>
+<style>
+  :root {
+    --bg-canvas: #09090b;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181d;
+    --bg-well: #0a0a0d;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-amber: rgba(232, 168, 85, 0.5);
+    --border-amber-muted: #3d2e1a;
+
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --text-inverse: #09090b;
+
+    --brand-amber: #e8a855;
+    --signal-teal: #5eead4;
+
+    --gradient-cta: linear-gradient(135deg, #f3c47d 0%, #d9943b 100%);
+    --gradient-rim: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.55) 50%, transparent 100%);
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 64px;
+    padding: 0 36px;
+    background: rgba(9, 9, 11, 0.86);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--brand-amber);
+  }
+  .topbar-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 44px 32px 84px;
+  }
+  .intro {
+    margin-bottom: 36px;
+  }
+  .intro h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+  }
+  .intro p {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    max-width: 720px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: border-color 220ms ease;
+  }
+  .card:hover { border-color: var(--border-strong); }
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px; height: 1px;
+    background: var(--gradient-rim);
+    opacity: 0.45;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--brand-amber);
+  }
+  .card h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .card .desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    min-height: 44px;
+  }
+
+  /* Preview Stage */
+  .stage {
+    background: var(--bg-well);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 210px;
+  }
+  .logo-hero-box {
+    width: 84px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-hero-box svg {
+    width: 76px;
+    height: 76px;
+    overflow: visible;
+  }
+
+  /* Mode Switcher inside each card */
+  .mode-pills {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    gap: 2px;
+  }
+  .mode-pills button {
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    transition: all 180ms ease;
+  }
+  .mode-pills button.active {
+    background: var(--bg-amber-badge);
+    color: var(--brand-amber);
+  }
+
+  /* Multi-size strip */
+  .scale-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #0d0d11;
+    border: 1px solid var(--border-hairline);
+  }
+  .scale-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* Nav preview bar inside card */
+  .mini-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #0b0b0e;
+    border: 1px solid var(--border-hairline);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .mini-nav svg { width: 20px; height: 20px; }
+
+  .boot-btn {
+    height: 40px;
+    border-radius: 999px;
+    border: none;
+    background: var(--gradient-cta);
+    color: var(--text-inverse);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: filter 180ms ease, transform 180ms var(--ease-out-expo);
+  }
+  .boot-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  /* ── MOTION DEFINITIONS FOR ALL 3 CANDIDATES ── */
+
+  /* 1. PRISM II (Symmetric Diamond + < > + Amber Core) */
+  [data-mode="trace"] .c1-frame-dim { stroke: rgba(244, 244, 246, 0.16); }
+  [data-mode="trace"] .c1-beam {
+    stroke: var(--brand-amber);
+    stroke-dasharray: 22 56;
+    stroke-dashoffset: 78;
+    animation: dashLoop78 1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    filter: drop-shadow(0 0 6px rgba(232, 168, 85, 0.45));
+  }
+  [data-mode="trace"] .c1-core {
+    transform-origin: 16px 16px;
+    animation: breathScale 1.4s ease-in-out infinite;
+  }
+  [data-mode="pulse"] .c1-brackets {
+    animation: subtleFade 1.8s ease-in-out infinite;
+  }
+  [data-mode="pulse"] .c1-echo {
+    transform-origin: 16px 16px;
+    animation: echoRing 1.8s var(--ease-out-expo) infinite;
+  }
+  [data-mode="static"] .c1-beam,
+  [data-mode="static"] .c1-echo { opacity: 0; }
+
+  /* 2. JR MONOGRAM (Architectural Frame + J & R) */
+  [data-mode="trace"] .c2-frame-dim { stroke: rgba(244, 244, 246, 0.16); }
+  [data-mode="trace"] .c2-beam {
+    stroke: var(--brand-amber);
+    stroke-dasharray: 26 70;
+    stroke-dashoffset: 96;
+    animation: dashLoop96 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    filter: drop-shadow(0 0 6px rgba(232, 168, 85, 0.45));
+  }
+  [data-mode="trace"] .c2-spark {
+    transform-origin: 23.5px 22.5px;
+    animation: breathScale 1.5s ease-in-out infinite;
+  }
+  [data-mode="pulse"] .c2-echo {
+    transform-origin: 16px 16px;
+    animation: echoRing 1.8s var(--ease-out-expo) infinite;
+  }
+  [data-mode="static"] .c2-beam,
+  [data-mode="static"] .c2-echo { opacity: 0; }
+
+  /* 3. ECLIPSE COMPASS (Circular Precision Ring + Orbital Arc + Sun Core) */
+  [data-mode="trace"] .c3-ring-dim { stroke: rgba(244, 244, 246, 0.16); }
+  [data-mode="trace"] .c3-beam {
+    stroke: var(--brand-amber);
+    stroke-dasharray: 24 55;
+    stroke-dashoffset: 79;
+    animation: dashLoop79 1.35s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(232, 168, 85, 0.45));
+  }
+  [data-mode="trace"] .c3-orbit-group {
+    transform-origin: 16px 16px;
+    animation: spinSlow 3.6s linear infinite;
+  }
+  [data-mode="pulse"] .c3-echo {
+    transform-origin: 16px 16px;
+    animation: echoRing 1.8s var(--ease-out-expo) infinite;
+  }
+  [data-mode="pulse"] .c3-core {
+    transform-origin: 16px 16px;
+    animation: breathScale 1.8s ease-in-out infinite;
+  }
+  [data-mode="static"] .c3-beam,
+  [data-mode="static"] .c3-echo { opacity: 0; }
+
+  @keyframes dashLoop78 { to { stroke-dashoffset: 0; } }
+  @keyframes dashLoop96 { to { stroke-dashoffset: 0; } }
+  @keyframes dashLoop79 { to { stroke-dashoffset: 0; } }
+  @keyframes breathScale { 0%, 100% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.16); opacity: 1; } }
+  @keyframes subtleFade { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+  @keyframes echoRing { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.48); } }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  /* ── Fullscreen Boot Overlay ── */
+  .boot-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: radial-gradient(60% 50% at 50% 46%, rgba(232, 168, 85, 0.08), #09090b 68%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 380ms var(--ease-out-expo), transform 420ms var(--ease-out-expo);
+  }
+  .boot-overlay.active { opacity: 1; pointer-events: all; }
+  .boot-overlay.closing { opacity: 0; transform: scale(1.03); }
+
+  .boot-svg-slot svg { width: 92px; height: 92px; overflow: visible; }
+  .boot-draw {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    animation: drawIn 850ms var(--ease-out-expo) 140ms forwards;
+  }
+  .boot-draw-delay {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    animation: drawIn 650ms var(--ease-out-expo) 460ms forwards;
+  }
+  .boot-pop {
+    transform-origin: center;
+    transform: scale(0);
+    opacity: 0;
+    animation: popIn 480ms var(--ease-spring) 120ms forwards;
+  }
+  @keyframes drawIn { to { stroke-dashoffset: 0; } }
+  @keyframes popIn { to { transform: scale(1); opacity: 1; } }
+
+  .boot-bar-track {
+    width: 160px; height: 1.5px; background: rgba(255, 255, 255, 0.08); border-radius: 2px; overflow: hidden;
+  }
+  .boot-bar-fill {
+    width: 100%; height: 100%; background: var(--gradient-cta); transform-origin: left center; transform: scaleX(0);
+  }
+  .boot-status {
+    display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+  }
+
+  @media (max-width: 980px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .topbar { padding: 0 20px; }
+    .main { padding: 28px 20px 64px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="boot-overlay" id="boot-overlay">
+  <div class="boot-svg-slot" id="boot-svg-slot"></div>
+  <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.22em">JOVE RINA ATELIER</div>
+  <div class="boot-status">
+    <div class="boot-bar-track"><div class="boot-bar-fill" id="boot-bar"></div></div>
+    <span style="color:var(--brand-amber);min-width:34px;text-align:right" id="boot-pct">00%</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <span class="topbar-title">JR LOGO REDESIGN · 3 CANDIDATES</span>
+  <span class="topbar-sub">已移除突兀斜线并修复顶点闭合 · 可切换静态 / 光流加载 / 脉冲 / 启动动画</span>
+</header>
+
+<main class="main">
+  <div class="intro">
+    <h1>3 款全新 Logo 方案对比与 Motion 演示</h1>
+    <p>完全遵循方案 D（黑曜底 `#09090B` + 银白 `#F4F4F6` + 暖琥珀 `#E8A855`），每款均保证绝对几何秩序与零多余杂线。你可以切换每张卡片的动效状态，并点击底部按钮体验各自的全屏启动加载。</p>
+  </div>
+
+  <div class="grid-3">
+
+    <!-- CANDIDATE 1: JR PRISM II (Symmetric Optical Brackets + Amber Diamond Core) -->
+    <article class="card" data-card="1">
+      <div>
+        <div class="kicker">CANDIDATE 01 · RECOMMENDED</div>
+        <h2>Prism Aperture（对称折光棱镜）</h2>
+      </div>
+      <p class="desc">完全对称的闭合菱形外框 + 左右 `< >` 光学代码折角 + 居中暖琥珀菱形内核。零多余斜线，兼具「代码括号 × 光学棱镜 × AI 火种」三重隐喻。</p>
+
+      <div class="stage" data-mode="trace" id="stage-1">
+        <div class="logo-hero-box">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path class="c1-echo" d="M16 2.5 L29.5 16 L16 29.5 L2.5 16 Z" stroke="#E8A855" stroke-width="1"/>
+            <path class="c1-frame-dim" d="M16 2.5 L29.5 16 L16 29.5 L2.5 16 Z" stroke="#F4F4F6" stroke-width="1.8" stroke-linejoin="miter"/>
+            <path class="c1-beam" d="M16 2.5 L29.5 16 L16 29.5 L2.5 16 Z" stroke-width="2" stroke-linejoin="miter"/>
+            <g class="c1-brackets">
+              <path d="M12.5 10.5 L7.5 16 L12.5 21.5" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19.5 10.5 L24.5 16 L19.5 21.5" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <path class="c1-core" d="M16 12.2 L19.8 16 L16 19.8 L12.2 16 Z" fill="#E8A855"/>
+          </svg>
+        </div>
+        <div class="mode-pills" data-target="stage-1">
+          <button data-m="static">静态</button>
+          <button class="active" data-m="trace">光流加载</button>
+          <button data-m="pulse">脉冲呼吸</button>
+        </div>
+      </div>
+
+      <div class="scale-strip">
+        <div class="scale-item">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.5 L29.5 16 L16 29.5 L2.5 16 Z" stroke="#F4F4F6" stroke-width="2.4"/>
+            <path d="M12.5 11 L8 16 L12.5 21" stroke="#F4F4F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19.5 11 L24 16 L19.5 21" stroke="#F4F4F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 12.2 L19.8 16 L16 19.8 L12.2 16 Z" fill="#E8A855"/>
+          </svg>
+          <span>16px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.5 L29.5 16 L16 29.5 L2.5 16 Z" stroke="#F4F4F6" stroke-width="1.9"/>
+            <path d="M12.5 10.5 L7.5 16 L12.5 21.5" stroke="#F4F4F6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19.5 10.5 L24.5 16 L19.5 21.5" stroke="#F4F4F6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 12.2 L19.8 16 L16 19.8 L12.2 16 Z" fill="#E8A855"/>
+          </svg>
+          <span>24px</span>
+        </div>
+        <div class="mini-nav">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.5 L29.5 16 L16 29.5 L2.5 16 Z" stroke="#F4F4F6" stroke-width="1.9"/>
+            <path d="M12.5 10.5 L7.5 16 L12.5 21.5" stroke="#F4F4F6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19.5 10.5 L24.5 16 L19.5 21.5" stroke="#F4F4F6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 12.2 L19.8 16 L16 19.8 L12.2 16 Z" fill="#E8A855"/>
+          </svg>
+          <span>Jove Rina</span>
+        </div>
+      </div>
+
+      <button class="boot-btn" data-boot="1">▶ 体验方案 1 启动加载</button>
+    </article>
+
+    <!-- CANDIDATE 2: JR ARCHITECTURAL MONOGRAM -->
+    <article class="card" data-card="2">
+      <div>
+        <div class="kicker">CANDIDATE 02 · MONOGRAM</div>
+        <h2>Atelier Monogram（建筑字母印记）</h2>
+      </div>
+      <p class="desc">极简圆角方框内嵌精密等宽 `J` + `R` 字母结构，暖琥珀色仅作为右侧 `R` 的斜腿落笔或右下角标点，结构严谨且品牌名直读性最强。</p>
+
+      <div class="stage" data-mode="trace" id="stage-2">
+        <div class="logo-hero-box">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect class="c2-echo" x="3" y="3" width="26" height="26" rx="6" stroke="#E8A855" stroke-width="1"/>
+            <rect class="c2-frame-dim" x="3" y="3" width="26" height="26" rx="6" stroke="#F4F4F6" stroke-width="1.8"/>
+            <rect class="c2-beam" x="3" y="3" width="26" height="26" rx="6" stroke-width="2"/>
+            <!-- Clean J -->
+            <path d="M12.5 9.5 V19 C12.5 21.2 11 22.5 8.8 22.5" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round"/>
+            <!-- Clean R without awkward overlap -->
+            <path d="M17 22.5 V9.5 H20.8 C22.8 9.5 24 10.7 24 12.6 C24 14.5 22.8 15.8 20.8 15.8 H17" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.5 15.8 L24.2 22.5" stroke="#E8A855" stroke-width="2" stroke-linecap="round"/>
+            <circle class="c2-spark" cx="23.5" cy="22.5" r="0.1" fill="transparent"/>
+          </svg>
+        </div>
+        <div class="mode-pills" data-target="stage-2">
+          <button data-m="static">静态</button>
+          <button class="active" data-m="trace">光流加载</button>
+          <button data-m="pulse">脉冲呼吸</button>
+        </div>
+      </div>
+
+      <div class="scale-strip">
+        <div class="scale-item">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="#F4F4F6" stroke-width="2.4"/>
+            <path d="M12.5 9.5 V19 C12.5 21.2 11 22.5 8.8 22.5" stroke="#F4F4F6" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M17 22.5 V9.5 H20.8 C22.8 9.5 24 10.7 24 12.6 C24 14.5 22.8 15.8 20.8 15.8 H17" stroke="#F4F4F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.5 15.8 L24.2 22.5" stroke="#E8A855" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span>16px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="#F4F4F6" stroke-width="1.9"/>
+            <path d="M12.5 9.5 V19 C12.5 21.2 11 22.5 8.8 22.5" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 22.5 V9.5 H20.8 C22.8 9.5 24 10.7 24 12.6 C24 14.5 22.8 15.8 20.8 15.8 H17" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.5 15.8 L24.2 22.5" stroke="#E8A855" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>24px</span>
+        </div>
+        <div class="mini-nav">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="#F4F4F6" stroke-width="1.9"/>
+            <path d="M12.5 9.5 V19 C12.5 21.2 11 22.5 8.8 22.5" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 22.5 V9.5 H20.8 C22.8 9.5 24 10.7 24 12.6 C24 14.5 22.8 15.8 20.8 15.8 H17" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.5 15.8 L24.2 22.5" stroke="#E8A855" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Jove Rina</span>
+        </div>
+      </div>
+
+      <button class="boot-btn" data-boot="2">▶ 体验方案 2 启动加载</button>
+    </article>
+
+    <!-- CANDIDATE 3: ECLIPSE COMPASS -->
+    <article class="card" data-card="3">
+      <div>
+        <div class="kicker">CANDIDATE 03 · OPTICAL ECLIPSE</div>
+        <h2>Solaris Orbit（日蚀星环仪）</h2>
+      </div>
+      <p class="desc">完美契合首页「黑曜琥珀星云」主题：外层精密圆环 + 偏心 270° 极细轨道弧 + 暖琥珀日蚀核心与卫星光点，做加载旋转动画浑然天成。</p>
+
+      <div class="stage" data-mode="trace" id="stage-3">
+        <div class="logo-hero-box">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle class="c3-echo" cx="16" cy="16" r="12.5" stroke="#E8A855" stroke-width="1"/>
+            <circle class="c3-ring-dim" cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+            <circle class="c3-beam" cx="16" cy="16" r="12.5" stroke-width="2.1" transform="rotate(-90 16 16)"/>
+            <g class="c3-orbit-group">
+              <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+            </g>
+            <circle class="c3-core" cx="16" cy="16" r="3.4" fill="#E8A855"/>
+          </svg>
+        </div>
+        <div class="mode-pills" data-target="stage-3">
+          <button data-m="static">静态</button>
+          <button class="active" data-m="trace">光流加载</button>
+          <button data-m="pulse">脉冲呼吸</button>
+        </div>
+      </div>
+
+      <div class="scale-strip">
+        <div class="scale-item">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="2.4"/>
+            <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="3.8" fill="#E8A855"/>
+          </svg>
+          <span>16px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.9"/>
+            <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+            <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+          </svg>
+          <span>24px</span>
+        </div>
+        <div class="mini-nav">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.9"/>
+            <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+            <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+          </svg>
+          <span>Jove Rina</span>
+        </div>
+      </div>
+
+      <button class="boot-btn" data-boot="3">▶ 体验方案 3 启动加载</button>
+    </article>
+
+  </div>
+</main>
+
+<script>
+(() => {
+  // Mode pills inside each card
+  document.querySelectorAll('.mode-pills').forEach(group => {
+    const stage = document.getElementById(group.dataset.target);
+    group.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stage.dataset.mode = btn.dataset.m;
+        group.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+  });
+
+  // Boot templates for the 3 candidates
+  const BOOT_SVGS = {
+    '1': `<svg viewBox="0 0 32 32" fill="none">
+      <path class="boot-draw" d="M16 2.5 L29.5 16 L16 29.5 L2.5 16 Z" stroke="#F4F4F6" stroke-width="1.8" stroke-linejoin="miter"/>
+      <path class="boot-draw-delay" d="M12.5 10.5 L7.5 16 L12.5 21.5" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="boot-draw-delay" d="M19.5 10.5 L24.5 16 L19.5 21.5" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="boot-pop" d="M16 12.2 L19.8 16 L16 19.8 L12.2 16 Z" fill="#E8A855"/>
+    </svg>`,
+    '2': `<svg viewBox="0 0 32 32" fill="none">
+      <rect class="boot-draw" x="3" y="3" width="26" height="26" rx="6" stroke="#F4F4F6" stroke-width="1.8"/>
+      <path class="boot-draw-delay" d="M12.5 9.5 V19 C12.5 21.2 11 22.5 8.8 22.5" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round"/>
+      <path class="boot-draw-delay" d="M17 22.5 V9.5 H20.8 C22.8 9.5 24 10.7 24 12.6 C24 14.5 22.8 15.8 20.8 15.8 H17" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="boot-draw-delay" d="M20.5 15.8 L24.2 22.5" stroke="#E8A855" stroke-width="2" stroke-linecap="round"/>
+    </svg>`,
+    '3': `<svg viewBox="0 0 32 32" fill="none">
+      <circle class="boot-draw" cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+      <path class="boot-draw-delay" d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+      <circle class="boot-pop" cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+      <circle class="boot-pop" cx="16" cy="16" r="3.4" fill="#E8A855"/>
+    </svg>`
+  };
+
+  const overlay = document.getElementById('boot-overlay');
+  const slot = document.getElementById('boot-svg-slot');
+  const bar = document.getElementById('boot-bar');
+  const pct = document.getElementById('boot-pct');
+  let timer = null;
+
+  document.querySelectorAll('[data-boot]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      clearTimeout(timer);
+      slot.innerHTML = BOOT_SVGS[btn.dataset.boot];
+      bar.style.transform = 'scaleX(0)';
+      pct.textContent = '00%';
+      overlay.classList.remove('closing');
+      overlay.classList.add('active');
+
+      const start = performance.now();
+      const dur = 1450;
+      function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 2.4);
+        bar.style.transform = `scaleX(${eased})`;
+        pct.textContent = String(Math.round(eased * 100)).padStart(2, '0') + '%';
+        if (p < 1) requestAnimationFrame(tick);
+        else {
+          timer = setTimeout(() => {
+            overlay.classList.add('closing');
+            setTimeout(() => overlay.classList.remove('active', 'closing'), 380);
+          }, 260);
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+  });
+})();
+</script>
+</body>
+</html>

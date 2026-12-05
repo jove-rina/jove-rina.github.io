@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1780" width="1440" height="1780">
+  <defs>
+    <style>
+      .serif { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <radialGradient id="topAmberGlow" cx="62%" cy="14%" r="44%">
+      <stop offset="0%" stop-color="#E8A855" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#E8A855" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3C47D"/>
+      <stop offset="100%" stop-color="#D9943B"/>
+    </linearGradient>
+    <linearGradient id="amberRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8A855" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8A855" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#E8A855" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="1780" fill="#09090B"/>
+  <rect width="1440" height="580" fill="url(#topAmberGlow)"/>
+
+  <!-- TOP NAV (JR Prism + Breadcrumb + ⌘K + Lang) -->
+  <rect x="0" y="0" width="1440" height="64" fill="#09090B" fill-opacity="0.9"/>
+  <line x1="0" y1="64" x2="1440" y2="64" stroke="#222228"/>
+  <g transform="translate(140, 0)">
+    <g transform="translate(0, 18)">
+      <polygon points="14,1 27,14 14,27 1,14" fill="none" stroke="#F4F4F6" stroke-width="1.7"/>
+      <path d="M 14 5.5 L 21 12.5 L 14 19.5 L 9.5 15" fill="none" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="12.5" r="2.2" fill="#E8A855"/>
+      <text class="sans" x="38" y="19" fill="#A1A1AA" font-size="14">Jove Rina</text>
+      <text class="mono" x="114" y="19" fill="#52525B" font-size="14">/</text>
+      <text class="sans" x="132" y="19" fill="#F4F4F6" font-size="14" font-weight="600">Rinova Playground</text>
+    </g>
+    <g transform="translate(888, 16)">
+      <rect x="0" y="0" width="90" height="32" rx="16" fill="#111114" stroke="#26262E"/>
+      <text class="mono" x="45" y="20" text-anchor="middle" fill="#E8A855" font-size="11">⌘K Ask</text>
+      <rect x="102" y="0" width="84" height="32" rx="16" fill="#111114" stroke="#26262E"/>
+      <rect x="106" y="4" width="38" height="24" rx="12" fill="#22222A"/>
+      <text class="mono" x="125" y="20" text-anchor="middle" fill="#F4F4F6" font-size="10.5" font-weight="600">中</text>
+      <text class="mono" x="164" y="20" text-anchor="middle" fill="#71717A" font-size="10.5">EN</text>
+      <rect x="198" y="0" width="74" height="32" rx="16" fill="#111114" stroke="#26262E"/>
+      <text class="mono" x="235" y="20" text-anchor="middle" fill="#A1A1AA" font-size="10.5">← Home</text>
+    </g>
+  </g>
+
+  <!-- SPATIAL LAB HERO (Plan C Architecture × Plan A Obsidian Amber Tokens) -->
+  <g transform="translate(140, 114)">
+    <rect x="0" y="0" width="232" height="28" rx="14" fill="#151310" stroke="#3D2E1A"/>
+    <circle cx="16" cy="14" r="3" fill="#E8A855"/>
+    <text class="mono" x="28" y="18" fill="#E8A855" font-size="10.5" letter-spacing="1.2">NODE 01 · RINOVA TOOLCHAIN</text>
+
+    <text class="sans" x="0" y="88" fill="#F4F4F6" font-size="54" font-weight="600" letter-spacing="-1.8">Rinova Playground</text>
+    <text class="sans" x="0" y="128" fill="#A1A1AA" font-size="16">面向 Vue 3 与 AI Agent 的「文件即场景」组件实验台——</text>
+    <text class="sans" x="0" y="154" fill="#A1A1AA" font-size="16">放入 .vue 自动衍生交互画布、源码视图与机器可读 API 契约。</text>
+
+    <!-- Interactive Package Manager Terminal (Re-toned to Obsidian Amber) -->
+    <g transform="translate(0, 188)">
+      <rect x="0" y="0" width="564" height="148" rx="14" fill="#111114" stroke="#26262E"/>
+      <line x1="0" y1="42" x2="564" y2="42" stroke="#202028"/>
+      <rect x="12" y="9" width="58" height="24" rx="12" fill="#241C11" stroke="#5C401D"/>
+      <text class="mono" x="41" y="25" text-anchor="middle" fill="#E8A855" font-size="10.5" font-weight="600">pnpm</text>
+      <text class="mono" x="96" y="25" fill="#71717A" font-size="10.5">npm</text>
+      <text class="mono" x="142" y="25" fill="#71717A" font-size="10.5">bun</text>
+      <rect x="482" y="10" width="70" height="22" rx="11" fill="#132422" stroke="#1E4A44"/>
+      <text class="mono" x="517" y="25" text-anchor="middle" fill="#5EEAD4" font-size="10">Copy ✓</text>
+
+      <text class="mono" x="20" y="80" fill="#E8A855" font-size="13">$</text>
+      <text class="mono" x="36" y="80" fill="#F4F4F6" font-size="13">pnpm add -D @rinova/playground</text>
+      <text class="mono" x="20" y="114" fill="#71717A" font-size="12">npm 0.1.5 · MIT · GitHub · jove-rina ↗</text>
+    </g>
+
+    <!-- Right: Live Architecture Dataflow Topology (Obsidian + Single Amber Focus) -->
+    <g transform="translate(604, 10)">
+      <rect x="0" y="0" width="556" height="326" rx="14" fill="#111114" stroke="#26262E"/>
+      <line x1="28" y1="0" x2="528" y2="0" stroke="url(#amberRim)" stroke-width="1"/>
+      <text class="mono" x="22" y="30" fill="#A1A1AA" font-size="10.5" letter-spacing="1.4">LIVE ARCHITECTURE TOPOLOGY · INTERACTIVE</text>
+
+      <!-- Neutral Hairlines + Single Active Amber Pulse Line -->
+      <path d="M 154 166 C 210 166, 210 100, 272 100" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.4"/>
+      <path d="M 154 166 L 272 166" fill="none" stroke="#E8A855" stroke-width="1.8"/>
+      <path d="M 154 166 C 210 166, 210 234, 272 234" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.4"/>
+      <circle cx="212" cy="166" r="4" fill="#E8A855"/>
+
+      <!-- Source Node -->
+      <rect x="24" y="130" width="130" height="72" rx="12" fill="#18181D" stroke="#32323C"/>
+      <text class="mono" x="89" y="158" text-anchor="middle" fill="#71717A" font-size="10">SOURCE</text>
+      <text class="sans" x="89" y="182" text-anchor="middle" fill="#F4F4F6" font-size="14" font-weight="600">*.demo.vue</text>
+
+      <!-- Output Nodes -->
+      <rect x="272" y="72" width="256" height="54" rx="10" fill="#141418" stroke="#24242C"/>
+      <circle cx="292" cy="99" r="3" fill="#71717A"/>
+      <text class="sans" x="308" y="96" fill="#F4F4F6" font-size="13" font-weight="500">Interactive Live Stage</text>
+      <text class="mono" x="308" y="114" fill="#71717A" font-size="10">HMR + Responsive Width Slider</text>
+
+      <rect x="272" y="139" width="256" height="54" rx="10" fill="#1B1610" stroke="#E8A855" stroke-opacity="0.6"/>
+      <circle cx="292" cy="166" r="3.5" fill="#E8A855"/>
+      <text class="sans" x="308" y="163" fill="#F4F4F6" font-size="13" font-weight="600">API Contract + Manifest</text>
+      <text class="mono" x="308" y="181" fill="#E8A855" font-size="10">Props · Events · Slots · AI-Readable</text>
+
+      <rect x="272" y="206" width="256" height="54" rx="10" fill="#141418" stroke="#24242C"/>
+      <circle cx="292" cy="233" r="3" fill="#71717A"/>
+      <text class="sans" x="308" y="230" fill="#F4F4F6" font-size="13" font-weight="500">Shiki Highlighted Source</text>
+      <text class="mono" x="308" y="248" fill="#71717A" font-size="10">Zero-Runtime Build Highlight</text>
+
+      <text class="mono" x="22" y="302" fill="#71717A" font-size="10.5">HOVER ANY NODE TO INSPECT LIVE MODULE OUTPUT</text>
+    </g>
+  </g>
+
+  <!-- 01 / INTERACTIVE STAGE PREVIEW WITH VIEWPORT SLIDER -->
+  <g transform="translate(140, 496)">
+    <text class="mono" x="0" y="12" fill="#E8A855" font-size="11" letter-spacing="1.8">01 / INTERACTIVE STAGE PREVIEW</text>
+    <rect x="0" y="28" width="1160" height="390" rx="14" fill="#111114" stroke="#26262E"/>
+    <line x1="0" y1="74" x2="1160" y2="74" stroke="#202028"/>
+
+    <circle cx="24" cy="51" r="3.5" fill="#E8A855"/>
+    <text class="mono" x="40" y="55" fill="#F4F4F6" font-size="11.5">DataTable.demo.vue</text>
+    <g transform="translate(460, 38)">
+      <rect x="0" y="0" width="240" height="26" rx="13" fill="#09090B" stroke="#26262E"/>
+      <rect x="3" y="3" width="84" height="20" rx="10" fill="#241C11" stroke="#5C401D"/>
+      <text class="mono" x="45" y="17" text-anchor="middle" fill="#E8A855" font-size="10">Desktop</text>
+      <text class="mono" x="128" y="17" text-anchor="middle" fill="#71717A" font-size="10">Tablet</text>
+      <text class="mono" x="198" y="17" text-anchor="middle" fill="#71717A" font-size="10">Mobile</text>
+    </g>
+    <circle cx="1046" cy="51" r="3.5" fill="#5EEAD4"/>
+    <text class="mono" x="1136" y="55" text-anchor="end" fill="#A1A1AA" font-size="10.5">LIVE SANDBOX</text>
+
+    <rect x="20" y="92" width="1120" height="306" rx="10" fill="#0A0A0D" stroke="#202028"/>
+    <line x1="250" y1="92" x2="250" y2="398" stroke="#202028"/>
+    <line x1="800" y1="92" x2="800" y2="398" stroke="#202028"/>
+
+    <text class="mono" x="42" y="126" fill="#71717A" font-size="10">SCENES</text>
+    <rect x="36" y="140" width="194" height="30" rx="8" fill="#241C11" stroke="#5C401D"/>
+    <text class="mono" x="50" y="159" fill="#E8A855" font-size="11">DataTable.demo.vue</text>
+    <text class="mono" x="50" y="196" fill="#A1A1AA" font-size="11">CommandBar.demo.vue</text>
+    <text class="mono" x="50" y="226" fill="#71717A" font-size="11">AgentStream.demo.vue</text>
+
+    <text class="mono" x="276" y="126" fill="#A1A1AA" font-size="10">LIVE COMPONENT &amp; API CONTRACT</text>
+    <rect x="276" y="144" width="498" height="224" rx="10" fill="#111114" stroke="#222228"/>
+    <text class="mono" x="296" y="182" fill="#F4F4F6" font-size="11.5">columns: ColumnDef[]</text>
+    <text class="mono" x="296" y="216" fill="#E8A855" font-size="11.5">streaming: boolean = true</text>
+    <text class="mono" x="296" y="250" fill="#A1A1AA" font-size="11.5">onRowAction: (row) =&gt; void</text>
+    <rect x="296" y="286" width="152" height="36" rx="18" fill="url(#amberFill)"/>
+    <text class="sans" x="372" y="309" text-anchor="middle" fill="#09090B" font-size="12" font-weight="600">Simulate Event</text>
+
+    <text class="mono" x="824" y="126" fill="#71717A" font-size="10">EVENT LOG STREAM</text>
+    <text class="mono" x="824" y="160" fill="#F4F4F6" font-size="11">[12:04:01] emit('select', #04)</text>
+    <text class="mono" x="824" y="188" fill="#A1A1AA" font-size="11">[12:04:02] props.streaming = true</text>
+    <text class="mono" x="824" y="216" fill="#E8A855" font-size="11">[12:04:03] manifest synced ✓</text>
+  </g>
+
+  <!-- 02 / CAPABILITIES (Uniform Hairline Cards) -->
+  <g transform="translate(140, 960)">
+    <text class="mono" x="0" y="12" fill="#E8A855" font-size="11" letter-spacing="1.8">02 / CORE CAPABILITIES</text>
+    <g transform="translate(0, 32)">
+      <rect x="0" y="0" width="372" height="148" rx="14" fill="#111114" stroke="#222228"/>
+      <text class="mono" x="22" y="32" fill="#E8A855" font-size="11">01 // ZERO BOILERPLATE</text>
+      <text class="sans" x="22" y="64" fill="#F4F4F6" font-size="18" font-weight="600">File-as-Scene</text>
+      <text class="sans" x="22" y="94" fill="#A1A1AA" font-size="13.5">放入单个 .vue 文件即可自动生成</text>
+      <text class="sans" x="22" y="116" fill="#A1A1AA" font-size="13.5">侧栏、预览舞台与源码面板。</text>
+
+      <rect x="394" y="0" width="372" height="148" rx="14" fill="#111114" stroke="#222228"/>
+      <text class="mono" x="416" y="32" fill="#E8A855" font-size="11">02 // AGENT-READY</text>
+      <text class="sans" x="416" y="64" fill="#F4F4F6" font-size="18" font-weight="600">API Contract Manifest</text>
+      <text class="sans" x="416" y="94" fill="#A1A1AA" font-size="13.5">自动抽取 Props / Events / Slots</text>
+      <text class="sans" x="416" y="116" fill="#A1A1AA" font-size="13.5">输出可供 AI 精准调用的契约清单。</text>
+
+      <rect x="788" y="0" width="372" height="148" rx="14" fill="#111114" stroke="#222228"/>
+      <text class="mono" x="810" y="32" fill="#E8A855" font-size="11">03 // VITE 8 NATIVE</text>
+      <text class="sans" x="810" y="64" fill="#F4F4F6" font-size="18" font-weight="600">Instant HMR &amp; Shiki</text>
+      <text class="sans" x="810" y="94" fill="#A1A1AA" font-size="13.5">复用项目原生 Vite 配置，毫秒热更，</text>
+      <text class="sans" x="810" y="116" fill="#A1A1AA" font-size="13.5">构建期高亮零前端包体积负担。</text>
+    </g>
+  </g>
+
+  <!-- 03 / EVOLUTION FLOW (Amber Pulse Connector) -->
+  <g transform="translate(140, 1200)">
+    <text class="mono" x="0" y="12" fill="#E8A855" font-size="11" letter-spacing="1.8">03 / EVOLUTION FLOW</text>
+    <rect x="0" y="32" width="540" height="168" rx="14" fill="#111114" stroke="#222228"/>
+    <text class="mono" x="24" y="64" fill="#71717A" font-size="11">LEGACY WORKFLOW</text>
+    <text class="sans" x="24" y="98" fill="#F4F4F6" font-size="18" font-weight="600">配置繁重，文档与代码快速割裂</text>
+    <text class="sans" x="24" y="130" fill="#A1A1AA" font-size="13.5">维护独立文档构建链与手写类型表，AI 无法直接读取真实接口。</text>
+
+    <line x1="540" y1="116" x2="620" y2="116" stroke="#E8A855" stroke-width="1.6"/>
+    <circle cx="580" cy="116" r="4" fill="#E8A855"/>
+
+    <rect x="620" y="32" width="540" height="168" rx="14" fill="#15120E" stroke="#5C401D"/>
+    <text class="mono" x="644" y="64" fill="#E8A855" font-size="11">ATELIER WORKFLOW</text>
+    <text class="sans" x="644" y="98" fill="#F4F4F6" font-size="18" font-weight="600">单一 .vue 真相源，人机同步可读</text>
+    <text class="sans" x="644" y="130" fill="#A1A1AA" font-size="13.5">场景、源码、API 契约与 Agent 清单自动衍生，零维护漂移。</text>
+  </g>
+
+  <!-- PREV / NEXT -->
+  <g transform="translate(140, 1480)">
+    <line x1="0" y1="0" x2="1160" y2="0" stroke="#222228"/>
+    <rect x="0" y="30" width="564" height="96" rx="14" fill="#111114" stroke="#222228"/>
+    <text class="mono" x="24" y="62" fill="#71717A" font-size="11">← PREV PROJECT</text>
+    <text class="sans" x="24" y="96" fill="#F4F4F6" font-size="19" font-weight="600">Axure Utilities</text>
+
+    <rect x="596" y="30" width="564" height="96" rx="14" fill="#15120E" stroke="#5C401D"/>
+    <text class="mono" x="1136" y="62" text-anchor="end" fill="#E8A855" font-size="11">NEXT PROJECT →</text>
+    <text class="sans" x="1136" y="96" text-anchor="end" fill="#F4F4F6" font-size="19" font-weight="600">Rinova Devtools</text>
+  </g>
+
+  <!-- FLOATING OBSIDIAN AMBER COMMAND DOCK -->
+  <g transform="translate(460, 1682)">
+    <rect x="0" y="0" width="520" height="54" rx="27" fill="#111114" fill-opacity="0.96" stroke="#3D2E1A" stroke-width="1.2"/>
+    <circle cx="28" cy="27" r="4.5" fill="#E8A855"/>
+    <text class="sans" x="48" y="32" fill="#A1A1AA" font-size="13">Quick jump to any project or copy install command...</text>
+    <rect x="454" y="14" width="46" height="26" rx="13" fill="#18181D" stroke="#2E2E38"/>
+    <text class="mono" x="477" y="31" text-anchor="middle" fill="#E8A855" font-size="11">⌘K</text>
+  </g>
+</svg>

@@ -13,6 +13,12 @@ pnpm build      # 输出 dist/，可直接静态托管
 pnpm preview    # 预览构建产物
 ```
 
+## 协作文档
+
+- `AGENTS.md`：角色分工、写入范围、变更顺序与 Git 约定。
+- `docs/README.md`：文档中心与基线说明。
+- `docs/milestones/README.md`：里程碑索引；当前无进行中的里程碑。
+
 ## 结构
 
 ```text

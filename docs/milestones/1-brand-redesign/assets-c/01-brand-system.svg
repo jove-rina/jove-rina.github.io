@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" width="1440" height="980">
+  <defs>
+    <style>
+      .display { font-family: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <radialGradient id="subtleGlow" cx="22%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#06070A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="specularRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="blueRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure Monochrome Deep Void Canvas -->
+  <rect width="1440" height="980" fill="#06070A"/>
+  <rect width="1440" height="980" fill="url(#subtleGlow)"/>
+
+  <!-- Header -->
+  <g transform="translate(64, 44)">
+    <text class="mono" x="0" y="14" fill="#60A5FA" font-size="11" letter-spacing="2">PROPOSAL C (V2.0) · MONOCHROME SPATIAL AI SYSTEM</text>
+    <text class="display" x="0" y="56" fill="#F8FAFC" font-size="36" font-weight="600" letter-spacing="-1">Aether Neural OS</text>
+    <text class="sans" x="312" y="56" fill="#6B7280" font-size="28" font-weight="400">/ Design Spec</text>
+    <text class="mono" x="1312" y="14" text-anchor="end" fill="#6B7280" font-size="11" letter-spacing="1.2">SPEC BOARD C-01 / 04 · 1440 × 980</text>
+    <text class="sans" x="1312" y="50" text-anchor="end" fill="#9CA3AF" font-size="13">96% 无色阶黑灰银白 · 2% 纯白高光 · 2% 单一光学蓝信号</text>
+  </g>
+  <line x1="64" y1="122" x2="1376" y2="122" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- 01 / BRAND MARK: MONOCHROME SINGULARITY -->
+  <g transform="translate(64, 152)">
+    <text class="mono" x="0" y="12" fill="#9CA3AF" font-size="11" letter-spacing="1.6">01 / KINETIC BRAND MARK — JR SINGULARITY</text>
+
+    <rect x="0" y="28" width="410" height="296" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <line x1="32" y1="28" x2="378" y2="28" stroke="url(#specularRim)" stroke-width="1"/>
+
+    <!-- Clean Monochrome Orbital Emblem -->
+    <g transform="translate(205, 166)">
+      <circle cx="0" cy="0" r="88" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+      <circle cx="0" cy="0" r="54" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <ellipse cx="0" cy="0" rx="76" ry="28" transform="rotate(-28)" fill="none" stroke="#F8FAFC" stroke-width="1.8"/>
+      <ellipse cx="0" cy="0" rx="76" ry="28" transform="rotate(28)" fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.5"/>
+      <circle cx="64" cy="-34" r="4" fill="#F8FAFC"/>
+      <circle cx="0" cy="0" r="22" fill="#60A5FA" fill-opacity="0.14"/>
+      <circle cx="0" cy="0" r="9" fill="#60A5FA"/>
+      <circle cx="0" cy="0" r="3" fill="#F8FAFC"/>
+    </g>
+
+    <text class="mono" x="20" y="302" fill="#6B7280" font-size="10.5">MONOCHROME ORBITS + SINGLE BLUE CORE</text>
+    <text class="mono" x="390" y="302" text-anchor="end" fill="#9CA3AF" font-size="10.5">18S CYCLE</text>
+
+    <!-- Nav Lockup -->
+    <rect x="0" y="340" width="410" height="72" rx="14" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <g transform="translate(26, 376)">
+      <ellipse cx="14" cy="0" rx="13" ry="5" transform="rotate(-28 14 0)" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
+      <ellipse cx="14" cy="0" rx="13" ry="5" transform="rotate(28 14 0)" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.3"/>
+      <circle cx="14" cy="0" r="3" fill="#60A5FA"/>
+      <text class="display" x="42" y="6" fill="#F8FAFC" font-size="17" font-weight="600">Jove Rina</text>
+      <text class="mono" x="358" y="4" text-anchor="end" fill="#6B7280" font-size="10.5">OPEN-SOURCE AI</text>
+    </g>
+  </g>
+
+  <!-- 02 / STRICT MONOCHROME + SINGLE OPTICAL BLUE PALETTE -->
+  <g transform="translate(506, 152)">
+    <text class="mono" x="0" y="12" fill="#9CA3AF" font-size="11" letter-spacing="1.6">02 / STRICT 96-2-2 COLOR DISCIPLINE (WCAG AUDITED)</text>
+
+    <!-- Row 1: Pure Neutral Steps -->
+    <g transform="translate(0, 28)">
+      <rect x="0" y="0" width="206" height="114" rx="14" fill="#06070A" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <text class="mono" x="16" y="26" fill="#6B7280" font-size="10">--bg-void</text>
+      <text class="display" x="16" y="74" fill="#F8FAFC" font-size="15" font-weight="600">Void Canvas</text>
+      <text class="mono" x="16" y="96" fill="#9CA3AF" font-size="11">#06070A · BASE</text>
+
+      <rect x="220" y="0" width="206" height="114" rx="14" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <text class="mono" x="236" y="26" fill="#6B7280" font-size="10">--bg-surface</text>
+      <text class="display" x="236" y="74" fill="#F8FAFC" font-size="15" font-weight="600">Spatial Panel</text>
+      <text class="mono" x="236" y="96" fill="#9CA3AF" font-size="11">#0D0F14 · CARD</text>
+
+      <rect x="440" y="0" width="206" height="114" rx="14" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text class="mono" x="456" y="26" fill="#6B7280" font-size="10">--bg-elevated</text>
+      <text class="display" x="456" y="74" fill="#F8FAFC" font-size="15" font-weight="600">Elevated Hover</text>
+      <text class="mono" x="456" y="96" fill="#9CA3AF" font-size="11">#14171F · ACTIVE</text>
+
+      <rect x="660" y="0" width="210" height="114" rx="14" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <line x1="676" y1="48" x2="854" y2="48" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <text class="mono" x="676" y="26" fill="#6B7280" font-size="10">--border-base</text>
+      <text class="display" x="676" y="74" fill="#F8FAFC" font-size="15" font-weight="600">Uniform Hairline</text>
+      <text class="mono" x="676" y="96" fill="#9CA3AF" font-size="11">white / 0.08–0.20</text>
+    </g>
+
+    <!-- Row 2: Pure White CTA + Single Optical Blue -->
+    <g transform="translate(0, 156)">
+      <rect x="0" y="0" width="276" height="122" rx="14" fill="#F8FAFC"/>
+      <text class="mono" x="16" y="26" fill="#4B5563" font-size="10" font-weight="600">--text-primary / CTA FILL</text>
+      <text class="display" x="16" y="78" fill="#06070A" font-size="19" font-weight="700">Pure Specular White</text>
+      <text class="mono" x="16" y="102" fill="#374151" font-size="11">#F8FAFC · 19.1:1 AAA</text>
+
+      <rect x="290" y="0" width="286" height="122" rx="14" fill="#0D0F14" stroke="#60A5FA" stroke-opacity="0.6"/>
+      <rect x="306" y="16" width="254" height="34" rx="8" fill="#60A5FA"/>
+      <text class="display" x="306" y="78" fill="#F8FAFC" font-size="17" font-weight="600">Optical Blue (ONLY Accent)</text>
+      <text class="mono" x="306" y="102" fill="#60A5FA" font-size="11">#60A5FA · 8.2:1 AAA · FOCUS ONLY</text>
+
+      <rect x="590" y="0" width="280" height="122" rx="14" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="mono" x="606" y="26" fill="#6B7280" font-size="10">TEXT HIERARCHY</text>
+      <text class="sans" x="606" y="54" fill="#F8FAFC" font-size="13" font-weight="600">#F8FAFC · Primary (19.1:1)</text>
+      <text class="sans" x="606" y="78" fill="#9CA3AF" font-size="13">#9CA3AF · Secondary (7.6:1)</text>
+      <text class="sans" x="606" y="102" fill="#6B7280" font-size="13">#6B7280 · Muted (4.6:1 AA)</text>
+    </g>
+
+    <!-- Proportion Bar -->
+    <g transform="translate(0, 294)">
+      <rect x="0" y="0" width="870" height="118" rx="14" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="mono" x="20" y="28" fill="#9CA3AF" font-size="11" letter-spacing="1.2">CHROMATIC BUDGET · 96% NEUTRAL VOID &amp; SILVER / 2% WHITE / 2% OPTICAL BLUE</text>
+      <rect x="20" y="46" width="736" height="22" rx="4" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <rect x="762" y="46" width="52" height="22" rx="4" fill="#F8FAFC"/>
+      <rect x="820" y="46" width="30" height="22" rx="4" fill="#60A5FA"/>
+      <text class="sans" x="20" y="94" fill="#9CA3AF" font-size="12">原则：彻底移除绿/紫/粉霓虹与彩色渐变大字；所有卡片统一中性边框，仅当前焦点与光脉冲使用光学蓝。</text>
+    </g>
+  </g>
+
+  <line x1="64" y1="594" x2="1376" y2="594" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- 03 / UNIFIED ⌘K COMMAND DOCK (Bottom Left) -->
+  <g transform="translate(64, 622)">
+    <text class="mono" x="0" y="12" fill="#9CA3AF" font-size="11" letter-spacing="1.6">03 / SIGNATURE INTERACTION — MONOCHROME ⌘K COMMAND DOCK</text>
+
+    <rect x="0" y="28" width="640" height="296" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <line x1="36" y1="28" x2="604" y2="28" stroke="url(#blueRim)" stroke-width="1"/>
+
+    <!-- Focused Input -->
+    <rect x="24" y="54" width="592" height="52" rx="12" fill="#080A0E" stroke="#60A5FA" stroke-opacity="0.55"/>
+    <circle cx="48" cy="80" r="4.5" fill="#60A5FA"/>
+    <text class="sans" x="66" y="85" fill="#F8FAFC" font-size="14">我想在 Vue 3 里快速预览组件并生成 API 文档...</text>
+    <rect x="556" y="67" width="46" height="26" rx="6" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text class="mono" x="579" y="84" text-anchor="middle" fill="#9CA3AF" font-size="11">⌘K</text>
+
+    <!-- Result Card (Clean neutral + white CTA) -->
+    <rect x="24" y="122" width="592" height="106" rx="12" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text class="mono" x="42" y="148" fill="#60A5FA" font-size="10.5">● BEST MATCH · RINOVA TOOLCHAIN</text>
+    <text class="display" x="42" y="176" fill="#F8FAFC" font-size="18" font-weight="600">Rinova Playground</text>
+    <text class="mono" x="42" y="204" fill="#9CA3AF" font-size="12">$ pnpm add -D @rinova/playground</text>
+    <rect x="486" y="154" width="112" height="36" rx="18" fill="#F8FAFC"/>
+    <text class="sans" x="542" y="177" text-anchor="middle" fill="#06070A" font-size="12" font-weight="600">Open Lab →</text>
+
+    <!-- Neutral Prompt Pills -->
+    <g transform="translate(24, 248)">
+      <text class="mono" x="0" y="12" fill="#6B7280" font-size="10">SUGGESTED:</text>
+      <rect x="86" y="-4" width="132" height="26" rx="13" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="sans" x="152" y="13" text-anchor="middle" fill="#9CA3AF" font-size="11">连接微信到 Agent</text>
+      <rect x="228" y="-4" width="136" height="26" rx="13" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="sans" x="296" y="13" text-anchor="middle" fill="#9CA3AF" font-size="11">前端 Shadow 调试</text>
+      <rect x="374" y="-4" width="134" height="26" rx="13" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="sans" x="441" y="13" text-anchor="middle" fill="#9CA3AF" font-size="11">Cursor 侧栏对话</text>
+    </g>
+  </g>
+
+  <!-- 04 / UNIFIED CONTROLS & AGENT PIPELINE (Bottom Right) -->
+  <g transform="translate(736, 622)">
+    <text class="mono" x="0" y="12" fill="#9CA3AF" font-size="11" letter-spacing="1.6">04 / UNIFIED CONTROLS &amp; MOTION PHYSICS</text>
+
+    <rect x="0" y="28" width="640" height="296" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+    <!-- Pure White Primary + Ghost Secondary + View Toggle -->
+    <g transform="translate(24, 54)">
+      <text class="mono" x="0" y="0" fill="#6B7280" font-size="10">PURE WHITE PRIMARY CTA · GHOST SECONDARY · VIEW SWITCHER</text>
+
+      <rect x="0" y="16" width="174" height="40" rx="20" fill="#F8FAFC"/>
+      <text class="sans" x="87" y="41" text-anchor="middle" fill="#06070A" font-size="13" font-weight="600">Explore Map →</text>
+
+      <rect x="188" y="16" width="154" height="40" rx="20" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text class="mono" x="265" y="41" text-anchor="middle" fill="#F8FAFC" font-size="12">⌘K Command</text>
+
+      <rect x="380" y="17" width="212" height="38" rx="19" fill="#080A0E" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <rect x="384" y="21" width="102" height="30" rx="15" fill="#18202E" stroke="#60A5FA" stroke-opacity="0.5"/>
+      <text class="mono" x="435" y="40" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="600">Graph</text>
+      <text class="mono" x="538" y="40" text-anchor="middle" fill="#6B7280" font-size="11">3D Cards</text>
+    </g>
+
+    <!-- Monochrome Agent Trace Pipeline -->
+    <g transform="translate(24, 148)">
+      <text class="mono" x="0" y="0" fill="#6B7280" font-size="10">UNIFIED AGENT TRACE PIPELINE (SINGLE ACTIVE FOCUS)</text>
+      <line x1="72" y1="54" x2="520" y2="54" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+      <line x1="72" y1="54" x2="298" y2="54" stroke="#60A5FA" stroke-width="1.5"/>
+
+      <rect x="0" y="30" width="144" height="48" rx="10" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text class="mono" x="72" y="51" text-anchor="middle" fill="#9CA3AF" font-size="10">01 · INTENT</text>
+      <text class="sans" x="72" y="68" text-anchor="middle" fill="#F8FAFC" font-size="11.5">Parse Task</text>
+
+      <rect x="224" y="30" width="148" height="48" rx="10" fill="#121A26" stroke="#60A5FA" stroke-opacity="0.65"/>
+      <text class="mono" x="298" y="51" text-anchor="middle" fill="#60A5FA" font-size="10">02 · ACTIVE</text>
+      <text class="sans" x="298" y="68" text-anchor="middle" fill="#F8FAFC" font-size="11.5">Hermes ACP</text>
+
+      <rect x="448" y="30" width="144" height="48" rx="10" fill="#0B0D12" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text class="mono" x="520" y="51" text-anchor="middle" fill="#6B7280" font-size="10">03 · VERIFY</text>
+      <text class="sans" x="520" y="68" text-anchor="middle" fill="#9CA3AF" font-size="11.5">Ship Artifact</text>
+
+      <text class="mono" x="0" y="114" fill="#6B7280" font-size="11">SPRING PHYSICS: STIFFNESS 260 / DAMPING 24 · GPU TRANSFORM ONLY</text>
+    </g>
+  </g>
+</svg>

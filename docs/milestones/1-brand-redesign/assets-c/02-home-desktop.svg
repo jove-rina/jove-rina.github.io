@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2420" width="1440" height="2420">
+  <defs>
+    <style>
+      .display { font-family: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <radialGradient id="heroField" cx="55%" cy="13%" r="40%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.11"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#06070A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="graphAura" cx="38%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#06070A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="specularRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="busGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#60A5FA" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure Monochrome Void Canvas -->
+  <rect width="1440" height="2420" fill="#06070A"/>
+  <rect width="1440" height="820" fill="url(#heroField)"/>
+
+  <!-- TOP SPATIAL NAV -->
+  <rect x="0" y="0" width="1440" height="64" fill="#06070A" fill-opacity="0.88"/>
+  <line x1="0" y1="64" x2="1440" y2="64" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <g transform="translate(88, 0)">
+    <g transform="translate(0, 32)">
+      <ellipse cx="14" cy="0" rx="13" ry="5" transform="rotate(-28 14 0)" fill="none" stroke="#F8FAFC" stroke-width="1.5"/>
+      <ellipse cx="14" cy="0" rx="13" ry="5" transform="rotate(28 14 0)" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2"/>
+      <circle cx="14" cy="0" r="2.8" fill="#60A5FA"/>
+      <text class="display" x="38" y="6" fill="#F8FAFC" font-size="16" font-weight="600">Jove Rina</text>
+    </g>
+
+    <g transform="translate(472, 37)">
+      <text class="sans" x="0" y="0" fill="#F8FAFC" font-size="13" font-weight="500">Ecosystem</text>
+      <circle cx="32" cy="14" r="2" fill="#60A5FA"/>
+      <text class="sans" x="106" y="0" fill="#9CA3AF" font-size="13">Signals</text>
+      <text class="sans" x="190" y="0" fill="#9CA3AF" font-size="13">Architecture</text>
+      <text class="sans" x="304" y="0" fill="#9CA3AF" font-size="13">About</text>
+    </g>
+
+    <g transform="translate(1038, 16)">
+      <rect x="0" y="0" width="96" height="32" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <text class="mono" x="48" y="20" text-anchor="middle" fill="#9CA3AF" font-size="11">⌘K Search</text>
+      <rect x="108" y="0" width="84" height="32" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <rect x="112" y="4" width="38" height="24" rx="12" fill="#1C2029"/>
+      <text class="mono" x="131" y="20" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-weight="600">中</text>
+      <text class="mono" x="170" y="20" text-anchor="middle" fill="#6B7280" font-size="10.5">EN</text>
+    </g>
+  </g>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- HERO: MONOCHROME OPTICAL FIELD + AGENT SANDBOX -->
+  <!-- ══════════════════════════════════════════════ -->
+  <g transform="translate(0, 64)">
+    <!-- Subtle Monochrome WebGL Optical Flow Lines & Pointer Ripple -->
+    <g opacity="0.45">
+      <path d="M 0 510 Q 320 420 680 460 T 1440 370" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <path d="M 0 545 Q 340 455 700 490 T 1440 405" fill="none" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="1"/>
+      <path d="M 0 475 Q 300 390 660 430 T 1440 340" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8"/>
+      <!-- Pointer Gravity Ripple -->
+      <circle cx="720" cy="440" r="32" fill="none" stroke="#60A5FA" stroke-opacity="0.42" stroke-width="1"/>
+      <circle cx="720" cy="440" r="66" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 6"/>
+      <circle cx="720" cy="440" r="3.5" fill="#60A5FA"/>
+    </g>
+
+    <!-- Left Hero Copy (Zero Rainbow Gradients — Pure White + Silver Contrast) -->
+    <g transform="translate(88, 92)">
+      <rect x="0" y="0" width="258" height="30" rx="15" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <circle cx="17" cy="15" r="3" fill="#60A5FA"/>
+      <text class="mono" x="30" y="19" fill="#9CA3AF" font-size="10.5" letter-spacing="1.4">OPEN-SOURCE AI ECOSYSTEM</text>
+
+      <text class="display" x="0" y="106" fill="#F8FAFC" font-size="72" font-weight="600" letter-spacing="-2.6">Imagine tools</text>
+      <text class="display" x="0" y="182" fill="#9CA3AF" font-size="72" font-weight="600" letter-spacing="-2.6">that think with you.</text>
+
+      <text class="sans" x="0" y="236" fill="#9CA3AF" font-size="17">Jove Rina 构建面向未来 AI Agent 的开放式工具空间——</text>
+      <text class="sans" x="0" y="264" fill="#9CA3AF" font-size="17">将原生技能、IDE 神经桥接与可编程前端实验台融为一体。</text>
+
+      <!-- Pure White Primary CTA + Neutral Ghost Secondary -->
+      <g transform="translate(0, 304)">
+        <rect x="0" y="0" width="196" height="48" rx="24" fill="#F8FAFC"/>
+        <text class="sans" x="98" y="29" text-anchor="middle" fill="#06070A" font-size="14" font-weight="600">Explore Neural Map →</text>
+
+        <rect x="210" y="0" width="176" height="48" rx="24" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.14"/>
+        <text class="mono" x="298" y="29" text-anchor="middle" fill="#F8FAFC" font-size="13">⌘K Command</text>
+      </g>
+
+      <text class="mono" x="0" y="394" fill="#6B7280" font-size="11">MOVE POINTER TO BEND OPTICAL FIELD · CLICK FOR QUANTUM RIPPLE</text>
+    </g>
+
+    <!-- Right Hero: Live Agent Sandbox (Unified Monochrome Glass) -->
+    <g transform="translate(824, 84)">
+      <rect x="0" y="0" width="528" height="412" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <line x1="36" y1="0" x2="492" y2="0" stroke="url(#specularRim)" stroke-width="1"/>
+
+      <circle cx="24" cy="28" r="3.5" fill="#60A5FA"/>
+      <text class="mono" x="38" y="32" fill="#F8FAFC" font-size="11" letter-spacing="1.2">LIVE AGENT SANDBOX</text>
+      <text class="mono" x="504" y="32" text-anchor="end" fill="#6B7280" font-size="10.5">INTERACTIVE</text>
+      <line x1="0" y1="52" x2="528" y2="52" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+      <!-- 3 Scenario Tabs (Only Active Tab Gets Optical Blue Focus) -->
+      <g transform="translate(18, 66)">
+        <rect x="0" y="0" width="154" height="32" rx="8" fill="#131B29" stroke="#60A5FA" stroke-opacity="0.55"/>
+        <text class="mono" x="77" y="20" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="600">01 · MCP Bridge</text>
+
+        <rect x="166" y="0" width="154" height="32" rx="8" fill="#090B0F" stroke="#FFFFFF" stroke-opacity="0.08"/>
+        <text class="mono" x="243" y="20" text-anchor="middle" fill="#9CA3AF" font-size="11">02 · Vue Scene</text>
+
+        <rect x="332" y="0" width="160" height="32" rx="8" fill="#090B0F" stroke="#FFFFFF" stroke-opacity="0.08"/>
+        <text class="mono" x="412" y="20" text-anchor="middle" fill="#9CA3AF" font-size="11">03 · WeChat Bot</text>
+      </g>
+
+      <!-- Clean Monochrome Reasoning Trace -->
+      <g transform="translate(18, 118)">
+        <rect x="0" y="0" width="492" height="214" rx="12" fill="#080A0E" stroke="#FFFFFF" stroke-opacity="0.07"/>
+        <text class="mono" x="18" y="30" fill="#6B7280" font-size="11">&gt; prompt: "Connect Hermes Agent to Cursor sidebar"</text>
+
+        <circle cx="24" cy="60" r="3" fill="#9CA3AF"/>
+        <text class="mono" x="38" y="64" fill="#9CA3AF" font-size="11.5">[L0-L5 Discovery]</text>
+        <text class="sans" x="172" y="64" fill="#F8FAFC" font-size="12">检测到本地 Hermes 运行时 · 自动补全依赖</text>
+
+        <circle cx="24" cy="96" r="3.5" fill="#60A5FA"/>
+        <text class="mono" x="38" y="100" fill="#60A5FA" font-size="11.5">[MCP Forward]</text>
+        <text class="sans" x="150" y="100" fill="#F8FAFC" font-size="12">权限审批门控就绪 · 流式代码块插入激活</text>
+
+        <circle cx="24" cy="132" r="3" fill="#6B7280"/>
+        <text class="mono" x="38" y="136" fill="#6B7280" font-size="11.5">[Streaming]</text>
+        <text class="mono" x="134" y="136" fill="#9CA3AF" font-size="11">rina-hermes-acp v0.3.2 · ready</text>
+
+        <line x1="18" y1="158" x2="474" y2="158" stroke="#FFFFFF" stroke-opacity="0.07"/>
+        <text class="mono" x="18" y="188" fill="#60A5FA" font-size="12">$</text>
+        <text class="mono" x="34" y="188" fill="#F8FAFC" font-size="12">hermes acp --check &amp;&amp; code --install-extension rina-acp</text>
+      </g>
+
+      <text class="mono" x="20" y="376" fill="#6B7280" font-size="11">CLICK TABS TO SIMULATE AGENT WORKFLOWS</text>
+      <rect x="378" y="352" width="132" height="34" rx="17" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text class="mono" x="444" y="373" text-anchor="middle" fill="#F8FAFC" font-size="11">Open Project ↗</text>
+    </g>
+  </g>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 01 / ECOSYSTEM: MONOCHROME CONSTELLATION GRAPH -->
+  <!-- ══════════════════════════════════════════════ -->
+  <g transform="translate(88, 680)">
+    <line x1="0" y1="0" x2="1264" y2="0" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text class="mono" x="0" y="42" fill="#60A5FA" font-size="11" letter-spacing="2">01 / LIVING AI ECOSYSTEM</text>
+    <text class="display" x="0" y="84" fill="#F8FAFC" font-size="38" font-weight="600" letter-spacing="-1">Neural Project Constellation</text>
+
+    <!-- View Mode Switcher -->
+    <g transform="translate(1038, 48)">
+      <rect x="0" y="0" width="226" height="40" rx="20" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <rect x="4" y="4" width="110" height="32" rx="16" fill="#151D2C" stroke="#60A5FA" stroke-opacity="0.5"/>
+      <text class="mono" x="59" y="24" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="600">Graph</text>
+      <text class="mono" x="169" y="24" text-anchor="middle" fill="#6B7280" font-size="11">3D Cards</text>
+    </g>
+
+    <!-- Graph Canvas (Left 784px) + Inspector (Right 460px) -->
+    <g transform="translate(0, 114)">
+      <rect x="0" y="0" width="784" height="536" rx="16" fill="#0B0D12" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <rect x="0" y="0" width="784" height="536" rx="16" fill="url(#graphAura)"/>
+
+      <!-- Monochrome Orbital Rings -->
+      <circle cx="380" cy="268" r="130" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-dasharray="3 5"/>
+      <circle cx="380" cy="268" r="224" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-dasharray="3 6"/>
+
+      <!-- Neutral Links + ONLY Active Node Link in Optical Blue -->
+      <line x1="380" y1="268" x2="210" y2="148" stroke="#60A5FA" stroke-width="1.8"/>
+      <line x1="380" y1="268" x2="554" y2="142" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+      <line x1="380" y1="268" x2="176" y2="338" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+      <line x1="380" y1="268" x2="584" y2="336" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+      <line x1="380" y1="268" x2="380" y2="452" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+
+      <!-- Core Hub -->
+      <circle cx="380" cy="268" r="44" fill="#12151D" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+      <circle cx="380" cy="268" r="9" fill="#F8FAFC"/>
+      <text class="mono" x="380" y="332" text-anchor="middle" fill="#9CA3AF" font-size="10.5" font-weight="600">JOVE RINA CORE</text>
+
+      <!-- Active Selected Node: Rinova Playground (ONLY Blue Highlight) -->
+      <g transform="translate(210, 148)">
+        <circle cx="0" cy="0" r="30" fill="#60A5FA" fill-opacity="0.14" stroke="#60A5FA" stroke-width="1.6"/>
+        <circle cx="0" cy="0" r="7" fill="#60A5FA"/>
+        <rect x="-76" y="-60" width="152" height="24" rx="12" fill="#131B29" stroke="#60A5FA" stroke-opacity="0.6"/>
+        <text class="mono" x="0" y="-44" text-anchor="middle" fill="#F8FAFC" font-size="10.5" font-weight="600">Rinova Playground</text>
+      </g>
+
+      <!-- Inactive Neutral Nodes -->
+      <g transform="translate(554, 142)">
+        <circle cx="0" cy="0" r="20" fill="#12151D" stroke="#FFFFFF" stroke-opacity="0.22"/>
+        <circle cx="0" cy="0" r="4.5" fill="#9CA3AF"/>
+        <text class="mono" x="0" y="-30" text-anchor="middle" fill="#F8FAFC" font-size="11">Rina Hermes ACP</text>
+        <text class="mono" x="0" y="38" text-anchor="middle" fill="#6B7280" font-size="9.5">IDE · v0.3.2</text>
+      </g>
+
+      <g transform="translate(176, 338)">
+        <circle cx="0" cy="0" r="20" fill="#12151D" stroke="#FFFFFF" stroke-opacity="0.22"/>
+        <circle cx="0" cy="0" r="4.5" fill="#9CA3AF"/>
+        <text class="mono" x="0" y="36" text-anchor="middle" fill="#F8FAFC" font-size="11">Rinova Devtools · Void</text>
+        <text class="mono" x="0" y="52" text-anchor="middle" fill="#6B7280" font-size="9.5">TOOLCHAIN</text>
+      </g>
+
+      <g transform="translate(584, 336)">
+        <circle cx="0" cy="0" r="20" fill="#12151D" stroke="#FFFFFF" stroke-opacity="0.22"/>
+        <circle cx="0" cy="0" r="4.5" fill="#9CA3AF"/>
+        <text class="mono" x="0" y="36" text-anchor="middle" fill="#F8FAFC" font-size="11">WeChat · Win Migration</text>
+        <text class="mono" x="0" y="52" text-anchor="middle" fill="#6B7280" font-size="9.5">HERMES SKILLS</text>
+      </g>
+
+      <g transform="translate(380, 452)">
+        <circle cx="0" cy="0" r="16" fill="#12151D" stroke="#FFFFFF" stroke-opacity="0.18"/>
+        <circle cx="0" cy="0" r="4" fill="#6B7280"/>
+        <text class="mono" x="0" y="34" text-anchor="middle" fill="#9CA3AF" font-size="10.5">Axure Utilities · MV3</text>
+      </g>
+
+      <text class="mono" x="22" y="512" fill="#6B7280" font-size="10.5">HOVER OR CLICK ANY NODE · SINGLE FOCUS HIGHLIGHT</text>
+
+      <!-- Inspector Panel (Right 460px) -->
+      <g transform="translate(804, 0)">
+        <rect x="0" y="0" width="460" height="536" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <line x1="30" y1="0" x2="430" y2="0" stroke="url(#specularRim)" stroke-width="1"/>
+
+        <text class="mono" x="26" y="38" fill="#60A5FA" font-size="10.5" letter-spacing="1.4">SELECTED NODE · 01 / 07</text>
+        <text class="display" x="26" y="78" fill="#F8FAFC" font-size="28" font-weight="600">Rinova Playground</text>
+        <text class="sans" x="26" y="114" fill="#9CA3AF" font-size="14.5">面向 Vue 3 的「文件即场景」组件实验台：</text>
+        <text class="sans" x="26" y="138" fill="#9CA3AF" font-size="14.5">放一个 .vue 自动生成侧栏、源码与 AI 可读</text>
+        <text class="sans" x="26" y="162" fill="#9CA3AF" font-size="14.5">API 契约表。</text>
+
+        <g transform="translate(26, 186)">
+          <rect x="0" y="0" width="66" height="26" rx="6" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.1"/>
+          <text class="mono" x="33" y="17" text-anchor="middle" fill="#9CA3AF" font-size="10.5">Vue 3</text>
+          <rect x="76" y="0" width="68" height="26" rx="6" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.1"/>
+          <text class="mono" x="110" y="17" text-anchor="middle" fill="#9CA3AF" font-size="10.5">Vite 8</text>
+          <rect x="154" y="0" width="88" height="26" rx="6" fill="#131B29" stroke="#60A5FA" stroke-opacity="0.4"/>
+          <text class="mono" x="198" y="17" text-anchor="middle" fill="#60A5FA" font-size="10.5">npm 0.1.5</text>
+        </g>
+
+        <rect x="26" y="236" width="408" height="94" rx="12" fill="#080A0E" stroke="#FFFFFF" stroke-opacity="0.08"/>
+        <text class="mono" x="42" y="264" fill="#6B7280" font-size="10">ONE-LINE INSTALL</text>
+        <text class="mono" x="42" y="298" fill="#60A5FA" font-size="12.5">$</text>
+        <text class="mono" x="58" y="298" fill="#F8FAFC" font-size="12.5">pnpm add -D @rinova/playground</text>
+
+        <text class="mono" x="26" y="366" fill="#6B7280" font-size="10">CONNECTED NODES</text>
+        <rect x="26" y="382" width="196" height="44" rx="10" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.09"/>
+        <text class="sans" x="42" y="409" fill="#F8FAFC" font-size="12.5">Rinova Devtools ↗</text>
+        <rect x="238" y="382" width="196" height="44" rx="10" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.09"/>
+        <text class="sans" x="254" y="409" fill="#F8FAFC" font-size="12.5">Rina Hermes ACP ↗</text>
+
+        <!-- Pure White Primary Action -->
+        <rect x="26" y="458" width="408" height="48" rx="24" fill="#F8FAFC"/>
+        <text class="sans" x="230" y="487" text-anchor="middle" fill="#06070A" font-size="14" font-weight="600">Enter Rinova Playground Lab →</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 02 / SCROLL-LINKED NEURAL BUS UPDATES -->
+  <g transform="translate(88, 1418)">
+    <text class="mono" x="0" y="12" fill="#60A5FA" font-size="11" letter-spacing="2">02 / LIVE SIGNAL STREAM</text>
+    <text class="display" x="0" y="54" fill="#F8FAFC" font-size="36" font-weight="600" letter-spacing="-0.8">Neural Bus Releases</text>
+
+    <line x1="20" y1="92" x2="20" y2="430" stroke="url(#busGrad)" stroke-width="1.6"/>
+
+    <!-- Signal 1 (Active Pulse) -->
+    <circle cx="20" cy="126" r="8" fill="#60A5FA" fill-opacity="0.22"/>
+    <circle cx="20" cy="126" r="4" fill="#60A5FA"/>
+    <rect x="52" y="88" width="1212" height="84" rx="14" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text class="mono" x="78" y="122" fill="#60A5FA" font-size="12">2026.11</text>
+    <text class="display" x="180" y="122" fill="#F8FAFC" font-size="17" font-weight="600">Rinova Devtools v0.1.0</text>
+    <text class="sans" x="180" y="150" fill="#9CA3AF" font-size="13.5">框架无关前端调试面板首发：Shadow DOM 隔离、网络重放、插件扩展，gzip 30.5KB，122 项测试通过。</text>
+    <text class="mono" x="1236" y="134" text-anchor="end" fill="#F8FAFC" font-size="12">INSPECT ↗</text>
+
+    <!-- Signal 2 -->
+    <circle cx="20" cy="236" r="3.5" fill="#9CA3AF"/>
+    <rect x="52" y="196" width="1212" height="84" rx="14" fill="#0B0D12" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text class="mono" x="78" y="230" fill="#9CA3AF" font-size="12">2026.11</text>
+    <text class="display" x="180" y="230" fill="#F8FAFC" font-size="17" font-weight="600">Rinova Playground 0.3</text>
+    <text class="sans" x="180" y="258" fill="#9CA3AF" font-size="13.5">新增 API 契约表、Markdown 内容页与视口宽度滑块；npm 稳定版 0.1.5。</text>
+    <text class="mono" x="1236" y="242" text-anchor="end" fill="#6B7280" font-size="12">INSPECT ↗</text>
+
+    <!-- Signal 3 -->
+    <circle cx="20" cy="346" r="3.5" fill="#6B7280"/>
+    <rect x="52" y="304" width="1212" height="84" rx="14" fill="#0B0D12" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text class="mono" x="78" y="338" fill="#6B7280" font-size="12">2026.07</text>
+    <text class="display" x="180" y="338" fill="#F8FAFC" font-size="17" font-weight="600">Void v0.4.0 · Rina Hermes ACP v0.3.2</text>
+    <text class="sans" x="180" y="366" fill="#9CA3AF" font-size="13.5">Void 新增多图裁剪与批量导出；Hermes ACP 落地 L0-L5 环境发现与自愈。</text>
+    <text class="mono" x="1236" y="350" text-anchor="end" fill="#6B7280" font-size="12">INSPECT ↗</text>
+  </g>
+
+  <!-- 03 / UNIFORM 4-PILLAR MONOCHROME MATRIX -->
+  <g transform="translate(88, 1916)">
+    <text class="mono" x="0" y="12" fill="#9CA3AF" font-size="11" letter-spacing="2">03 / AI-NATIVE ARCHITECTURE</text>
+    <g transform="translate(0, 32)">
+      <rect x="0" y="0" width="302" height="154" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="mono" x="22" y="34" fill="#60A5FA" font-size="11">01 // AI-NATIVE</text>
+      <text class="display" x="22" y="68" fill="#F8FAFC" font-size="18" font-weight="600">Agent First</text>
+      <text class="sans" x="22" y="98" fill="#9CA3AF" font-size="13">契约清单、MCP 转发与协议，</text>
+      <text class="sans" x="22" y="120" fill="#9CA3AF" font-size="13">让 AI 直接读懂并驱动工具。</text>
+
+      <rect x="320" y="0" width="302" height="154" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="mono" x="342" y="34" fill="#6B7280" font-size="11">02 // KINETIC CRAFT</text>
+      <text class="display" x="342" y="68" fill="#F8FAFC" font-size="18" font-weight="600">Fluid Precision</text>
+      <text class="sans" x="342" y="98" fill="#9CA3AF" font-size="13">弹簧物理与 60fps 动效，兼顾</text>
+      <text class="sans" x="342" y="120" fill="#9CA3AF" font-size="13">前沿想象力与零延迟体验。</text>
+
+      <rect x="640" y="0" width="302" height="154" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="mono" x="662" y="34" fill="#6B7280" font-size="11">03 // CROSS-MODEL QA</text>
+      <text class="display" x="662" y="68" fill="#F8FAFC" font-size="18" font-weight="600">Multi-Model Review</text>
+      <text class="sans" x="662" y="98" fill="#9CA3AF" font-size="13">多模型交叉审查与真机验证，</text>
+      <text class="sans" x="662" y="120" fill="#9CA3AF" font-size="13">代码与文档零漂移收敛。</text>
+
+      <rect x="960" y="0" width="304" height="154" rx="16" fill="#0D0F14" stroke="#FFFFFF" stroke-opacity="0.09"/>
+      <text class="mono" x="982" y="34" fill="#6B7280" font-size="11">04 // OPEN UNIVERSE</text>
+      <text class="display" x="982" y="68" fill="#F8FAFC" font-size="18" font-weight="600">MIT / CC0 Open</text>
+      <text class="sans" x="982" y="98" fill="#9CA3AF" font-size="13">纯静态零追踪构建，面向全球</text>
+      <text class="sans" x="982" y="120" fill="#9CA3AF" font-size="13">开发者与 Agent 社区开放。</text>
+    </g>
+  </g>
+
+  <!-- FOOTER -->
+  <g transform="translate(88, 2178)">
+    <line x1="0" y1="0" x2="1264" y2="0" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text class="mono" x="0" y="36" fill="#6B7280" font-size="11">JOVE RINA · AETHER NEURAL OS · GitHub · jove-rina · MIT / CC0</text>
+    <text class="mono" x="1264" y="36" text-anchor="end" fill="#6B7280" font-size="11">MONOCHROME SPATIAL UI · MOTION + WEBGL · REDUCED-MOTION READY</text>
+  </g>
+
+  <!-- FLOATING SPATIAL COMMAND DOCK -->
+  <g transform="translate(450, 2324)">
+    <rect x="0" y="0" width="540" height="58" rx="29" fill="#0D0F14" fill-opacity="0.96" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <circle cx="30" cy="29" r="4.5" fill="#60A5FA"/>
+    <text class="sans" x="50" y="34" fill="#9CA3AF" font-size="13.5">描述你的开发需求，AI 神经索引立刻匹配开源工具...</text>
+    <rect x="472" y="15" width="48" height="28" rx="14" fill="#14171F" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text class="mono" x="496" y="33" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="600">⌘K</text>
+  </g>
+</svg>

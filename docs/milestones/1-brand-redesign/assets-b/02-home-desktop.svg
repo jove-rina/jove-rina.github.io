@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2360" width="1440" height="2360">
+  <defs>
+    <style>
+      .display { font-family: 'Inter Tight', 'Inter', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="2360" fill="#F6F4EF"/>
+
+  <!-- PUBLICATION TOP NAV (60px) -->
+  <rect x="0" y="0" width="1440" height="60" fill="#F6F4EF"/>
+  <line x1="0" y1="60" x2="1440" y2="60" stroke="#111113" stroke-width="1.2"/>
+
+  <g transform="translate(80, 0)">
+    <g transform="translate(0, 16)">
+      <rect x="0" y="0" width="28" height="28" rx="4" fill="#E03E1A"/>
+      <text class="mono" x="14" y="19" text-anchor="middle" fill="#F6F4EF" font-size="12" font-weight="800">JR</text>
+      <text class="display" x="38" y="20" fill="#111113" font-size="16" font-weight="800" letter-spacing="-0.4">JOVE RINA</text>
+    </g>
+
+    <text class="mono" x="480" y="35" fill="#6E6D68" font-size="11" letter-spacing="1.4">ISSUE 2026.12 · 07 OPEN-SOURCE RELEASES · MIT / CC0</text>
+
+    <g transform="translate(960, 35)">
+      <text class="mono" x="0" y="0" fill="#111113" font-size="11.5" font-weight="700">INDEX</text>
+      <text class="mono" x="62" y="0" fill="#4A4A52" font-size="11.5">NOTES</text>
+      <text class="mono" x="126" y="0" fill="#4A4A52" font-size="11.5">ABOUT</text>
+      <rect x="196" y="-17" width="82" height="26" rx="3" fill="#FFFFFF" stroke="#111113"/>
+      <rect x="198" y="-15" width="38" height="22" rx="2" fill="#111113"/>
+      <text class="mono" x="217" y="0" text-anchor="middle" fill="#F6F4EF" font-size="10.5" font-weight="700">中</text>
+      <text class="mono" x="257" y="0" text-anchor="middle" fill="#4A4A52" font-size="10.5">EN</text>
+    </g>
+  </g>
+
+  <!-- EDITORIAL FULL-BLEED HERO + TOPOGRAPHIC FIELD -->
+  <g transform="translate(80, 100)">
+    <rect x="0" y="0" width="10" height="10" fill="#E03E1A"/>
+    <text class="mono" x="20" y="9" fill="#111113" font-size="11" font-weight="700" letter-spacing="1.8">OPEN-SOURCE TOOLING ATELIER · AI AGENTS, IDE &amp; FRONT-END</text>
+    <text class="mono" x="1280" y="9" text-anchor="end" fill="#6E6D68" font-size="11">EDITION 02 · SHIPPING CONTINUOUSLY</text>
+
+    <text class="display" x="0" y="114" fill="#111113" font-size="92" font-weight="800" letter-spacing="-3.8">TOOLS BUILT</text>
+    <text class="display" x="0" y="206" fill="#111113" font-size="92" font-weight="800" letter-spacing="-3.8">TO STAY INVISIBLE</text>
+    <text class="display" x="786" y="206" fill="#E03E1A" font-size="92" font-weight="800">.</text>
+
+    <line x1="0" y1="242" x2="1280" y2="242" stroke="#111113" stroke-width="1.2"/>
+    <line x1="440" y1="242" x2="440" y2="394" stroke="#D6D2C9" stroke-width="1"/>
+    <line x1="840" y1="242" x2="840" y2="394" stroke="#D6D2C9" stroke-width="1"/>
+
+    <g transform="translate(0, 272)">
+      <text class="mono" x="0" y="0" fill="#6E6D68" font-size="10">00 / STATEMENT</text>
+      <text class="sans" x="0" y="30" fill="#111113" font-size="15.5" font-weight="500">好的工具应该让人感觉不到工具的存在。</text>
+      <text class="sans" x="0" y="56" fill="#4A4A52" font-size="14">从 Hermes Agent 技能、VS Code 插件到 Vue 3</text>
+      <text class="sans" x="0" y="78" fill="#4A4A52" font-size="14">工具链与桌面应用——全部开源，经跨模型实测。</text>
+    </g>
+
+    <g transform="translate(468, 272)">
+      <text class="mono" x="0" y="0" fill="#6E6D68" font-size="10">00 / PRIMARY ACTIONS</text>
+      <rect x="0" y="22" width="196" height="46" rx="4" fill="#111113"/>
+      <text class="mono" x="98" y="50" text-anchor="middle" fill="#F6F4EF" font-size="12.5" font-weight="700">BROWSE CATALOGUE ↓</text>
+      <rect x="208" y="22" width="136" height="46" rx="4" fill="#FFFFFF" stroke="#111113" stroke-width="1.2"/>
+      <text class="mono" x="276" y="50" text-anchor="middle" fill="#111113" font-size="12.5" font-weight="600">GITHUB ↗</text>
+      <text class="mono" x="0" y="96" fill="#6E6D68" font-size="11">ZERO TRACKING · STATIC BUILD · 100% OPEN</text>
+    </g>
+
+    <g transform="translate(868, 272)">
+      <text class="mono" x="0" y="0" fill="#E03E1A" font-size="10" font-weight="700">● LATEST SHIPS (04)</text>
+      <text class="sans" x="0" y="30" fill="#111113" font-size="13.5" font-weight="600">Rinova Playground</text>
+      <text class="mono" x="412" y="30" text-anchor="end" fill="#4A4A52" font-size="11.5">npm 0.1.5 ↗</text>
+      <line x1="0" y1="42" x2="412" y2="42" stroke="#E2DFD7"/>
+      <text class="sans" x="0" y="64" fill="#111113" font-size="13.5" font-weight="600">Rinova Devtools</text>
+      <text class="mono" x="412" y="64" text-anchor="end" fill="#4A4A52" font-size="11.5">v0.1.0 ↗</text>
+      <line x1="0" y1="76" x2="412" y2="76" stroke="#E2DFD7"/>
+      <text class="sans" x="0" y="98" fill="#111113" font-size="13.5" font-weight="600">Void Desktop · Rina Hermes ACP</text>
+      <text class="mono" x="412" y="98" text-anchor="end" fill="#4A4A52" font-size="11.5">v0.4.0 / v0.3.2 ↗</text>
+    </g>
+
+    <!-- Daylight WebGL Topographic Ridge Canvas -->
+    <g transform="translate(0, 412)">
+      <rect x="0" y="0" width="1280" height="204" rx="4" fill="#EAE7E0" stroke="#111113" stroke-width="1"/>
+      <g stroke="#D6D2C9" stroke-width="0.75">
+        <line x1="320" y1="0" x2="320" y2="204"/><line x1="640" y1="0" x2="640" y2="204"/><line x1="960" y1="0" x2="960" y2="204"/>
+        <line x1="0" y1="68" x2="1280" y2="68"/><line x1="0" y1="136" x2="1280" y2="136"/>
+      </g>
+      <path d="M 0 162 Q 200 118 420 142 T 860 92 T 1280 128" fill="none" stroke="#111113" stroke-opacity="0.75" stroke-width="1.3"/>
+      <path d="M 0 176 Q 220 132 450 154 T 880 108 T 1280 144" fill="none" stroke="#111113" stroke-opacity="0.45" stroke-width="1"/>
+      <path d="M 0 190 Q 240 148 470 168 T 900 124 T 1280 160" fill="none" stroke="#111113" stroke-opacity="0.25" stroke-width="1"/>
+      <path d="M 0 146 Q 190 98 410 126 T 845 72 T 1280 110" fill="none" stroke="#E03E1A" stroke-opacity="0.85" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <path d="M 0 128 Q 210 78 440 108 T 830 50 T 1280 90" fill="none" stroke="#111113" stroke-opacity="0.18" stroke-width="0.9"/>
+
+      <g transform="translate(845, 72)">
+        <circle cx="0" cy="0" r="4.5" fill="#E03E1A"/>
+        <circle cx="0" cy="0" r="14" fill="none" stroke="#E03E1A" stroke-width="1"/>
+        <text class="mono" x="22" y="4" fill="#111113" font-size="10.5" font-weight="600">WEBGL FBM TOPOGRAPHY · PEAK 0.84</text>
+      </g>
+      <text class="mono" x="18" y="24" fill="#4A4A52" font-size="10">FIG. 01 — REALTIME PROCEDURAL RIDGE FIELD (DAYLIGHT MODE)</text>
+      <text class="mono" x="1262" y="188" text-anchor="end" fill="#4A4A52" font-size="10">STATIC FALLBACK READY</text>
+    </g>
+  </g>
+
+  <!-- 01 / ARCHITECTURAL PROJECT CATALOGUE (01-07) -->
+  <g transform="translate(80, 772)">
+    <line x1="0" y1="0" x2="1280" y2="0" stroke="#111113" stroke-width="1.5"/>
+    <text class="mono" x="0" y="34" fill="#E03E1A" font-size="11" font-weight="700" letter-spacing="2">01 / COMPLETE CATALOGUE</text>
+    <text class="display" x="0" y="80" fill="#111113" font-size="42" font-weight="800" letter-spacing="-1.4">OPEN SOURCE INDEX</text>
+
+    <g transform="translate(790, 52)">
+      <rect x="0" y="0" width="80" height="30" rx="3" fill="#111113"/>
+      <text class="mono" x="40" y="19" text-anchor="middle" fill="#F6F4EF" font-size="11" font-weight="600">ALL (07)</text>
+      <rect x="88" y="0" width="114" height="30" rx="3" fill="#FFFFFF" stroke="#D6D2C9"/>
+      <text class="mono" x="145" y="19" text-anchor="middle" fill="#4A4A52" font-size="11">RINOVA (03)</text>
+      <rect x="210" y="0" width="128" height="30" rx="3" fill="#FFFFFF" stroke="#D6D2C9"/>
+      <text class="mono" x="274" y="19" text-anchor="middle" fill="#4A4A52" font-size="11">HERMES (02)</text>
+      <rect x="346" y="0" width="144" height="30" rx="3" fill="#FFFFFF" stroke="#D6D2C9"/>
+      <text class="mono" x="418" y="19" text-anchor="middle" fill="#4A4A52" font-size="11">IDE &amp; EXT (02)</text>
+    </g>
+
+    <g transform="translate(0, 112)">
+      <line x1="0" y1="0" x2="1280" y2="0" stroke="#111113" stroke-width="1"/>
+      <text class="mono" x="16" y="24" fill="#6E6D68" font-size="10.5">NO.</text>
+      <text class="mono" x="96" y="24" fill="#6E6D68" font-size="10.5">PROJECT &amp; DESCRIPTION</text>
+      <text class="mono" x="780" y="24" fill="#6E6D68" font-size="10.5">CATEGORY</text>
+      <text class="mono" x="980" y="24" fill="#6E6D68" font-size="10.5">STACK / VERSION</text>
+      <text class="mono" x="1264" y="24" text-anchor="end" fill="#6E6D68" font-size="10.5">SPEC</text>
+      <line x1="0" y1="36" x2="1280" y2="36" stroke="#111113" stroke-width="1"/>
+
+      <!-- ROW 01: EXPANDED ACTIVE SPEC ROW -->
+      <rect x="0" y="36" width="1280" height="190" fill="#FFFFFF"/>
+      <rect x="0" y="36" width="4" height="190" fill="#E03E1A"/>
+      <text class="mono" x="18" y="76" fill="#E03E1A" font-size="14" font-weight="700">01</text>
+      <text class="display" x="96" y="76" fill="#111113" font-size="22" font-weight="800">Rinova Playground</text>
+      <text class="sans" x="96" y="104" fill="#4A4A52" font-size="14">面向 Vue 3 的「文件即场景」组件演示框架：放一个 .vue 自动生成侧栏、源码与 API 契约表。</text>
+      <text class="mono" x="780" y="76" fill="#111113" font-size="12" font-weight="600">RINOVA TOOLCHAIN</text>
+      <text class="mono" x="980" y="76" fill="#1D4ED8" font-size="12">Vue 3 · Vite 8 · npm 0.1.5</text>
+      <rect x="1194" y="54" width="70" height="28" rx="3" fill="#E03E1A"/>
+      <text class="mono" x="1229" y="72" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">OPEN ↗</text>
+
+      <rect x="96" y="128" width="620" height="72" rx="4" fill="#111113"/>
+      <text class="mono" x="114" y="152" fill="#A1A1AA" font-size="10">QUICK INSTALL</text>
+      <text class="mono" x="114" y="180" fill="#E03E1A" font-size="13" font-weight="700">$</text>
+      <text class="mono" x="130" y="180" fill="#F6F4EF" font-size="13">pnpm add -D @rinova/playground</text>
+      <rect x="642" y="156" width="58" height="24" rx="2" fill="#2A2A32"/>
+      <text class="mono" x="671" y="172" text-anchor="middle" fill="#F6F4EF" font-size="10">COPY</text>
+
+      <rect x="740" y="128" width="524" height="72" rx="4" fill="#F6F4EF" stroke="#D6D2C9"/>
+      <text class="mono" x="760" y="154" fill="#6E6D68" font-size="10">KEY CAPABILITIES</text>
+      <text class="mono" x="760" y="180" fill="#111113" font-size="11.5">File-as-Scene · Props/Events API · Shiki · Markdown</text>
+      <line x1="0" y1="226" x2="1280" y2="226" stroke="#111113" stroke-width="1"/>
+
+      <!-- ROW 02 -->
+      <text class="mono" x="18" y="268" fill="#6E6D68" font-size="13">02</text>
+      <text class="display" x="96" y="268" fill="#111113" font-size="18" font-weight="700">Rinova Devtools</text>
+      <text class="sans" x="278" y="268" fill="#4A4A52" font-size="13.5">框架无关前端调试面板：Shadow DOM 隔离、网络重放与插件扩展</text>
+      <text class="mono" x="780" y="268" fill="#4A4A52" font-size="11.5">RINOVA TOOLCHAIN</text>
+      <text class="mono" x="980" y="268" fill="#4A4A52" font-size="11.5">Vanilla TS · v0.1.0</text>
+      <text class="mono" x="1264" y="268" text-anchor="end" fill="#111113" font-size="14">↗</text>
+      <line x1="0" y1="292" x2="1280" y2="292" stroke="#D6D2C9"/>
+
+      <!-- ROW 03 -->
+      <text class="mono" x="18" y="334" fill="#6E6D68" font-size="13">03</text>
+      <text class="display" x="96" y="334" fill="#111113" font-size="18" font-weight="700">Void</text>
+      <text class="sans" x="278" y="334" fill="#4A4A52" font-size="13.5">Tauri 2 + Vue 3 桌面工具箱：托盘订阅管理、取色器与多图裁剪编辑器</text>
+      <text class="mono" x="780" y="334" fill="#4A4A52" font-size="11.5">RINOVA TOOLCHAIN</text>
+      <text class="mono" x="980" y="334" fill="#4A4A52" font-size="11.5">Tauri 2 · v0.4.0</text>
+      <text class="mono" x="1264" y="334" text-anchor="end" fill="#111113" font-size="14">↗</text>
+      <line x1="0" y1="358" x2="1280" y2="358" stroke="#D6D2C9"/>
+
+      <!-- ROW 04 -->
+      <text class="mono" x="18" y="400" fill="#6E6D68" font-size="13">04</text>
+      <text class="display" x="96" y="400" fill="#111113" font-size="18" font-weight="700">Rina Hermes ACP</text>
+      <text class="sans" x="278" y="400" fill="#4A4A52" font-size="13.5">VS Code / Cursor 侧边栏 Agent 协作：流式回复、审批与 MCP 转发</text>
+      <text class="mono" x="780" y="400" fill="#4A4A52" font-size="11.5">IDE PLUGIN</text>
+      <text class="mono" x="980" y="400" fill="#4A4A52" font-size="11.5">VS Code · v0.3.2</text>
+      <text class="mono" x="1264" y="400" text-anchor="end" fill="#111113" font-size="14">↗</text>
+      <line x1="0" y1="424" x2="1280" y2="424" stroke="#D6D2C9"/>
+
+      <!-- ROW 05 -->
+      <text class="mono" x="18" y="466" fill="#6E6D68" font-size="13">05</text>
+      <text class="display" x="96" y="466" fill="#111113" font-size="18" font-weight="700">WeChat Integration</text>
+      <text class="sans" x="278" y="466" fill="#4A4A52" font-size="13.5">Hermes Agent 微信集成技能：官方 iLink API、QR 登录与双层门控</text>
+      <text class="mono" x="780" y="466" fill="#4A4A52" font-size="11.5">HERMES SKILL</text>
+      <text class="mono" x="980" y="466" fill="#4A4A52" font-size="11.5">WeChat · v1.9.0</text>
+      <text class="mono" x="1264" y="466" text-anchor="end" fill="#111113" font-size="14">↗</text>
+      <line x1="0" y1="490" x2="1280" y2="490" stroke="#D6D2C9"/>
+
+      <!-- ROW 06 -->
+      <text class="mono" x="18" y="532" fill="#6E6D68" font-size="13">06</text>
+      <text class="display" x="96" y="532" fill="#111113" font-size="18" font-weight="700">Windows Migration</text>
+      <text class="sans" x="278" y="532" fill="#4A4A52" font-size="13.5">零删除将 Hermes 数据从 C 盘迁移至自定义目录，支持增量复制</text>
+      <text class="mono" x="780" y="532" fill="#4A4A52" font-size="11.5">HERMES SKILL</text>
+      <text class="mono" x="980" y="532" fill="#4A4A52" font-size="11.5">Windows · v1.0.1</text>
+      <text class="mono" x="1264" y="532" text-anchor="end" fill="#111113" font-size="14">↗</text>
+      <line x1="0" y1="556" x2="1280" y2="556" stroke="#D6D2C9"/>
+
+      <!-- ROW 07 -->
+      <text class="mono" x="18" y="598" fill="#6E6D68" font-size="13">07</text>
+      <text class="display" x="96" y="598" fill="#111113" font-size="18" font-weight="700">Axure Utilities</text>
+      <text class="sans" x="278" y="598" fill="#4A4A52" font-size="13.5">蓝湖 Axure 原型框选提取，一键组装为结构化 Markdown 文档</text>
+      <text class="mono" x="780" y="598" fill="#4A4A52" font-size="11.5">EXTENSION</text>
+      <text class="mono" x="980" y="598" fill="#4A4A52" font-size="11.5">MV3 · v2.0.0</text>
+      <text class="mono" x="1264" y="598" text-anchor="end" fill="#111113" font-size="14">↗</text>
+      <line x1="0" y1="624" x2="1280" y2="624" stroke="#111113" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <!-- 02 / FIELD NOTES + 03 / MANIFESTO -->
+  <g transform="translate(80, 1564)">
+    <g>
+      <text class="mono" x="0" y="12" fill="#E03E1A" font-size="11" font-weight="700" letter-spacing="2">02 / FIELD NOTES</text>
+      <text class="display" x="0" y="52" fill="#111113" font-size="34" font-weight="800" letter-spacing="-1">RECENT RELEASES</text>
+
+      <rect x="0" y="78" width="612" height="122" rx="4" fill="#FFFFFF" stroke="#111113"/>
+      <rect x="18" y="96" width="76" height="22" rx="2" fill="#E03E1A"/>
+      <text class="mono" x="56" y="111" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">2026.11</text>
+      <text class="display" x="108" y="112" fill="#111113" font-size="16" font-weight="700">Rinova Devtools v0.1.0</text>
+      <text class="sans" x="18" y="148" fill="#4A4A52" font-size="13.5">框架无关调试面板首发：Shadow DOM 隔离、网络重放、插件扩展，</text>
+      <text class="sans" x="18" y="170" fill="#4A4A52" font-size="13.5">117 + 5 项测试全部通过，gzip 仅 30.5KB。</text>
+
+      <rect x="0" y="216" width="612" height="122" rx="4" fill="#FFFFFF" stroke="#D6D2C9"/>
+      <rect x="18" y="234" width="76" height="22" rx="2" fill="#111113"/>
+      <text class="mono" x="56" y="249" text-anchor="middle" fill="#F6F4EF" font-size="10.5">2026.11</text>
+      <text class="display" x="108" y="250" fill="#111113" font-size="16" font-weight="700">Rinova Playground 0.3</text>
+      <text class="sans" x="18" y="286" fill="#4A4A52" font-size="13.5">新增 API 契约表（Props / Events / Slots / Types）、Markdown 内容页</text>
+      <text class="sans" x="18" y="308" fill="#4A4A52" font-size="13.5">与响应式预览宽度切换；npm 稳定版 0.1.5。</text>
+
+      <rect x="0" y="354" width="612" height="122" rx="4" fill="#FFFFFF" stroke="#D6D2C9"/>
+      <rect x="18" y="372" width="76" height="22" rx="2" fill="#111113"/>
+      <text class="mono" x="56" y="387" text-anchor="middle" fill="#F6F4EF" font-size="10.5">2026.07</text>
+      <text class="display" x="108" y="388" fill="#111113" font-size="16" font-weight="700">Void v0.4.0 · Rina Hermes ACP v0.3.2</text>
+      <text class="sans" x="18" y="424" fill="#4A4A52" font-size="13.5">Void 加入多图裁剪与 ICO 批量导出；Hermes ACP 落地 L0-L5 环境自愈。</text>
+      <text class="mono" x="18" y="452" fill="#1D4ED8" font-size="11">VIEW ALL RELEASES ON GITHUB ↗</text>
+    </g>
+
+    <g transform="translate(668, 0)">
+      <text class="mono" x="0" y="12" fill="#E03E1A" font-size="11" font-weight="700" letter-spacing="2">03 / ENGINEERING MANIFESTO</text>
+      <text class="display" x="0" y="52" fill="#111113" font-size="34" font-weight="800" letter-spacing="-1">FOUR STANDARDS</text>
+
+      <rect x="0" y="78" width="612" height="398" rx="4" fill="#FFFFFF" stroke="#111113" stroke-width="1.2"/>
+      <line x1="306" y1="78" x2="306" y2="476" stroke="#111113"/>
+      <line x1="0" y1="277" x2="612" y2="277" stroke="#111113"/>
+
+      <g transform="translate(24, 114)">
+        <text class="mono" x="0" y="0" fill="#E03E1A" font-size="12" font-weight="700">01 // AI-NATIVE</text>
+        <text class="display" x="0" y="36" fill="#111113" font-size="20" font-weight="800">为 Agent 而建</text>
+        <text class="sans" x="0" y="68" fill="#4A4A52" font-size="13.5">契约清单、MCP 工具与协议设计，</text>
+        <text class="sans" x="0" y="90" fill="#4A4A52" font-size="13.5">让 AI 能读、能跑、能独立验证。</text>
+      </g>
+      <g transform="translate(330, 114)">
+        <text class="mono" x="0" y="0" fill="#E03E1A" font-size="12" font-weight="700">02 // CRAFT</text>
+        <text class="display" x="0" y="36" fill="#111113" font-size="20" font-weight="800">开箱即用的精度</text>
+        <text class="sans" x="0" y="68" fill="#4A4A52" font-size="13.5">从命令行到桌面托盘，去除冗余</text>
+        <text class="sans" x="0" y="90" fill="#4A4A52" font-size="13.5">配置，打磨每处边界体验。</text>
+      </g>
+      <g transform="translate(24, 314)">
+        <text class="mono" x="0" y="0" fill="#E03E1A" font-size="12" font-weight="700">03 // QUALITY</text>
+        <text class="display" x="0" y="36" fill="#111113" font-size="20" font-weight="800">跨模型多轮审查</text>
+        <text class="sans" x="0" y="68" fill="#4A4A52" font-size="13.5">代码与文档均经多模型交叉校验</text>
+        <text class="sans" x="0" y="90" fill="#4A4A52" font-size="13.5">与真机验证，逐条收敛问题。</text>
+      </g>
+      <g transform="translate(330, 314)">
+        <text class="mono" x="0" y="0" fill="#E03E1A" font-size="12" font-weight="700">04 // OPEN</text>
+        <text class="display" x="0" y="36" fill="#111113" font-size="20" font-weight="800">彻底开源协作</text>
+        <text class="sans" x="0" y="68" fill="#4A4A52" font-size="13.5">MIT / CC0 开放许可，纯静态构建，</text>
+        <text class="sans" x="0" y="90" fill="#4A4A52" font-size="13.5">自由使用、修改与长期共建。</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- COLOPHON FOOTER -->
+  <g transform="translate(80, 2140)">
+    <rect x="0" y="0" width="1280" height="156" rx="4" fill="#111113"/>
+    <g transform="translate(36, 40)">
+      <rect x="0" y="0" width="32" height="32" rx="4" fill="#E03E1A"/>
+      <text class="mono" x="16" y="21" text-anchor="middle" fill="#F6F4EF" font-size="13" font-weight="800">JR</text>
+      <text class="display" x="48" y="24" fill="#F6F4EF" font-size="22" font-weight="800">JOVE RINA PRESS</text>
+      <text class="mono" x="0" y="76" fill="#A1A1AA" font-size="11.5">COLOPHON · STATIC MULTI-PAGE SITE · VITE 8 + TYPESCRIPT · ZERO TRACKING</text>
+    </g>
+    <g transform="translate(840, 44)">
+      <text class="mono" x="0" y="14" fill="#E03E1A" font-size="11" font-weight="700">CONTACT &amp; REPOSITORIES</text>
+      <text class="mono" x="0" y="44" fill="#F6F4EF" font-size="13">GitHub · jove-rina  ↗</text>
+      <text class="mono" x="0" y="72" fill="#A1A1AA" font-size="13">Issues &amp; Feedback  ·  MIT / CC0 License</text>
+    </g>
+  </g>
+</svg>

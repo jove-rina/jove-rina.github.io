@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" width="1440" height="980">
+  <defs>
+    <style>
+      .serif { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; }
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <radialGradient id="amberGlow" cx="24%" cy="20%" r="46%">
+      <stop offset="0%" stop-color="#E8A855" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#E8A855" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3C47D"/>
+      <stop offset="100%" stop-color="#D9943B"/>
+    </linearGradient>
+    <linearGradient id="amberRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8A855" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8A855" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#E8A855" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="980" fill="#09090B"/>
+  <rect width="1440" height="980" fill="url(#amberGlow)"/>
+
+  <!-- Header -->
+  <g transform="translate(64, 46)">
+    <text class="mono" x="0" y="14" fill="#E8A855" font-size="11" letter-spacing="2">PROPOSAL D (FUSION) · OBSIDIAN ATELIER × SPATIAL LAB</text>
+    <text class="sans" x="0" y="54" fill="#F4F4F6" font-size="34" font-weight="600" letter-spacing="-0.8">Obsidian Atelier</text>
+    <text class="serif" x="276" y="54" fill="#E8A855" font-size="38" font-style="italic">× Spatial Lab</text>
+    <text class="mono" x="1312" y="14" text-anchor="end" fill="#71717A" font-size="11" letter-spacing="1.2">SPEC BOARD D-01 / 04 · 1440 × 980</text>
+    <text class="sans" x="1312" y="50" text-anchor="end" fill="#A1A1AA" font-size="13">方案 A 首页与黑曜琥珀色系 × 方案 C 空间实验室详情页与 ⌘K 交互融合</text>
+  </g>
+  <line x1="64" y1="124" x2="1376" y2="124" stroke="#222228"/>
+
+  <!-- 01 / BRAND MARK (JR PRISM) -->
+  <g transform="translate(64, 154)">
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.6">01 / BRAND MARK — JR PRISM (UNIFIED)</text>
+    <rect x="0" y="28" width="410" height="296" rx="14" fill="#111114" stroke="#222228"/>
+    <line x1="24" y1="28" x2="386" y2="28" stroke="url(#amberRim)" stroke-width="1"/>
+
+    <g transform="translate(115, 62)" opacity="0.24">
+      <rect x="0" y="0" width="180" height="180" fill="none" stroke="#71717A" stroke-width="0.75" stroke-dasharray="3 3"/>
+      <line x1="90" y1="-14" x2="90" y2="194" stroke="#71717A" stroke-width="0.75" stroke-dasharray="3 3"/>
+      <line x1="-14" y1="90" x2="194" y2="90" stroke="#71717A" stroke-width="0.75" stroke-dasharray="3 3"/>
+    </g>
+
+    <g transform="translate(141, 88)">
+      <polygon points="64,4 124,64 64,124 4,64" fill="none" stroke="#F4F4F6" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M 64 22 L 96 54 L 64 86 L 44 66" fill="none" stroke="#F4F4F6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 64 86 L 90 106" fill="none" stroke="#E8A855" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="64" cy="54" r="7" fill="#E8A855"/>
+    </g>
+
+    <text class="mono" x="20" y="302" fill="#A1A1AA" font-size="10.5">32×32 BASE GRID · FAVICON + NAV + FOOTER</text>
+
+    <rect x="0" y="340" width="410" height="72" rx="12" fill="#111114" stroke="#222228"/>
+    <g transform="translate(22, 362)">
+      <polygon points="14,1 27,14 14,27 1,14" fill="none" stroke="#F4F4F6" stroke-width="1.8"/>
+      <path d="M 14 5.5 L 21 12.5 L 14 19.5 L 9.5 15" fill="none" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="12.5" r="2.2" fill="#E8A855"/>
+      <text class="sans" x="40" y="19" fill="#F4F4F6" font-size="16" font-weight="600">Jove Rina</text>
+      <text class="mono" x="364" y="18" text-anchor="end" fill="#E8A855" font-size="10.5">ATELIER · LAB</text>
+    </g>
+  </g>
+
+  <!-- 02 / UNIFIED COLOR SYSTEM (PLAN A OBSIDIAN + AMBER) -->
+  <g transform="translate(506, 154)">
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.6">02 / UNIFIED PLAN-A COLOR SYSTEM (ZERO COLOR DRIFT)</text>
+
+    <g transform="translate(0, 28)">
+      <rect x="0" y="0" width="206" height="114" rx="12" fill="#09090B" stroke="#2A2A32"/>
+      <text class="mono" x="14" y="24" fill="#A1A1AA" font-size="10">--bg-canvas</text>
+      <text class="sans" x="14" y="74" fill="#F4F4F6" font-size="14" font-weight="600">Obsidian Ink</text>
+      <text class="mono" x="14" y="96" fill="#71717A" font-size="11">#09090B · BASE</text>
+
+      <rect x="220" y="0" width="206" height="114" rx="12" fill="#111114" stroke="#2A2A32"/>
+      <text class="mono" x="234" y="24" fill="#A1A1AA" font-size="10">--bg-elevated</text>
+      <text class="sans" x="234" y="74" fill="#F4F4F6" font-size="14" font-weight="600">Atelier Surface</text>
+      <text class="mono" x="234" y="96" fill="#71717A" font-size="11">#111114 · CARD</text>
+
+      <rect x="440" y="0" width="206" height="114" rx="12" fill="#18181D" stroke="#2A2A32"/>
+      <text class="mono" x="454" y="24" fill="#A1A1AA" font-size="10">--bg-subtle</text>
+      <text class="sans" x="454" y="74" fill="#F4F4F6" font-size="14" font-weight="600">Graphite Well</text>
+      <text class="mono" x="454" y="96" fill="#71717A" font-size="11">#18181D · HOVER</text>
+
+      <rect x="660" y="0" width="210" height="114" rx="12" fill="#111114" stroke="#3F3F46"/>
+      <line x1="674" y1="48" x2="856" y2="48" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+      <text class="mono" x="674" y="24" fill="#A1A1AA" font-size="10">--border-hairline</text>
+      <text class="sans" x="674" y="74" fill="#F4F4F6" font-size="14" font-weight="600">1px Hairline</text>
+      <text class="mono" x="674" y="96" fill="#71717A" font-size="11">white / 0.08–0.16</text>
+    </g>
+
+    <g transform="translate(0, 156)">
+      <rect x="0" y="0" width="324" height="122" rx="12" fill="#E8A855"/>
+      <text class="mono" x="16" y="24" fill="#09090B" font-size="10" font-weight="600">--brand-amber · SOLE BRAND ACCENT</text>
+      <text class="sans" x="16" y="78" fill="#09090B" font-size="19" font-weight="700">Atelier Amber</text>
+      <text class="mono" x="16" y="102" fill="#2A1D0B" font-size="11">#E8A855 · 9.8:1 AAA · FOCUS &amp; PULSE</text>
+
+      <rect x="338" y="0" width="236" height="122" rx="12" fill="#111114" stroke="#222228"/>
+      <circle cx="362" cy="34" r="6" fill="#5EEAD4"/>
+      <text class="mono" x="378" y="38" fill="#5EEAD4" font-size="10.5">LIVE DOT ONLY (&lt;1%)</text>
+      <text class="sans" x="354" y="78" fill="#F4F4F6" font-size="15" font-weight="600">Signal Teal Micro-Dot</text>
+      <text class="mono" x="354" y="100" fill="#71717A" font-size="11">#5EEAD4 · ONLINE / COPIED</text>
+
+      <rect x="588" y="0" width="282" height="122" rx="12" fill="#111114" stroke="#222228"/>
+      <text class="mono" x="604" y="26" fill="#71717A" font-size="10">TEXT HIERARCHY</text>
+      <text class="sans" x="604" y="54" fill="#F4F4F6" font-size="13" font-weight="600">#F4F4F6 · 18.2:1 AAA</text>
+      <text class="sans" x="604" y="78" fill="#A1A1AA" font-size="13">#A1A1AA · 7.7:1 AAA</text>
+      <text class="sans" x="604" y="102" fill="#71717A" font-size="13">#71717A · 4.6:1 AA</text>
+    </g>
+
+    <g transform="translate(0, 294)">
+      <rect x="0" y="0" width="870" height="118" rx="12" fill="#111114" stroke="#222228"/>
+      <text class="mono" x="18" y="28" fill="#E8A855" font-size="11" letter-spacing="1.2">FUSION RULE · PLAN-A HOME + PLAN-C DETAIL INTERACTION + 100% AMBER-OBSIDIAN TOKENS</text>
+      <rect x="18" y="46" width="680" height="22" rx="4" fill="#18181D" stroke="#2E2E36"/>
+      <rect x="704" y="46" width="96" height="22" rx="4" fill="#A1A1AA"/>
+      <rect x="806" y="46" width="44" height="22" rx="4" fill="#E8A855"/>
+      <text class="sans" x="18" y="94" fill="#A1A1AA" font-size="12">方案 C 详情页中的架构拓扑连线、包管理器切换器、视口滑块与 ⌘K 指令岛全部无缝适配黑曜暖琥珀色系。</text>
+    </g>
+  </g>
+
+  <line x1="64" y1="594" x2="1376" y2="594" stroke="#222228"/>
+
+  <!-- 03 / FUSION INTERACTIVE COMPONENTS: ⌘K DOCK + TERMINAL SWITCHER -->
+  <g transform="translate(64, 622)">
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.6">03 / AMBER-OBSIDIAN ⌘K COMMAND DOCK (CROSS-PAGE)</text>
+
+    <rect x="0" y="28" width="640" height="296" rx="14" fill="#111114" stroke="#26262E"/>
+    <line x1="36" y1="28" x2="604" y2="28" stroke="url(#amberRim)" stroke-width="1"/>
+
+    <rect x="24" y="54" width="592" height="50" rx="12" fill="#0A0A0D" stroke="#E8A855" stroke-opacity="0.5"/>
+    <circle cx="48" cy="79" r="4.5" fill="#E8A855"/>
+    <text class="sans" x="66" y="84" fill="#F4F4F6" font-size="14">快速检索开源项目或直接复制安装命令...</text>
+    <rect x="556" y="66" width="46" height="26" rx="6" fill="#18181D" stroke="#2E2E38"/>
+    <text class="mono" x="579" y="83" text-anchor="middle" fill="#E8A855" font-size="11">⌘K</text>
+
+    <rect x="24" y="120" width="592" height="106" rx="12" fill="#18181D" stroke="#2A2A34"/>
+    <text class="mono" x="42" y="146" fill="#E8A855" font-size="10.5">● RINOVA TOOLCHAIN · NPM 0.1.5</text>
+    <text class="sans" x="42" y="174" fill="#F4F4F6" font-size="18" font-weight="600">Rinova Playground</text>
+    <text class="mono" x="42" y="202" fill="#A1A1AA" font-size="12">$ pnpm add -D @rinova/playground</text>
+    <rect x="486" y="152" width="112" height="36" rx="18" fill="url(#amberFill)"/>
+    <text class="sans" x="542" y="175" text-anchor="middle" fill="#09090B" font-size="12" font-weight="600">Open Lab →</text>
+
+    <g transform="translate(24, 248)">
+      <text class="mono" x="0" y="12" fill="#71717A" font-size="10">QUICK JUMPS:</text>
+      <rect x="96" y="-4" width="122" height="26" rx="13" fill="#18181D" stroke="#282832"/>
+      <text class="sans" x="157" y="13" text-anchor="middle" fill="#A1A1AA" font-size="11">Vue 组件演示</text>
+      <rect x="228" y="-4" width="132" height="26" rx="13" fill="#18181D" stroke="#282832"/>
+      <text class="sans" x="294" y="13" text-anchor="middle" fill="#A1A1AA" font-size="11">Cursor 侧栏插件</text>
+      <rect x="370" y="-4" width="128" height="26" rx="13" fill="#18181D" stroke="#282832"/>
+      <text class="sans" x="434" y="13" text-anchor="middle" fill="#A1A1AA" font-size="11">Shadow 调试面板</text>
+    </g>
+  </g>
+
+  <!-- 04 / INTERACTIVE TERMINAL & TOPOLOGY NODES (AMBER THEME) -->
+  <g transform="translate(736, 622)">
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.6">04 / SPATIAL LAB COMPONENTS (RE-TONED TO AMBER)</text>
+
+    <rect x="0" y="28" width="640" height="296" rx="14" fill="#111114" stroke="#26262E"/>
+
+    <!-- Buttons + Lang + PM Tabs -->
+    <g transform="translate(24, 52)">
+      <text class="mono" x="0" y="0" fill="#71717A" font-size="10">CTAS · SEGMENTED LANG · PACKAGE MANAGER SWITCHER</text>
+      <rect x="0" y="16" width="166" height="40" rx="20" fill="url(#amberFill)"/>
+      <text class="sans" x="83" y="41" text-anchor="middle" fill="#09090B" font-size="13" font-weight="600">Explore Projects →</text>
+
+      <rect x="180" y="16" width="138" height="40" rx="20" fill="#18181D" stroke="#2E2E38"/>
+      <text class="sans" x="249" y="41" text-anchor="middle" fill="#F4F4F6" font-size="13">GitHub Org ↗</text>
+
+      <rect x="466" y="20" width="126" height="32" rx="16" fill="#09090B" stroke="#26262E"/>
+      <rect x="470" y="24" width="58" height="24" rx="12" fill="#22222A"/>
+      <text class="mono" x="499" y="40" text-anchor="middle" fill="#F4F4F6" font-size="11" font-weight="600">中文</text>
+      <text class="mono" x="560" y="40" text-anchor="middle" fill="#71717A" font-size="11">EN</text>
+    </g>
+
+    <!-- Amber Interactive Terminal -->
+    <g transform="translate(24, 134)">
+      <rect x="0" y="0" width="592" height="162" rx="12" fill="#0A0A0D" stroke="#26262E"/>
+      <line x1="0" y1="42" x2="592" y2="42" stroke="#202028"/>
+      <rect x="12" y="9" width="58" height="24" rx="12" fill="#241C11" stroke="#5C401D"/>
+      <text class="mono" x="41" y="25" text-anchor="middle" fill="#E8A855" font-size="10.5" font-weight="600">pnpm</text>
+      <text class="mono" x="96" y="25" fill="#71717A" font-size="10.5">npm</text>
+      <text class="mono" x="142" y="25" fill="#71717A" font-size="10.5">bun</text>
+      <rect x="512" y="10" width="68" height="22" rx="11" fill="#132422" stroke="#1E4A44"/>
+      <text class="mono" x="546" y="25" text-anchor="middle" fill="#5EEAD4" font-size="10">Copied ✓</text>
+
+      <text class="mono" x="20" y="82" fill="#E8A855" font-size="13">$</text>
+      <text class="mono" x="36" y="82" fill="#F4F4F6" font-size="13">pnpm add -D @rinova/playground</text>
+      <text class="mono" x="20" y="114" fill="#71717A" font-size="12"># Architecture Topology Node: Active pulse uses #E8A855</text>
+      <line x1="20" y1="138" x2="260" y2="138" stroke="#E8A855" stroke-width="1.5"/>
+      <circle cx="140" cy="138" r="3.5" fill="#E8A855"/>
+    </g>
+  </g>
+</svg>

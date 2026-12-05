@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Solaris Orbit × 首页诗意标题 Motion Demo</title>
+<style>
+  :root {
+    --bg-canvas: #09090b;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181d;
+    --bg-well: #08080b;
+    --bg-overlay: rgba(9, 9, 11, 0.84);
+    --bg-amber-tint: #15120e;
+    --bg-amber-badge: #241c11;
+    --bg-teal-badge: #132422;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-amber: rgba(232, 168, 85, 0.48);
+    --border-amber-muted: #3d2e1a;
+    --border-teal: #1e4a44;
+
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --text-inverse: #09090b;
+
+    --brand-amber: #e8a855;
+    --brand-amber-bright: #f7d49c;
+    --signal-teal: #5eead4;
+
+    --gradient-cta: linear-gradient(135deg, #f3c47d 0%, #d9943b 100%);
+    --gradient-rim: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.62) 50%, transparent 100%);
+
+    --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ease-impact: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-slingshot: cubic-bezier(0.76, 0, 0.24, 1);
+    --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+    --ease-dissolve: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a { font-family: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+  /* ══════════════════════════════════════════════ */
+  /* TOP NAVIGATION                                 */
+  /* ══════════════════════════════════════════════ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    z-index: 100;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0 36px;
+    opacity: 0;
+    transform: translateY(-14px);
+    transition: opacity 720ms var(--ease-impact), transform 780ms var(--ease-impact);
+  }
+  body.act-transition .nav,
+  body.act-hero .nav { opacity: 1; transform: translateY(0); }
+  .nav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .brand-btn svg { width: 26px; height: 26px; overflow: visible; }
+  .brand-btn .nav-orbit {
+    transform-box: view-box;
+    transform-origin: 16px 16px;
+    transition: transform 980ms var(--ease-impact);
+  }
+  .brand-btn:hover .nav-orbit { transform: rotate(220deg); }
+  .brand-btn .nav-core {
+    transform-box: view-box;
+    transform-origin: 16px 16px;
+    transition: transform 480ms var(--ease-spring), filter 480ms ease;
+  }
+  .brand-btn:hover .nav-core {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 6px rgba(232, 168, 85, 0.85));
+  }
+  .brand-btn.catching .nav-orbit { animation: navCatchSpin 1050ms var(--ease-impact) 1; }
+  .brand-btn.catching .nav-core { animation: navCatchCore 900ms var(--ease-spring) 1; }
+  @keyframes navCatchSpin {
+    0% { transform: rotate(-200deg) scale(0.75); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  @keyframes navCatchCore {
+    0% { transform: scale(0.4); filter: drop-shadow(0 0 0 rgba(232, 168, 85, 0)); }
+    45% { transform: scale(1.45); filter: drop-shadow(0 0 12px rgba(247, 212, 156, 0.95)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(232, 168, 85, 0)); }
+  }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    text-decoration: none;
+    transition: all 200ms var(--ease-impact);
+  }
+  .btn:hover { border-color: var(--border-amber); background: var(--bg-subtle); }
+  .btn.primary { background: var(--gradient-cta); color: var(--text-inverse); border: none; }
+  .btn.primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  /* ══════════════════════════════════════════════ */
+  /* HERO STAGE                                     */
+  /* ══════════════════════════════════════════════ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 108px 36px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  #nebula-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.28;
+    transition: opacity 1100ms var(--ease-dissolve);
+    background:
+      linear-gradient(90deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.66) 40%, rgba(9, 9, 11, 0.10) 76%, transparent 100%),
+      linear-gradient(180deg, rgba(9, 9, 11, 0.42) 0%, transparent 24%, transparent 74%, #09090b 100%);
+  }
+  body.act-transition .hero-veil,
+  body.act-hero .hero-veil { opacity: 1; }
+
+  /* Ephemeral Act I -> Act II Solaris Ignition */
+  .intro-celestial {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 760ms var(--ease-dissolve), transform 920ms var(--ease-impact), filter 760ms ease;
+  }
+  body.act-transition .intro-celestial {
+    opacity: 0;
+    transform: scale(1.26) translateY(-18px);
+    filter: blur(10px);
+  }
+  body.act-hero .intro-celestial {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.3);
+  }
+
+  .intro-flare {
+    position: absolute;
+    left: 50%; top: 47%;
+    width: 96vw;
+    max-width: 1240px;
+    height: 2px;
+    transform: translate(-50%, -50%) scaleX(0);
+    background: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.28) 26%, #f7d49c 50%, rgba(232, 168, 85, 0.28) 74%, transparent 100%);
+    box-shadow: 0 0 32px rgba(232, 168, 85, 0.72), 0 0 72px rgba(232, 168, 85, 0.32);
+    opacity: 0;
+  }
+  body.act-ignition .intro-flare { animation: anamorphicFlash 1450ms var(--ease-impact) 620ms forwards; }
+  @keyframes anamorphicFlash {
+    0% { opacity: 0; transform: translate(-50%, -50%) scaleX(0.05); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scaleX(1.02); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scaleX(1.25); }
+  }
+  .intro-shock-1, .intro-shock-2 {
+    position: absolute;
+    left: 50%; top: 47%;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(232, 168, 85, 0.85);
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0;
+  }
+  .intro-shock-2 { border-width: 1px; border-color: rgba(244, 244, 246, 0.42); }
+  body.act-ignition .intro-shock-1 { animation: shockExpand 1550ms var(--ease-impact) 650ms forwards; }
+  body.act-ignition .intro-shock-2 { animation: shockExpand 1800ms var(--ease-impact) 800ms forwards; }
+  @keyframes shockExpand {
+    0% { opacity: 0.92; transform: translate(-50%, -50%) scale(0.42); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(5.4); }
+  }
+
+  .intro-stage {
+    position: relative;
+    width: 156px;
+    height: 156px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 440px;
+    margin-top: -28px;
+  }
+  .intro-corona {
+    position: absolute;
+    inset: -32px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(247, 212, 156, 0.52) 0%, rgba(232, 168, 85, 0.2) 34%, transparent 68%);
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  body.act-ignition .intro-corona { animation: coronaIgnite 1.85s var(--ease-impact) 460ms forwards; }
+  @keyframes coronaIgnite {
+    0% { opacity: 0; transform: scale(0.2); }
+    26% { opacity: 1; transform: scale(1.28); }
+    100% { opacity: 0.4; transform: scale(0.96); }
+  }
+  .intro-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform, opacity; }
+  .intro-layer svg { width: 116px; height: 116px; overflow: visible; }
+  .intro-outer { opacity: 0; transform: scale(2.2) rotateX(66deg) rotateY(-26deg) rotateZ(-145deg); }
+  body.act-ignition .intro-outer { animation: outerSlam 1080ms var(--ease-impact) 120ms forwards; }
+  @keyframes outerSlam {
+    0% { opacity: 0; transform: scale(2.2) rotateX(66deg) rotateY(-26deg) rotateZ(-145deg); }
+    35% { opacity: 1; }
+    100% { opacity: 1; transform: scale(1) rotateX(0) rotateY(0) rotateZ(0); }
+  }
+  .intro-inner { opacity: 0; transform: scale(0.32) rotateX(-52deg) rotateZ(230deg); }
+  body.act-ignition .intro-inner { animation: innerLock 1200ms var(--ease-impact) 280ms forwards; }
+  @keyframes innerLock {
+    0% { opacity: 0; transform: scale(0.32) rotateX(-52deg) rotateZ(230deg); }
+    45% { opacity: 1; transform: scale(1.08) rotateX(0) rotateZ(-10deg); }
+    100% { opacity: 1; transform: scale(1) rotateX(0) rotateZ(0); }
+  }
+  .intro-core { opacity: 0; transform: scale(0); }
+  body.act-ignition .intro-core { animation: coreIgnite 880ms var(--ease-spring) 540ms forwards; }
+  @keyframes coreIgnite {
+    0% { opacity: 0; transform: scale(0); filter: brightness(2.6); }
+    50% { opacity: 1; transform: scale(1.42); filter: brightness(1.7); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  }
+  .intro-wordmark {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.56em;
+    color: var(--text-primary);
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+  body.act-ignition .intro-wordmark { animation: titleFocus 1050ms var(--ease-impact) 660ms forwards; }
+  @keyframes titleFocus { to { opacity: 0.92; letter-spacing: 0.28em; filter: blur(0); transform: translateY(0); } }
+
+  /* ══════════════════════════════════════════════ */
+  /* POETIC TYPOGRAPHY MOTION:                      */
+  /* 1. 微光入夜  2. 字句生星。  3. 因好奇而起...      */
+  /* ══════════════════════════════════════════════ */
+  .container { position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(350px, 5fr);
+    gap: 56px;
+    align-items: center;
+    padding: 36px 0 52px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--bg-amber-tint);
+    border: 1px solid var(--border-amber-muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--brand-amber);
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 640ms var(--ease-impact) 80ms, transform 640ms var(--ease-impact) 80ms;
+  }
+  body.act-hero .eyebrow { opacity: 1; transform: translateY(0); }
+
+  .dot-amber { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-amber); }
+  .dot-teal { width: 6px; height: 6px; border-radius: 50%; background: var(--signal-teal); animation: pulseTeal 2.4s ease-out infinite; }
+  @keyframes pulseTeal {
+    0% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(94, 234, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0); }
+  }
+
+  .hero-title {
+    font-size: clamp(46px, 5.4vw, 74px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+  }
+
+  /* Line 1: 微光入夜 — Glimmer Condense + Light Sweep */
+  .line-glimmer {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    padding: 2px 6px 6px 0;
+  }
+  .line-glimmer .g-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(28%) scale(0.96);
+    filter: blur(6px);
+    color: var(--text-primary);
+    transition:
+      opacity 680ms var(--ease-impact),
+      transform 780ms var(--ease-impact),
+      filter 680ms ease;
+    transition-delay: calc(140ms + var(--i) * 75ms);
+  }
+  body.text-play .line-glimmer .g-char {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  /* Subtle warm glimmer beam sweeping across "微光入夜" */
+  .glimmer-sweep {
+    position: absolute;
+    top: 0; bottom: 0; left: -35%;
+    width: 32%;
+    background: linear-gradient(90deg, transparent, rgba(247, 212, 156, 0.34), transparent);
+    transform: skewX(-18deg);
+    pointer-events: none;
+    opacity: 0;
+  }
+  body.text-play .glimmer-sweep {
+    animation: glimmerSweep 1050ms var(--ease-impact) 280ms 1 forwards;
+  }
+  @keyframes glimmerSweep {
+    0% { left: -35%; opacity: 0; }
+    25% { opacity: 1; }
+    100% { left: 115%; opacity: 0; }
+  }
+
+  /* Line 2: 字句生星。 — Stellar Ignition + Ambient Starlight Breath */
+  .line-stellar {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    padding: 2px 12px 6px 0;
+  }
+  .line-stellar.en-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .line-stellar .s-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(26%) scale(0.92);
+    filter: blur(5px);
+    color: var(--brand-amber);
+    transition:
+      opacity 720ms var(--ease-impact),
+      transform 820ms var(--ease-spring),
+      filter 640ms ease,
+      text-shadow 820ms ease;
+    transition-delay: calc(460ms + var(--i) * 90ms);
+  }
+  body.text-play .line-stellar .s-char {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    animation: starIgniteGlow 4.6s ease-in-out calc(620ms + var(--i) * 90ms) infinite;
+  }
+  @keyframes starIgniteGlow {
+    0%   { color: #f7d49c; text-shadow: 0 0 22px rgba(247, 212, 156, 0.58); }
+    28%  { color: #e8a855; text-shadow: 0 0 8px rgba(232, 168, 85, 0.18); }
+    64%  { color: #f3c47d; text-shadow: 0 0 14px rgba(232, 168, 85, 0.34); }
+    100% { color: #e8a855; text-shadow: 0 0 8px rgba(232, 168, 85, 0.18); }
+  }
+
+  /* Period "。" Star Anchor Ring */
+  .star-period-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .star-ring {
+    position: absolute;
+    left: 38%; top: 62%;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(247, 212, 156, 0.85);
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    pointer-events: none;
+  }
+  body.text-play .star-ring {
+    animation: periodStarRing 1300ms var(--ease-impact) 880ms 1 forwards;
+  }
+  @keyframes periodStarRing {
+    0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.9); }
+  }
+
+  /* Line 3: 因好奇而起，在开源中生长。 — Organic Tracking Growth */
+  .hero-lead-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    max-width: 580px;
+  }
+  .grow-seed {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-amber);
+    flex-shrink: 0;
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 500ms ease 920ms, transform 620ms var(--ease-spring) 920ms, box-shadow 800ms ease 920ms;
+  }
+  body.text-play .grow-seed {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(232, 168, 85, 0.65);
+  }
+  .hero-lead {
+    font-size: 17px;
+    color: var(--text-secondary);
+    opacity: 0;
+    letter-spacing: -0.04em;
+    transform: translateX(-8px);
+    filter: blur(3px);
+    transition:
+      opacity 840ms var(--ease-impact) 980ms,
+      letter-spacing 1180ms var(--ease-impact) 980ms,
+      transform 880ms var(--ease-impact) 980ms,
+      filter 760ms ease 980ms;
+  }
+  body.text-play .hero-lead {
+    opacity: 1;
+    letter-spacing: 0.03em;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 720ms var(--ease-impact) 1280ms, transform 760ms var(--ease-impact) 1280ms;
+  }
+  body.text-play .cta-row { opacity: 1; transform: translateY(0); }
+  .cta-btn-lg { height: 46px; padding: 0 24px; font-size: 14px; }
+
+  /* Right Live Ledger Card */
+  .ledger-card {
+    position: relative;
+    background: rgba(17, 17, 20, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px) scale(0.975);
+    filter: blur(4px);
+    transition: opacity 820ms var(--ease-impact) 640ms, transform 860ms var(--ease-impact) 640ms, filter 760ms ease 640ms;
+  }
+  .ledger-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px; height: 1px;
+    background: var(--gradient-rim);
+    opacity: 0.58;
+  }
+  body.act-hero .ledger-card { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  .ledger-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--text-secondary);
+  }
+  .ledger-count { margin-left: auto; color: var(--brand-amber); }
+  .ledger-list { list-style: none; padding: 8px 0; display: flex; flex-direction: column; gap: 4px; }
+  .ledger-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background 180ms ease, border-color 180ms ease;
+  }
+  .ledger-row.featured, .ledger-row:hover { background: var(--bg-subtle); border-color: var(--border-hairline); }
+  .ledger-row:hover { border-color: var(--border-amber); }
+  .ledger-idx { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); width: 20px; }
+  .ledger-name { font-size: 14px; font-weight: 500; }
+  .ledger-ver {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    color: var(--text-secondary);
+  }
+  .ledger-row.featured .ledger-ver, .ledger-row:hover .ledger-ver {
+    background: var(--bg-amber-badge);
+    border: 1px solid var(--border-amber-muted);
+    color: var(--brand-amber);
+  }
+  .ledger-arrow { color: var(--text-muted); font-size: 13px; }
+  .ledger-foot {
+    padding: 12px 8px 2px;
+    border-top: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  /* Metric Strip */
+  .metric-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 720ms var(--ease-impact) 880ms, transform 760ms var(--ease-impact) 880ms;
+  }
+  body.act-hero .metric-strip { opacity: 1; transform: translateY(0); }
+  .metric-cell { display: flex; align-items: center; gap: 14px; padding: 22px 18px; border-right: 1px solid var(--border-hairline); }
+  .metric-cell:last-child { border-right: none; }
+  .metric-num { font-family: var(--font-mono); font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1; }
+  .metric-num.amber { color: var(--brand-amber); }
+  .metric-title { font-size: 13px; font-weight: 500; }
+  .metric-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Floating Breakdown Card */
+  .motion-notes {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px 36px 84px;
+  }
+  .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--brand-amber); margin-bottom: 8px; }
+  .sec-h2 { font-size: 22px; font-weight: 600; margin-bottom: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .note-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .note-card h3 { font-size: 16px; font-weight: 600; }
+  .note-card p { font-size: 13px; color: var(--text-secondary); }
+  .note-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--brand-amber); margin-top: auto; padding-top: 6px; }
+
+  body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  body.reduced-motion .line-glimmer .g-char,
+  body.reduced-motion .line-stellar .s-char,
+  body.reduced-motion .hero-lead,
+  body.reduced-motion .grow-seed,
+  body.reduced-motion .cta-row {
+    opacity: 1 !important; transform: none !important; filter: none !important; letter-spacing: normal !important;
+  }
+
+  @media (max-width: 960px) {
+    .nav { padding: 0 20px; }
+    .hero, .motion-notes { padding-left: 20px; padding-right: 20px; }
+    .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+    .metric-strip { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <button class="brand-btn" id="nav-brand-btn" title="悬停感受 220° 轨道甩尾">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+        <g class="nav-orbit">
+          <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+        </g>
+        <circle class="nav-core" cx="16" cy="16" r="3.4" fill="#E8A855"/>
+      </svg>
+      <span>Jove Rina</span>
+    </button>
+
+    <div class="nav-actions">
+      <button class="btn primary" id="replay-text-btn">✦ 仅重播文字诗意 Motion</button>
+      <button class="btn" id="replay-all-btn">▶ 重播完整三幕入场</button>
+      <button class="btn" id="toggle-lang-btn">语言：中 / EN</button>
+      <button class="btn" id="toggle-reduced-btn">Reduced: OFF</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="banner-hero">
+  <canvas id="nebula-canvas"></canvas>
+  <div class="hero-veil"></div>
+
+  <!-- Ephemeral Act I -> Act II Solaris Ignition -->
+  <div class="intro-celestial" aria-hidden="true">
+    <div class="intro-flare"></div>
+    <div class="intro-shock-1"></div>
+    <div class="intro-shock-2"></div>
+    <div class="intro-stage">
+      <div class="intro-corona"></div>
+      <div class="intro-layer intro-outer"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/></svg></div>
+      <div class="intro-layer intro-inner"><svg viewBox="0 0 32 32" fill="none"><path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.75" stroke-linecap="round"/><circle cx="9.6" cy="11.2" r="1.7" fill="#E8A855"/></svg></div>
+      <div class="intro-layer intro-core"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="3.5" fill="#E8A855"/></svg></div>
+    </div>
+    <div class="intro-wordmark">JOVE RINA ATELIER</div>
+  </div>
+
+  <!-- Act III: Poetic Hero Typography + Live Ledger -->
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot-amber"></span><span id="badge-text">开源工坊 · 始于 2025</span></div>
+        <h1 class="hero-title">
+          <div>
+            <span class="line-glimmer" id="line-glimmer"></span>
+          </div>
+          <div>
+            <span class="line-stellar" id="line-stellar"></span>
+          </div>
+        </h1>
+        <div class="hero-lead-wrap">
+          <span class="grow-seed"></span>
+          <p class="hero-lead" id="hero-lead">因好奇而起，在开源中生长。</p>
+        </div>
+        <div class="cta-row">
+          <a href="#notes" class="btn primary cta-btn-lg" id="cta-1">探索项目 →</a>
+          <button type="button" class="btn cta-btn-lg" id="replay-text-btn-2">✦ 再看一遍文字 Motion</button>
+        </div>
+      </div>
+
+      <aside class="ledger-card">
+        <div class="ledger-head">
+          <span class="dot-teal"></span>
+          <span>LIVE · BUILDING IN PUBLIC</span>
+          <span class="ledger-count">04 ACTIVE</span>
+        </div>
+        <ul class="ledger-list">
+          <li class="ledger-row featured"><span class="ledger-idx">01</span><span class="ledger-name">Rinova Playground</span><span class="ledger-ver">npm 0.1.5</span><span class="ledger-arrow">↗</span></li>
+          <li class="ledger-row"><span class="ledger-idx">02</span><span class="ledger-name">Rinova Devtools</span><span class="ledger-ver">v0.1.0</span><span class="ledger-arrow">↗</span></li>
+          <li class="ledger-row"><span class="ledger-idx">03</span><span class="ledger-name">Void Desktop</span><span class="ledger-ver">v0.4.0</span><span class="ledger-arrow">↗</span></li>
+          <li class="ledger-row"><span class="ledger-idx">04</span><span class="ledger-name">Rina Hermes ACP</span><span class="ledger-ver">v0.3.2</span><span class="ledger-arrow">↗</span></li>
+        </ul>
+        <div class="ledger-foot">ALL OPEN SOURCE · MIT / CC0 · READY</div>
+      </aside>
+    </div>
+
+    <div class="metric-strip">
+      <div class="metric-cell"><div class="metric-num">07</div><div><div class="metric-title">开源项目</div><div class="metric-sub">GitHub · jove-rina</div></div></div>
+      <div class="metric-cell"><div class="metric-num amber">03</div><div><div class="metric-title">工具链</div><div class="metric-sub">Rinova</div></div></div>
+      <div class="metric-cell"><div class="metric-num">02</div><div><div class="metric-title">Hermes 技能</div><div class="metric-sub">技能包</div></div></div>
+      <div class="metric-cell"><div class="metric-num amber">MIT</div><div><div class="metric-title">开放许可</div><div class="metric-sub">MIT / CC0</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="motion-notes" id="notes">
+  <div class="kicker">POETIC TYPOGRAPHY CHOREOGRAPHY · 三拍文字动效拆解</div>
+  <h2 class="sec-h2">逐句意象与 Motion 对应关系</h2>
+  <div class="grid-3">
+    <article class="note-card">
+      <div class="kicker" style="margin-bottom:0">BEAT 01 · 微光入夜</div>
+      <h3>微光凝结 + 光束扫掠</h3>
+      <p>四字以 `75ms` 极密阶梯从 `blur(6px)` 与 `translateY(28%)` 凝结显影，同步一束暖琥珀微光斜掠过字面，破开极夜。</p>
+      <div class="note-meta">DELAY 140ms + 75ms/char · SWEEP 1050ms</div>
+    </article>
+    <article class="note-card">
+      <div class="kicker" style="margin-bottom:0">BEAT 02 · 字句生星。</div>
+      <h3>逐字点亮 + 星尘迸发 + 星环定格</h3>
+      <p>紧随第一句落地，`90ms` 节拍逐字由亮琥珀金点亮并保持极轻 `4.6s` 星辉呼吸；句号「。」定格时触发星环脉冲并在 Canvas 迸发上升星尘。</p>
+      <div class="note-meta">DELAY 460ms + 90ms/char · STAR PARTICLES</div>
+    </article>
+    <article class="note-card">
+      <div class="kicker" style="margin-bottom:0">BEAT 03 · 因好奇而起，在开源中生长。</div>
+      <h3>光点萌芽 + 字距有机生长</h3>
+      <p>句首 `6px` 琥珀种子率先弹出，整句从微收紧字距 `-0.04em` 舒展生长至 `0.03em`，呈现「在开源中生长」的呼吸延展感。</p>
+      <div class="note-meta">DELAY 980ms · TRACKING -0.04em → 0.03em</div>
+    </article>
+  </div>
+</section>
+
+<script>
+(() => {
+  const COPY = {
+    zh: {
+      badge: '开源工坊 · 始于 2025',
+      line1: ['微', '光', '入', '夜'],
+      line2: ['字', '句', '生', '星'],
+      period: '。',
+      sub: '因好奇而起，在开源中生长。',
+      cta1: '探索项目 →',
+      italicEn: false,
+    },
+    en: {
+      badge: 'Open Source Atelier · Est. 2025',
+      line1: ['A ', 'glimmer ', 'enters ', 'the ', 'night.'],
+      line2: ['Stars ', 'are ', 'born ', 'of ', 'words'],
+      period: '.',
+      sub: 'Born of curiosity, growing in the open.',
+      cta1: 'Explore Projects →',
+      italicEn: true,
+    }
+  };
+
+  let lang = 'zh';
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  let seqStart = performance.now();
+  let seqMode = 'ignition';
+
+  const navBrand = document.getElementById('nav-brand-btn');
+  const line1El = document.getElementById('line-glimmer');
+  const line2El = document.getElementById('line-stellar');
+  const leadEl = document.getElementById('hero-lead');
+  const badgeEl = document.getElementById('badge-text');
+  const cta1El = document.getElementById('cta-1');
+
+  const canvas = document.getElementById('nebula-canvas');
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+
+  const pointer = { x: 0.64, y: 0.36, tx: 0.64, ty: 0.36 };
+  const nebulaCenter = { x: 0.50, y: 0.47, intensity: 0.30, ridgeLift: 0 };
+  const textStars = []; // Ephemeral rising starlight sparks spawned by "字句生星。"
+
+  const bgStars = Array.from({ length: 88 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random() * 0.84,
+    r: 0.6 + Math.random() * 1.4,
+    amber: i % 5 === 0,
+    phase: Math.random() * Math.PI * 2,
+    depth: 0.3 + Math.random() * 0.9,
+    speed: 0.7 + Math.random() * 1.1,
+  }));
+
+  function renderCopy() {
+    const c = COPY[lang];
+    badgeEl.textContent = c.badge;
+    leadEl.textContent = c.sub;
+    cta1El.textContent = c.cta1;
+
+    // Build Line 1
+    line1El.textContent = '';
+    c.line1.forEach((tok, i) => {
+      const span = document.createElement('span');
+      span.className = 'g-char';
+      span.style.setProperty('--i', i);
+      span.textContent = tok === ' ' ? '\u00A0' : tok;
+      if (tok.endsWith(' ')) span.style.marginRight = '0.24em';
+      line1El.appendChild(span);
+    });
+    const sweep = document.createElement('span');
+    sweep.className = 'glimmer-sweep';
+    line1El.appendChild(sweep);
+
+    // Build Line 2
+    line2El.textContent = '';
+    line2El.classList.toggle('en-italic', c.italicEn);
+    c.line2.forEach((tok, i) => {
+      const span = document.createElement('span');
+      span.className = 's-char';
+      span.style.setProperty('--i', i);
+      span.textContent = tok.trim();
+      if (tok.endsWith(' ')) span.style.marginRight = '0.24em';
+      line2El.appendChild(span);
+    });
+    const pWrap = document.createElement('span');
+    pWrap.className = 'star-period-wrap';
+    const pChar = document.createElement('span');
+    pChar.className = 's-char';
+    pChar.id = 'star-period';
+    pChar.style.setProperty('--i', c.line2.length);
+    pChar.textContent = c.period;
+    const ring = document.createElement('span');
+    ring.className = 'star-ring';
+    pWrap.appendChild(pChar);
+    pWrap.appendChild(ring);
+    line2El.appendChild(pWrap);
+  }
+
+  function spawnStellarSparks() {
+    if (reducedMotion) return;
+    const target = document.getElementById('star-period') || line2El;
+    const rect = target.getBoundingClientRect();
+    const heroRect = document.getElementById('banner-hero').getBoundingClientRect();
+    const ox = rect.left - heroRect.left + rect.width * 0.45;
+    const oy = rect.top - heroRect.top + rect.height * 0.45;
+
+    for (let i = 0; i < 16; i++) {
+      const angle = -Math.PI * 0.95 + Math.random() * Math.PI * 0.9;
+      const spd = 0.55 + Math.random() * 1.4;
+      textStars.push({
+        x: ox + (Math.random() - 0.5) * 90,
+        y: oy + (Math.random() - 0.5) * 24,
+        vx: Math.cos(angle) * spd * 0.7,
+        vy: -0.45 - Math.random() * 1.15,
+        r: 1.0 + Math.random() * 1.8,
+        life: 0,
+        maxLife: 70 + Math.random() * 45,
+        bright: i % 3 === 0,
+      });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.8);
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  window.addEventListener('pointermove', e => {
+    pointer.tx = e.clientX / window.innerWidth;
+    pointer.ty = e.clientY / window.innerHeight;
+  }, { passive: true });
+
+  function drawScene(now) {
+    pointer.x += (pointer.tx - pointer.x) * 0.045;
+    pointer.y += (pointer.ty - pointer.y) * 0.045;
+
+    const elapsed = now - seqStart;
+    const targetX = seqMode === 'ignition' ? 0.50 : 0.64 + (pointer.x - 0.5) * 0.06;
+    const targetY = seqMode === 'ignition' ? 0.47 : 0.36 + (pointer.y - 0.5) * 0.05;
+    const targetIntensity = seqMode === 'ignition' ? 0.30 : (seqMode === 'transition' ? 0.36 : 0.22);
+    const targetRidge = seqMode === 'ignition' ? 0 : 1;
+
+    nebulaCenter.x += (targetX - nebulaCenter.x) * 0.045;
+    nebulaCenter.y += (targetY - nebulaCenter.y) * 0.045;
+    nebulaCenter.intensity += (targetIntensity - nebulaCenter.intensity) * 0.05;
+    nebulaCenter.ridgeLift += (targetRidge - nebulaCenter.ridgeLift) * 0.045;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const gx = w * nebulaCenter.x;
+    const gy = h * nebulaCenter.y;
+    const g = ctx.createRadialGradient(gx, gy, 12, gx, gy, Math.max(w, h) * 0.54);
+    g.addColorStop(0, `rgba(232, 168, 85, ${nebulaCenter.intensity.toFixed(3)})`);
+    g.addColorStop(0.38, `rgba(138, 84, 34, ${(nebulaCenter.intensity * 0.48).toFixed(3)})`);
+    g.addColorStop(0.75, 'rgba(20, 16, 18, 0.04)');
+    g.addColorStop(1, 'rgba(9, 9, 11, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    const warpP = Math.min(1, elapsed / 1450);
+    const warpPull = (seqMode === 'ignition' && !reducedMotion) ? Math.sin(Math.min(1, warpP / 0.65) * Math.PI) * 0.22 : 0;
+
+    bgStars.forEach(s => {
+      const baseX = s.x * w + (pointer.x - 0.5) * -26 * s.depth;
+      const baseY = s.y * h + (pointer.y - 0.5) * -16 * s.depth;
+      const px = baseX + (gx - baseX) * warpPull * s.speed;
+      const py = baseY + (gy - baseY) * warpPull * s.speed;
+      const alpha = 0.24 + 0.46 * (0.5 + 0.5 * Math.sin(now * 0.0012 + s.phase));
+
+      if (warpPull > 0.03) {
+        const tailX = baseX + (gx - baseX) * Math.max(0, warpPull - 0.08) * s.speed;
+        const tailY = baseY + (gy - baseY) * Math.max(0, warpPull - 0.08) * s.speed;
+        ctx.beginPath();
+        ctx.moveTo(px, py); ctx.lineTo(tailX, tailY);
+        ctx.strokeStyle = s.amber ? `rgba(232, 168, 85, ${alpha * 0.85})` : `rgba(244, 244, 246, ${alpha * 0.55})`;
+        ctx.lineWidth = s.amber ? 1.3 : 0.9;
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(px, py, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.amber ? `rgba(232, 168, 85, ${alpha})` : `rgba(244, 244, 246, ${alpha * 0.72})`;
+        ctx.fill();
+      }
+    });
+
+    // Draw "字句生星。" rising starlight particles
+    for (let i = textStars.length - 1; i >= 0; i--) {
+      const sp = textStars[i];
+      sp.life++;
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.vy *= 0.985;
+      if (sp.life >= sp.maxLife) { textStars.splice(i, 1); continue; }
+      const p = sp.life / sp.maxLife;
+      const a = Math.sin(p * Math.PI) * (sp.bright ? 0.95 : 0.65);
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.r * (1 - p * 0.35), 0, Math.PI * 2);
+      ctx.fillStyle = sp.bright ? `rgba(247, 212, 156, ${a})` : `rgba(232, 168, 85, ${a})`;
+      ctx.fill();
+    }
+
+    const ridgeOffsetY = (1 - nebulaCenter.ridgeLift) * 110;
+    const ridgeAlpha = Math.max(0, nebulaCenter.ridgeLift);
+    if (ridgeAlpha > 0.01) {
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.76 + ridgeOffsetY);
+      for (let x = 0; x <= w; x += 24) {
+        const nx = x / w;
+        const wave = Math.sin(nx * 4.2 + now * 0.00018) * 18 + Math.cos(nx * 8.5 - 0.8) * 10;
+        ctx.lineTo(x, h * 0.74 - nx * 42 + wave + (pointer.y - 0.5) * 10 + ridgeOffsetY);
+      }
+      ctx.strokeStyle = `rgba(232, 168, 85, ${(0.20 * ridgeAlpha).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+      const rg = ctx.createLinearGradient(0, h * 0.62, 0, h);
+      rg.addColorStop(0, `rgba(20, 20, 24, ${(0.84 * ridgeAlpha).toFixed(3)})`);
+      rg.addColorStop(1, '#09090b');
+      ctx.fillStyle = rg;
+      ctx.fill();
+    }
+  }
+
+  function bgLoop(now) {
+    if (!reducedMotion) drawScene(now);
+    requestAnimationFrame(bgLoop);
+  }
+  requestAnimationFrame(bgLoop);
+
+  function clearTimers() {
+    timers.forEach(t => clearTimeout(t));
+    timers = [];
+  }
+
+  function playTextPoeticMotion() {
+    clearTimers();
+    document.body.classList.remove('text-play');
+    void document.body.offsetWidth;
+    if (reducedMotion) {
+      document.body.classList.add('text-play');
+      return;
+    }
+    requestAnimationFrame(() => {
+      document.body.classList.add('text-play');
+      timers.push(setTimeout(spawnStellarSparks, 840));
+    });
+  }
+
+  function playFullSequence() {
+    clearTimers();
+    document.body.classList.remove('act-ignition', 'act-transition', 'act-hero', 'text-play');
+    navBrand.classList.remove('catching');
+    void document.body.offsetWidth;
+
+    if (reducedMotion) {
+      seqMode = 'hero';
+      nebulaCenter.x = 0.64; nebulaCenter.y = 0.36; nebulaCenter.intensity = 0.22; nebulaCenter.ridgeLift = 1;
+      document.body.classList.add('act-hero', 'text-play');
+      drawScene(performance.now());
+      return;
+    }
+
+    seqStart = performance.now();
+    seqMode = 'ignition';
+    nebulaCenter.x = 0.50; nebulaCenter.y = 0.47; nebulaCenter.intensity = 0.28; nebulaCenter.ridgeLift = 0;
+    document.body.classList.add('act-ignition');
+
+    timers.push(setTimeout(() => {
+      seqMode = 'transition';
+      document.body.classList.add('act-transition');
+      navBrand.classList.add('catching');
+    }, 1650));
+
+    timers.push(setTimeout(() => {
+      seqMode = 'hero';
+      document.body.classList.remove('act-ignition');
+      document.body.classList.add('act-hero');
+      playTextPoeticMotion();
+    }, 1980));
+  }
+
+  renderCopy();
+  window.addEventListener('DOMContentLoaded', () => setTimeout(playFullSequence, 60));
+  document.getElementById('replay-all-btn').addEventListener('click', playFullSequence);
+  document.getElementById('replay-text-btn').addEventListener('click', playTextPoeticMotion);
+  document.getElementById('replay-text-btn-2').addEventListener('click', playTextPoeticMotion);
+
+  document.getElementById('toggle-lang-btn').addEventListener('click', () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    renderCopy();
+    playTextPoeticMotion();
+  });
+
+  const redBtn = document.getElementById('toggle-reduced-btn');
+  redBtn.addEventListener('click', () => {
+    reducedMotion = !reducedMotion;
+    document.body.classList.toggle('reduced-motion', reducedMotion);
+    redBtn.textContent = reducedMotion ? 'Reduced: ON' : 'Reduced: OFF';
+    playFullSequence();
+  });
+})();
+</script>
+</body>
+</html>
