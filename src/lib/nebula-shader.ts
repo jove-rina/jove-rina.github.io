@@ -11,6 +11,11 @@ uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
 uniform float uScroll;
+uniform vec2 uCore;
+uniform vec2 uRest;
+uniform float uIntensity;
+uniform float uRidgeShift;
+uniform float uWarp;
 
 float hash21(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -41,9 +46,12 @@ float fbm(vec2 p) {
 }
 
 void main() {
+  vec2 ptr = uMouse - vec2(0.5);
   vec2 uv = gl_FragCoord.xy / uRes.xy;
   vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  p += uMouse * 0.035;
+  vec2 delta = uCore - uRest;
+  p -= vec2(delta.x * (uRes.x / max(uRes.y, 1.0)), -delta.y);
+  p += ptr * 0.08;
   p.y += uScroll * 0.06;
   float t = uTime * 0.05;
 
@@ -66,55 +74,61 @@ void main() {
 
   float density = pow(ridge, 1.8) * ribbon;
 
-  vec3 col = vec3(0.008, 0.01, 0.028);
-  col += vec3(0.28, 0.08, 0.62) * density * 1.5;
-  col += vec3(0.9, 0.16, 0.55) * pow(density, 2.0) * 0.9;
-  col += vec3(0.16, 0.08, 0.4) * ribbonOuter * ridge * 0.5;
+  vec3 bg = vec3(0.035, 0.035, 0.043);
+  vec3 cloudDark = vec3(0.141, 0.102, 0.071);
+  vec3 amber = vec3(0.910, 0.659, 0.333);
+  vec3 silver = vec3(0.894, 0.894, 0.906);
 
-  // warm core along the ribbon (overrides the purple instead of adding to it)
   float warm = exp(-pow((bandMod + 0.02) / 0.085, 2.0)) * smoothstep(0.1, 0.55, ridge);
-  col = mix(col, vec3(1.0, 0.38, 0.08), clamp(warm * 1.1, 0.0, 0.85));
   float gold = exp(-pow((bandMod - 0.01) / 0.05, 2.0)) * smoothstep(0.3, 0.8, f);
-  col = mix(col, vec3(1.0, 0.68, 0.28), clamp(gold * 0.55, 0.0, 0.5));
-
-  // cyan cluster
   float cluster = exp(-pow(length(p - vec2(0.36, 0.26)) / 0.22, 2.0)) * smoothstep(0.3, 0.75, f);
-  col += vec3(0.15, 0.85, 1.0) * cluster * 1.5;
 
-  // core bloom
-  float core = exp(-pow(length(p - vec2(0.0, 0.05)) / 0.07, 2.0));
-  col += vec3(1.0, 0.78, 0.92) * core * 0.7 * (0.7 + 0.3 * sin(uTime * 0.5));
+  vec3 col = bg;
+  col = mix(col, cloudDark, clamp(ribbonOuter * ridge * 0.9, 0.0, 1.0));
+  float glow = clamp(density, 0.0, 1.0);
+  col += amber * glow * 0.30;
+  col += amber * pow(glow, 2.2) * 0.16;
+  col += amber * warm * 0.22;
+  col += amber * gold * 0.12;
+  col += silver * cluster * 0.035;
 
-  // stars
-  vec2 sp = uv * 220.0;
+  vec2 uvTop = vec2(uv.x, 1.0 - uv.y);
+  float coreDist = length((uvTop - uCore) * vec2(uRes.x / max(uRes.y, 1.0), 1.0));
+  float nucleus = exp(-coreDist * coreDist / 0.12);
+  float travel = smoothstep(0.02, 0.14, length(delta));
+  col += amber * nucleus * uIntensity * travel;
+
+  float depth = 0.3 + hash21(floor(uv * 220.0)) * 0.9;
+  vec2 starShift = vec2(-1.0, 1.0) * ptr * (56.0 * depth / 1.2);
+  vec2 suv = (gl_FragCoord.xy + starShift) / uRes.xy;
+  vec2 sp = suv * 220.0;
   vec2 id = floor(sp);
   vec2 gv = fract(sp) - 0.5;
   float rnd = hash21(id);
   float star = step(0.9975, rnd) * smoothstep(0.5, 0.0, length(gv));
   float tw = 0.6 + 0.4 * sin(uTime * 2.0 + rnd * 40.0);
-  col += vec3(0.75, 0.9, 1.0) * star * tw * 1.2;
+  float amberStar = step(0.9, fract(rnd * 17.0));
+  float starMask = 1.0 - smoothstep(0.02, 0.2, uWarp);
+  col += mix(silver, amber, amberStar) * star * tw * 0.8 * starMask;
 
-  vec2 sp2 = uv * 90.0;
-  vec2 id2 = floor(sp2);
-  float rnd2 = hash21(id2 + 7.0);
+  vec2 sp2 = suv * 90.0;
+  float rnd2 = hash21(floor(sp2) + 7.0);
   float bigStar = step(0.9995, rnd2) * smoothstep(0.5, 0.0, length(fract(sp2) - 0.5));
-  col += vec3(0.9, 0.95, 1.0) * bigStar * 1.2;
+  col += silver * bigStar * 0.85 * starMask;
 
-  // mountains (two ridged ranges)
+  float yRidge = uv.y - ptr.y * 24.0 / uRes.y + uRidgeShift;
   float farH = 0.1 + 0.13 * pow(1.0 - abs(fbm(vec2(uv.x * 3.0, 1.7)) * 2.0 - 1.0), 1.6);
   float nearH = 0.02 + 0.13 * pow(1.0 - abs(fbm(vec2(uv.x * 6.0 + 4.0, 8.0)) * 2.0 - 1.0), 1.2);
-  float farMask = smoothstep(farH, farH - 0.004, uv.y);
-  float nearMask = smoothstep(nearH, nearH - 0.003, uv.y);
-  col = mix(col, vec3(0.01, 0.012, 0.032), farMask * 0.85);
-  col = mix(col, vec3(0.004, 0.004, 0.012), nearMask);
-  float farRim = smoothstep(farH + 0.006, farH, uv.y) - smoothstep(farH, farH - 0.035, uv.y);
-  col += vec3(0.3, 0.45, 0.95) * farRim * 0.32;
+  float farMask = smoothstep(farH, farH - 0.004, yRidge);
+  float nearMask = smoothstep(nearH, nearH - 0.003, yRidge);
+  col = mix(col, bg, farMask * 0.92);
+  col = mix(col, bg, nearMask);
+  float farRim = smoothstep(farH + 0.006, farH, yRidge) - smoothstep(farH, farH - 0.035, yRidge);
+  col += amber * farRim * 0.14;
 
-  // grain + vignette
-  col += (hash21(gl_FragCoord.xy + uTime) - 0.5) * 0.025;
-  float vig = smoothstep(0.95, 0.3, length(uv - 0.5));
-  col *= 0.82 + 0.18 * vig;
-
-  col = 1.0 - exp(-col * 1.35);
+  col += (hash21(gl_FragCoord.xy + uTime) - 0.5) * 0.018;
+  float vig = smoothstep(1.05, 0.25, length(uv - 0.5));
+  col *= 0.9 + 0.1 * vig;
+  col = 1.0 - exp(-col * 1.15);
   gl_FragColor = vec4(col, 1.0);
 }`

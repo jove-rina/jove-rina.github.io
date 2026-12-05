@@ -204,7 +204,7 @@ function serialize(children: IconNode, cls: string, brand = false): string {
         height: 24,
         fill: 'none',
         stroke: 'currentColor',
-        'stroke-width': 1.75,
+        'stroke-width': 1.5,
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round',
         class: `lucide ${cls}`,

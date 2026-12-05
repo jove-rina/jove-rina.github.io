@@ -46,6 +46,21 @@ export interface Stat {
   num: string
   label: L10n
   sub?: L10n
+  highlight?: boolean
+}
+
+export interface InstallTab {
+  id: string
+  label: string
+  command: string
+  copy: string
+}
+
+export type LocalText = string | L10n
+
+export interface Topology {
+  source: { tag: string; title: LocalText }
+  outputs: { title: LocalText; subtitle?: LocalText; active?: boolean }[]
 }
 
 export interface Cta {
@@ -91,12 +106,16 @@ export interface ProjectPage {
     title: string
     sub: L10n
     badges: Badge[]
-    install: { title?: L10n; copy?: string; blocks: InstallBlock[] }
+    install: { title?: L10n; mark?: string; copy?: string; blocks: InstallBlock[]; tabs?: InstallTab[] }
   }
   nav: { href: string; label: L10n }[]
   sections: Section[]
+  topology?: Topology
   footer?: { license?: string; repo?: string }
 }
+
+export type ProjectTier = 'flagship' | 'featured' | 'compact'
+export type SchematicKind = 'playground' | 'ide-acp' | 'desktop' | 'devtools'
 
 export interface HomeProject {
   slug: string
@@ -104,6 +123,8 @@ export interface HomeProject {
   name: string
   desc: L10n
   meta: string[]
+  tier?: ProjectTier
+  schematic?: SchematicKind
 }
 
 export interface HomeGroup {
@@ -117,6 +138,7 @@ export interface HomeGroup {
 export interface HomeData {
   badge: L10n
   title1: L10n
+  titleAccent?: L10n
   brand: string
   sub: L10n
   phrases: { zh: string[]; en: string[] }

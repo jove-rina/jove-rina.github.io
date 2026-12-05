@@ -25,6 +25,26 @@ export const page: ProjectPage = {
     install: {
       title: { zh: '快速开始', en: 'Quick Start' },
       copy: 'pnpm create rinova-playground my-lib\ncd my-lib && pnpm i && pnpm dev',
+      tabs: [
+        {
+          id: 'pnpm',
+          label: 'pnpm',
+          command: 'pnpm create rinova-playground my-lib\ncd my-lib && pnpm i && pnpm dev',
+          copy: 'pnpm create rinova-playground my-lib\ncd my-lib && pnpm i && pnpm dev',
+        },
+        {
+          id: 'npm',
+          label: 'npm',
+          command: 'npm create rinova-playground@latest my-lib\ncd my-lib && npm i && npm run dev',
+          copy: 'npm create rinova-playground@latest my-lib\ncd my-lib && npm i && npm run dev',
+        },
+        {
+          id: 'bun',
+          label: 'bun',
+          command: 'bun create rinova-playground my-lib\ncd my-lib && bun i && bun run dev',
+          copy: 'bun create rinova-playground my-lib\ncd my-lib && bun i && bun run dev',
+        },
+      ],
       blocks: [
         { kind: 'comment', text: { zh: '创建项目', en: 'Create a project' } },
         { kind: 'code', text: 'pnpm create rinova-playground my-lib' },
@@ -44,6 +64,14 @@ export const page: ProjectPage = {
         },
       ],
     },
+  },
+  topology: {
+    source: { tag: 'SOURCE', title: { zh: '*.demo.vue', en: '*.demo.vue' } },
+    outputs: [
+      { title: { zh: '场景侧栏', en: 'Scene Sidebar' }, subtitle: { zh: '目录即导航', en: 'Directory becomes nav' }, active: true },
+      { title: { zh: '契约表', en: 'API Contract' }, subtitle: { zh: 'Props / Events / Slots', en: 'Props / Events / Slots' } },
+      { title: { zh: 'AI 清单', en: 'AI Manifest' }, subtitle: { zh: 'llms.txt · MCP', en: 'llms.txt · MCP' } },
+    ],
   },
   nav: [
     { href: '#screenshots', label: { zh: '截图', en: 'Screens' } },

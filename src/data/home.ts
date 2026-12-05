@@ -1,12 +1,13 @@
 import type { HomeData } from '../lib/types'
 
 export const home: HomeData = {
-  badge: { zh: '开源 · 匠心工具', en: 'Open Source · Craft Tools' },
-  title1: { zh: 'Build with', en: 'Build with' },
+  badge: { zh: '开源工坊 · 始于 2025', en: 'Open Source Atelier · Est. 2025' },
+  title1: { zh: '微光入夜', en: 'A glimmer enters the night.' },
+  titleAccent: { zh: '字句生星。', en: 'Stars are born of words.' },
   brand: 'Jove Rina',
   sub: {
-    zh: '开源工具开发 · 创意与技术交汇',
-    en: 'Open source tools · Where code meets creativity',
+    zh: '因好奇而起，在开源中生长。',
+    en: 'Born of curiosity, growing in the open.',
   },
   phrases: {
     zh: ['为 Agent 打造更好的工具', '让 AI 技能开箱即用', '创意 · 技术 · 开源'],
@@ -17,15 +18,15 @@ export const home: HomeData = {
     { label: { zh: 'GitHub 组织', en: 'GitHub Org' }, href: 'https://github.com/jove-rina', kind: 'secondary' },
   ],
   stats: [
-    { num: '2', label: { zh: 'Hermes 技能', en: 'Hermes Skills' } },
-    { num: '1', label: { zh: 'IDE 插件', en: 'IDE Plugin' } },
-    { num: '1', label: { zh: '浏览器扩展', en: 'Extension' } },
-    { num: '3', label: { zh: '工具链项目', en: 'Toolchain' } },
+    { num: '07', label: { zh: '开源项目', en: 'Open Source Projects' }, sub: { zh: '全部可克隆', en: 'Ready to clone' }, highlight: true },
+    { num: '03', label: { zh: '工具链', en: 'Toolchain' }, sub: { zh: 'Rinova', en: 'Rinova' } },
+    { num: '02', label: { zh: 'Hermes 技能', en: 'Hermes Skills' }, sub: { zh: '技能包', en: 'Skill packs' } },
+    { num: 'MIT', label: { zh: '开放许可', en: 'Open License' }, sub: { zh: 'MIT / CC0', en: 'MIT / CC0' } },
   ],
   heroPanel: {
-    label: { zh: '正在构建', en: 'Building in public' },
+    label: { zh: '实时 · 公开构建', en: 'Live · Building in public' },
     count: '04',
-    note: { zh: '全部开源 · 持续交付', en: 'All open source · shipping continuously' },
+    note: { zh: '全部开源 · MIT / CC0 · 持续交付', en: 'All open source · MIT / CC0 · Shipping continuously' },
     items: [
       { name: 'Rinova Playground', meta: 'npm 0.1.5', href: '/projects/rinova-playground/', tone: 'pink' },
       { name: 'Rinova Devtools', meta: 'v0.1.0', href: '/projects/rinova-devtools/', tone: 'cyan' },
@@ -57,6 +58,8 @@ export const home: HomeData = {
               en: 'Vue 3 component playground where one .vue file becomes a scene — sidebar, source, I/O and API docs included.',
             },
             meta: ['Vue 3', 'Vite 8', 'npm 0.1.5'],
+            tier: 'flagship',
+            schematic: 'playground',
           },
           {
             slug: 'rinova-devtools',
@@ -67,6 +70,8 @@ export const home: HomeData = {
               en: 'Framework-agnostic debugging panel: config, network, storage, logs and plugins — one line to mount in any web app.',
             },
             meta: ['Vanilla TS', 'Shadow DOM', 'v0.1.0'],
+            tier: 'featured',
+            schematic: 'devtools',
           },
           {
             slug: 'rinova-void',
@@ -77,6 +82,8 @@ export const home: HomeData = {
               en: 'Tauri 2 + Vue 3 desktop toolbox: Clash subscription service, color picker and image editor, living in the tray.',
             },
             meta: ['Tauri 2', 'macOS', 'Windows'],
+            tier: 'featured',
+            schematic: 'desktop',
           },
         ],
       },
@@ -95,6 +102,7 @@ export const home: HomeData = {
               en: 'Migrate Hermes Agent data from C: drive to any custom directory. Zero deletion, incremental copy, auto env-var setup.',
             },
             meta: ['Windows', 'v1.0.1'],
+            tier: 'compact',
           },
           {
             slug: 'hermes-wechat-integration',
@@ -105,6 +113,7 @@ export const home: HomeData = {
               en: 'WeChat integration for Hermes Agent. Official iLink Bot API, QR login, two-gate authorization, multi-profile isolation.',
             },
             meta: ['WeChat', 'v1.9.0'],
+            tier: 'compact',
           },
         ],
       },
@@ -122,6 +131,8 @@ export const home: HomeData = {
               en: 'Chat with Hermes Agent in your VS Code / Cursor sidebar: streaming replies, one-click inserts, multi-session, approvals and MCP forwarding.',
             },
             meta: ['VS Code', 'Cursor', 'v0.3.2'],
+            tier: 'flagship',
+            schematic: 'ide-acp',
           },
         ],
       },
@@ -139,6 +150,7 @@ export const home: HomeData = {
               en: 'Drag-select Axure prototype content from Lanhu and assemble structured Markdown. Rebuilt with Vite + TypeScript.',
             },
             meta: ['Chrome / Edge', 'Manifest V3', 'v2.0.0'],
+            tier: 'compact',
           },
         ],
       },

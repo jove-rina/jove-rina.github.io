@@ -6,6 +6,7 @@ import { page as axureUtilities } from '../data/projects/axure-utilities'
 import { page as rinovaPlayground } from '../data/projects/rinova-playground'
 import { page as rinovaDevtools } from '../data/projects/rinova-devtools'
 import { page as rinovaVoid } from '../data/projects/rinova-void'
+import { buildCommandIndex } from './command-index'
 import { renderHome } from './render-home'
 import { renderProject } from './render-project'
 import type { ProjectPage } from './types'
@@ -20,7 +21,9 @@ const projects: ProjectPage[] = [
   rinovaVoid,
 ]
 
-export const projectSlugs = projects.map((p) => p.slug)
+const commands = buildCommandIndex(projects, home)
+
+export const projectSlugs = projects.map((project) => project.slug)
 
 export function resolvePage(relativePath: string): {
   title: string
@@ -28,20 +31,19 @@ export function resolvePage(relativePath: string): {
   markup: string | null
 } | null {
   if (relativePath === 'index.html') {
-    const { markup } = renderHome(home)
-    return { title: 'Jove Rina — Open Source Tools', description: home.sub.zh, markup }
+    const { markup } = renderHome(home, commands)
+    return { title: 'Jove Rina — Open Source Atelier', description: home.sub.zh, markup }
   }
 
   const match = /^projects\/([^/]+)\/index\.html$/.exec(relativePath)
   if (!match) return null
-  const index = projects.findIndex((p) => p.slug === match[1])
+  const index = projects.findIndex((project) => project.slug === match[1])
   if (index === -1) return null
   const project = projects[index]
   const at = (i: number) => {
-    const p = projects[(i + projects.length) % projects.length]
-    return { name: p.name, href: `/projects/${p.slug}/` }
+    const item = projects[(i + projects.length) % projects.length]
+    return { name: item.name, href: `/projects/${item.slug}/` }
   }
-  const neighbours = { prev: at(index - 1), next: at(index + 1) }
-  const { markup } = renderProject(project, neighbours)
+  const { markup } = renderProject(project, { prev: at(index - 1), next: at(index + 1) }, commands)
   return { title: project.title, description: project.description.zh, markup }
 }

@@ -1,10 +1,31 @@
 import { FRAG, VERT } from './nebula-shader'
 
+export interface NebulaPose {
+  x: number
+  y: number
+  restX: number
+  restY: number
+  intensity: number
+  ridge: number
+  warp: number
+}
+
+export const NEBULA_REST: NebulaPose = {
+  x: 0.64,
+  y: 0.36,
+  restX: 0.64,
+  restY: 0.36,
+  intensity: 0.22,
+  ridge: 1,
+  warp: 0,
+}
+
 export interface NebulaHandle {
   start(): void
   stop(): void
   render(time: number): void
   destroy(): void
+  snap(pose: NebulaPose): void
 }
 
 const MAX_WIDTH = 1280
@@ -59,16 +80,23 @@ export function createNebula(canvas: HTMLCanvasElement): NebulaHandle | null {
   const uTime = gl.getUniformLocation(program, 'uTime')
   const uMouse = gl.getUniformLocation(program, 'uMouse')
   const uScroll = gl.getUniformLocation(program, 'uScroll')
+  const uCore = gl.getUniformLocation(program, 'uCore')
+  const uRest = gl.getUniformLocation(program, 'uRest')
+  const uIntensity = gl.getUniformLocation(program, 'uIntensity')
+  const uRidgeShift = gl.getUniformLocation(program, 'uRidgeShift')
+  const uWarp = gl.getUniformLocation(program, 'uWarp')
+  const pose: NebulaPose = { ...NEBULA_REST }
 
   let raf = 0
   let running = false
-  let quality = window.innerWidth < 768 ? QUALITY_MOBILE : QUALITY_DESKTOP
+  const dprCap = window.innerWidth < 768 ? Math.min(window.devicePixelRatio || 1, 1.5) : window.devicePixelRatio || 1
+  let quality = Math.min(window.innerWidth < 768 ? QUALITY_MOBILE : QUALITY_DESKTOP, dprCap)
   let frames = 0
   let frameTime = 0
   let lastFrame = performance.now()
   const start = performance.now()
-  const mouse = { x: 0, y: 0 }
-  const target = { x: 0, y: 0 }
+  const pointer = { x: 0.65, y: 0.4 }
+  const target = { x: 0.65, y: 0.4 }
   const scroll = { v: 0 }
 
   const resize = (): void => {
@@ -85,10 +113,16 @@ export function createNebula(canvas: HTMLCanvasElement): NebulaHandle | null {
     resize()
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.useProgram(program)
+    const height = Math.max(1, canvas.getBoundingClientRect().height)
     gl.uniform2f(uRes, canvas.width, canvas.height)
     gl.uniform1f(uTime, time)
-    gl.uniform2f(uMouse, mouse.x, mouse.y)
+    gl.uniform2f(uMouse, pointer.x, pointer.y)
     gl.uniform1f(uScroll, scroll.v)
+    gl.uniform2f(uCore, pose.x, pose.y)
+    gl.uniform2f(uRest, pose.restX, pose.restY)
+    gl.uniform1f(uIntensity, pose.intensity)
+    gl.uniform1f(uRidgeShift, (1 - pose.ridge) * (110 / height))
+    gl.uniform1f(uWarp, pose.warp)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 
@@ -96,8 +130,8 @@ export function createNebula(canvas: HTMLCanvasElement): NebulaHandle | null {
     if (!running) return
     const now = performance.now()
     const t = (now - start) / 1000
-    mouse.x += (target.x - mouse.x) * 0.06
-    mouse.y += (target.y - mouse.y) * 0.06
+    pointer.x += (target.x - pointer.x) * 0.045
+    pointer.y += (target.y - pointer.y) * 0.045
     const height = Math.max(1, canvas.getBoundingClientRect().height)
     scroll.v = Math.max(-1, Math.min(1, -window.scrollY / height))
     draw(t)
@@ -118,9 +152,8 @@ export function createNebula(canvas: HTMLCanvasElement): NebulaHandle | null {
   }
 
   const onPointerMove = (event: PointerEvent): void => {
-    const rect = canvas.getBoundingClientRect()
-    target.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2
-    target.y = -((event.clientY - rect.top) / rect.height - 0.5) * 2
+    target.x = event.clientX / Math.max(1, window.innerWidth)
+    target.y = event.clientY / Math.max(1, window.innerHeight)
   }
 
   const onResize = (): void => {
@@ -142,6 +175,15 @@ export function createNebula(canvas: HTMLCanvasElement): NebulaHandle | null {
     },
     render(time: number): void {
       draw(time)
+    },
+    snap(next: NebulaPose): void {
+      pose.x = next.x
+      pose.y = next.y
+      pose.restX = next.restX
+      pose.restY = next.restY
+      pose.intensity = next.intensity
+      pose.ridge = next.ridge
+      pose.warp = next.warp
     },
     destroy(): void {
       running = false

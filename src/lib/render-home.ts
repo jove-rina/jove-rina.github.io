@@ -1,244 +1,298 @@
-import { icon, githubIcon } from './icons'
+import { icon } from './icons'
 import { Loc, dictScript, esc } from './loc'
-import { renderHomeNav, renderFooter, sharedDict } from './sections'
-import type { HomeData } from './types'
+import { schematic } from './schematics'
+import { introCelestial } from './brand'
+import { renderCommandDock, renderFooter, renderHomeNav, renderMotionChrome, sectionHead, sharedDict } from './sections'
+import type { CommandEntry } from './command-index'
+import type { HomeData, HomeProject, ProjectTier } from './types'
 
-export function renderHome(data: HomeData): { markup: string; dict: Record<string, { zh: string; en: string }> } {
+const RANK = [
+  'rinova-playground',
+  'rina-hermes-acp',
+  'rinova-void',
+  'rinova-devtools',
+  'hermes-windows-migration',
+  'hermes-wechat-integration',
+  'axure-utilities',
+]
+
+function filterId(groupId: string): string {
+  if (groupId === 'ide' || groupId === 'extensions') return 'ide'
+  return groupId
+}
+
+function tierOf(item: HomeProject, index: number): ProjectTier {
+  if (item.tier) return item.tier
+  if (index < 2) return 'flagship'
+  if (index < 4) return 'featured'
+  return 'compact'
+}
+
+function formatDate(date: string): string {
+  return date.replace(/^(\d{4})-(\d{2})$/, '$1.$2')
+}
+
+export function renderHome(
+  data: HomeData,
+  commands: CommandEntry[] = [],
+): { markup: string; dict: Record<string, { zh: string; en: string }> } {
   const loc = new Loc()
+  const accent = data.titleAccent ?? { zh: data.brand, en: data.brand }
+  loc.add('hero.title1', data.title1)
+  loc.add('hero.accent', accent)
+  loc.add('hero.sub', data.sub)
 
-  const hero = `<section class="hero">
+  const metrics = `<div class="metric-strip">
+    ${data.stats
+      .map((stat, i) => {
+        const numeric = /^\d+$/.test(stat.num)
+        const count = numeric ? ` data-count="${Number(stat.num)}" data-pad="${stat.num.length}"` : ''
+        return `<article class="metric">
+        <div class="metric-num${stat.highlight ? ' is-amber' : ''}"${count}>${esc(stat.num)}</div>
+        <div>
+          ${loc.el('div', `hero.stat${i + 1}`, stat.label, 'metric-label')}
+          ${stat.sub ? loc.el('div', `hero.stat${i + 1}.sub`, stat.sub, 'metric-sub') : ''}
+        </div>
+      </article>`
+      })
+      .join('')}
+  </div>`
+
+  const hero = `<section class="hero" id="hero">
   <div class="hero-media" aria-hidden="true">
     <canvas class="hero-nebula" id="heroNebula"></canvas>
+    <canvas class="hero-dust" data-hero-dust></canvas>
     <div class="hero-media-veil"></div>
   </div>
-  <div class="hero-inner hero-grid">
-    <div class="hero-copy">
-      <div class="hero-badge">
-        <span class="dot"></span>
-        ${loc.span('hero.badge', data.badge)}
+  ${introCelestial()}
+  <div class="hero-inner wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="pulse-dot"></span>${loc.span('hero.badge', data.badge)}</p>
+        <h1 class="hero-title">
+          <span class="line-glimmer" data-poetic="glimmer" data-zh="${esc(data.title1.zh)}" data-en="${esc(data.title1.en)}">${esc(data.title1.zh)}</span>
+          <span class="line-stellar" data-poetic="stellar" data-zh="${esc(accent.zh)}" data-en="${esc(accent.en)}">${esc(accent.zh)}</span>
+        </h1>
+        <div class="hero-lead-wrap">
+          <span class="grow-seed" aria-hidden="true"></span>
+          <p class="lead hero-lead" data-poetic="lead" data-zh="${esc(data.sub.zh)}" data-en="${esc(data.sub.en)}">${esc(data.sub.zh)}</p>
+        </div>
+        <div class="hero-cta">
+          <a href="${esc(data.ctas[0].href)}" class="btn-primary magnetic">${loc.span('hero.cta0', data.ctas[0].label)} ${icon('arrow-right', 'ico ico-sm')}</a>
+          <a href="${esc(data.ctas[1].href)}" target="_blank" rel="noopener" class="btn-secondary magnetic">${icon('arrow-up-right', 'ico ico-sm')} ${loc.span('hero.cta1', data.ctas[1].label)}</a>
+        </div>
       </div>
-      <h1 class="hero-title">
-        ${loc.span('hero.title1', data.title1)}<br />
-        <span class="gradient">${esc(data.brand)}</span>
-      </h1>
-      ${loc.el('p', 'hero.sub', data.sub, 'hero-sub')}
-      <div class="hero-type"><span id="typing"></span><span class="cursor"></span></div>
-      <div class="hero-cta">
-        <a href="${esc(data.ctas[0].href)}" class="btn-primary">
-          ${loc.span('hero.cta0', data.ctas[0].label)} ${icon('arrow-right', 'ico ico-sm')}
-        </a>
-        <a href="${esc(data.ctas[1].href)}" target="_blank" rel="noopener" class="btn-secondary">
-          ${githubIcon('ico ico-sm')} ${loc.span('hero.cta1', data.ctas[1].label)}
-        </a>
-      </div>
-      <div class="hero-stats">
-        ${data.stats
-          .map(
-            (st, i) => `<div class="stat-item">
-          <div class="stat-num">${esc(st.num)}</div>
-          ${loc.el('div', `hero.stat${i + 1}`, st.label, 'stat-label')}
-        </div>`,
-          )
-          .join('\n        ')}
-      </div>
+      <aside class="ledger specular-card" aria-label="Latest releases">
+        <div class="ledger-head">
+          <span class="ledger-live"><i class="pulse-dot"></i>${loc.span('hero.panel.label', data.heroPanel.label)}</span>
+          <span class="ledger-count">${esc(data.heroPanel.count)} ${loc.span('ledger.active', { zh: '进行中', en: 'Active' })}</span>
+        </div>
+        <ul class="ledger-list">
+          ${data.heroPanel.items
+            .map(
+              (item, i) => `<li>
+            <a class="ledger-row" href="${esc(item.href)}">
+              <span class="ledger-idx">${String(i + 1).padStart(2, '0')}</span>
+              <span class="ledger-name">${esc(item.name)}</span>
+              <span class="ledger-meta">${esc(item.meta)}</span>
+              ${icon('arrow-up-right', 'ico ico-xs ledger-arrow')}
+            </a>
+          </li>`,
+            )
+            .join('')}
+        </ul>
+        <p class="ledger-note">${loc.span('hero.panel.note', data.heroPanel.note)}</p>
+      </aside>
     </div>
-    <aside class="hero-panel" aria-label="Latest releases">
-      <div class="panel-head">
-        <span class="pulse-dot"></span>
-        ${loc.span('hero.panel.label', data.heroPanel.label, 'panel-label')}
-        <span class="panel-count">${esc(data.heroPanel.count)}</span>
-      </div>
-      <ul class="release-list">
-        ${data.heroPanel.items
-          .map(
-            (it) => `<li>
-          <a href="${esc(it.href)}" class="release-row">
-            <span class="release-dot ${it.tone}"></span>
-            <span class="release-name">${esc(it.name)}</span>
-            <span class="release-meta">${esc(it.meta)}</span>
-            ${icon('arrow-up-right', 'ico ico-xs release-arrow')}
-          </a>
-        </li>`,
-          )
-          .join('\n        ')}
-      </ul>
-      <div class="panel-note">${loc.span('hero.panel.note', data.heroPanel.note)}</div>
-    </aside>
+    ${metrics}
   </div>
-  <div class="scroll-ind">
-    ${loc.span('hero.scroll', { zh: '向下滚动', en: 'SCROLL' })}
-    <div class="mouse"></div>
-  </div>
-</section>
+</section>`
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    ${[...data.marquee, ...data.marquee]
-      .map((word) => `<span>${esc(word)}</span>`)
-      .join('\n    ')}
-  </div>
-</div>`
+  const flat = data.projects.groups.flatMap((group) => group.items.map((item) => ({ item, group: filterId(group.id) })))
+  const ranked = flat
+    .map((row, index) => ({ ...row, tier: tierOf(row.item, index) }))
+    .sort((a, b) => {
+      const ar = RANK.indexOf(a.item.slug)
+      const br = RANK.indexOf(b.item.slug)
+      return (ar === -1 ? 99 : ar) - (br === -1 ? 99 : br)
+    })
+  const seen: Record<ProjectTier, number> = { flagship: 0, featured: 0, compact: 0 }
+  const cards = ranked
+    .map((row) => {
+      const place = seen[row.tier]
+      seen[row.tier] += 1
+      const span = row.tier === 'flagship' ? (place === 0 ? 'span-7' : 'span-5') : row.tier === 'featured' ? 'span-6' : 'span-4'
+      const preview = row.tier === 'flagship' && row.item.schematic ? `<div class="schematic">${schematic(row.item.schematic)}</div>` : ''
+      const iconSlot = row.tier === 'flagship' ? '' : `<span class="bento-icon">${icon(row.item.icon)}</span>`
+      return `<a class="bento-card specular-card tier-${row.tier} ${span} reveal" href="/projects/${esc(row.item.slug)}/" data-group="${esc(row.group)}">
+        ${preview}
+        <div class="bento-body">
+          <div class="bento-top">
+            ${iconSlot}
+            <span class="bento-kicker">${row.item.meta.map((meta) => esc(meta)).join(' · ')}</span>
+            ${icon('arrow-up-right', 'ico ico-xs bento-arrow')}
+          </div>
+          <h3>${esc(row.item.name)}</h3>
+          ${loc.el('p', `projects.card.${row.item.slug}`, row.item.desc)}
+        </div>
+      </a>`
+    })
+    .join('')
+
+  const groups = Object.fromEntries(data.projects.groups.map((group) => [group.id, group]))
+  const line = (id: string): { zh: string; en: string } => {
+    const group = groups[id]
+    return { zh: `${group.title.zh} · ${group.count.zh}`, en: `${group.title.en} · ${group.count.en}` }
+  }
+  const filterDesc = {
+    all: data.projects.desc,
+    rinova: line('rinova'),
+    skills: line('skills'),
+    ide: {
+      zh: `${groups.ide.title.zh} · ${groups.ide.count.zh} / ${groups.extensions.title.zh} · ${groups.extensions.count.zh}`,
+      en: `${groups.ide.title.en} · ${groups.ide.count.en} / ${groups.extensions.title.en} · ${groups.extensions.count.en}`,
+    },
+  }
+  const filterButton = (id: keyof typeof filterDesc, key: string, label: { zh: string; en: string }, pressed = false) => {
+    const desc = filterDesc[id]
+    return `<button type="button" data-filter="${id}" data-desc-zh="${esc(desc.zh)}" data-desc-en="${esc(desc.en)}" aria-pressed="${pressed ? 'true' : 'false'}">${loc.span(key, label)}</button>`
+  }
+
+  const filters = `<div class="filters" role="group" aria-label="Project filters" data-filters>
+    ${filterButton('all', 'filter.all', { zh: '全部', en: 'All' }, true)}
+    ${filterButton('rinova', 'filter.rinova', { zh: 'Rinova', en: 'Rinova' })}
+    ${filterButton('skills', 'filter.skills', { zh: 'Hermes 技能', en: 'Hermes Skills' })}
+    ${filterButton('ide', 'filter.ide', { zh: 'IDE 与扩展', en: 'IDE & Ext' })}
+  </div>`
 
   const projects = `<section class="section" id="projects">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label">${loc.span('projects.label', data.projects.label)}</div>
-      ${loc.el('h2', 'projects.title', data.projects.title, 'section-title')}
-      ${loc.el('p', 'projects.desc', data.projects.desc, 'section-desc')}
-    </div>
-    <div class="projects-grid">
-      ${data.projects.groups
-        .map(
-          (g) => `<div class="project-group">
-        <div class="project-group-header">
-          ${loc.el('h3', `projects.group.${g.id}`, g.title, 'project-group-title')}
-          ${loc.el('span', `projects.group.${g.id}.count`, g.count, 'project-group-count')}
-          ${g.href ? `<a href="${esc(g.href)}" class="group-link">${icon('arrow-up-right', 'ico ico-xs')}</a>` : ''}
-        </div>
-        ${g.items
-          .map(
-            (p) => `<a href="projects/${p.slug}/" class="project-card reveal">
-          <div class="project-icon">${icon(p.icon)}</div>
-          <div class="project-info">
-            <h3>${esc(p.name)} <span class="arrow">${icon('arrow-right', 'ico ico-sm')}</span></h3>
-            ${loc.el('p', `projects.card.${p.slug}`, p.desc)}
-            <div class="project-meta">
-              ${p.meta.map((m) => `<span>${esc(m)}</span>`).join('\n              ')}
-            </div>
-          </div>
-        </a>`,
-          )
-          .join('\n        ')}
-      </div>`,
-        )
-        .join('\n      ')}
-    </div>
+  <div class="wrap">
+    ${sectionHead(loc, {
+      index: '01',
+      labelKey: 'projects.label',
+      label: data.projects.label,
+      titleKey: 'projects.title',
+      title: data.projects.title,
+      descKey: 'projects.desc',
+      desc: data.projects.desc,
+      aside: filters,
+    })}
+    <div class="bento" data-bento>${cards}</div>
   </div>
 </section>`
 
   const updates = `<section class="section" id="updates">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label">${loc.span('updates.label', data.updates.label)}</div>
-      ${loc.el('h2', 'updates.title', data.updates.title, 'section-title')}
-      ${loc.el('p', 'updates.desc', data.updates.desc, 'section-desc')}
-    </div>
-    <ol class="updates-list">
+  <div class="wrap">
+    ${sectionHead(loc, {
+      index: '02',
+      labelKey: 'updates.label',
+      label: data.updates.label,
+      titleKey: 'updates.title',
+      title: data.updates.title,
+      descKey: 'updates.desc',
+      desc: data.updates.desc,
+    })}
+    <div class="updates">
       ${data.updates.items
         .map(
-          (u, i) => `<li class="update-item reveal">
-        <span class="update-date">${esc(u.date)}</span>
-        <div class="update-body">
-          <a class="update-project" href="${esc(u.href)}">${esc(u.project)} ${icon('arrow-up-right', 'ico ico-xs')}</a>
-          ${loc.el('p', `updates.item${i}`, u.text)}
-        </div>
-      </li>`,
+          (item, i) => `<a class="update-row reveal" href="${esc(item.href)}">
+        <span class="update-date">${esc(formatDate(item.date))}</span>
+        <span class="update-project">${esc(item.project)}</span>
+        ${loc.el('span', `updates.item${i}`, item.text, 'update-text')}
+        ${icon('arrow-up-right', 'ico ico-xs update-arrow')}
+      </a>`,
         )
-        .join('\n      ')}
-    </ol>
+        .join('')}
+    </div>
   </div>
 </section>`
 
   const focus = `<section class="section" id="focus">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label">${loc.span('focus.label', data.focus.label)}</div>
-      ${loc.el('h2', 'focus.title', data.focus.title, 'section-title')}
-      ${loc.el('p', 'focus.desc', data.focus.desc, 'section-desc')}
-    </div>
-    <div class="focus-grid">
+  <div class="wrap">
+    ${sectionHead(loc, {
+      index: '03',
+      labelKey: 'focus.label',
+      label: data.focus.label,
+      titleKey: 'focus.title',
+      title: data.focus.title,
+      descKey: 'focus.desc',
+      desc: data.focus.desc,
+    })}
+    <div class="focus-matrix">
       ${data.focus.items
         .map(
-          (f, i) => `<div class="focus-item reveal">
-        <div class="icon">${icon(f.icon)}</div>
-        ${loc.el('h3', `focus.item${i + 1}.title`, f.title)}
-        ${loc.el('p', `focus.item${i + 1}.desc`, f.desc)}
-      </div>`,
+          (item, i) => `<article class="focus-cell reveal">
+        <span class="focus-idx">${String(i + 1).padStart(2, '0')}</span>
+        ${loc.el('h3', `focus.item${i + 1}.title`, item.title)}
+        ${loc.el('p', `focus.item${i + 1}.desc`, item.desc)}
+      </article>`,
         )
-        .join('\n      ')}
+        .join('')}
     </div>
   </div>
 </section>`
 
   const about = `<section class="section" id="about">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label">${loc.span('about.label', data.about.label)}</div>
-      ${loc.el('h2', 'about.title', data.about.title, 'section-title')}
-      ${loc.el('p', 'about.desc', data.about.desc, 'section-desc')}
-    </div>
-    <div class="about-grid">
-      ${data.about.cards
-        .map(
-          (c, i) => `<div class="about-card reveal">
-        <div class="icon">${icon(c.icon)}</div>
-        ${loc.el('h3', `about.card${i + 1}.title`, c.title)}
-        ${loc.el('p', `about.card${i + 1}.desc`, c.desc)}
-        <div class="accent-text">${esc(c.tag)}</div>
-      </div>`,
-        )
-        .join('\n      ')}
-    </div>
-    <div class="stack-row reveal">
-      ${data.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join('\n      ')}
+  <div class="wrap">
+    ${sectionHead(loc, {
+      index: '04',
+      labelKey: 'about.label',
+      label: data.about.label,
+      titleKey: 'about.title',
+      title: data.about.title,
+      descKey: 'about.desc',
+      desc: data.about.desc,
+    })}
+    <div class="about-layout">
+      <div class="about-main">
+        ${data.about.cards
+          .map(
+            (card, i) => `<article class="about-card reveal">
+          <div class="about-card-top">
+            <span class="bento-icon">${icon(card.icon)}</span>
+            <span class="meta-tag">${esc(card.tag)}</span>
+          </div>
+          ${loc.el('h3', `about.card${i + 1}.title`, card.title)}
+          ${loc.el('p', `about.card${i + 1}.desc`, card.desc)}
+        </article>`,
+          )
+          .join('')}
+      </div>
+      <aside class="about-side" id="contact">
+        <div class="kicker">${loc.span('contact.label', data.contact.label)}</div>
+        ${loc.el('h3', 'contact.title', data.contact.title)}
+        <div class="contact-list">
+          ${data.contact.links
+            .map(
+              (link, i) => `<a class="contact-row" href="${esc(link.href)}"${link.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
+            ${icon(link.icon, 'ico ico-sm')}
+            ${loc.span(`contact.link${i}`, link.text)}
+            ${icon('arrow-up-right', 'ico ico-xs')}
+          </a>`,
+            )
+            .join('')}
+        </div>
+        <div class="stack-row">
+          ${data.stack.map((item) => `<span class="chip">${esc(item)}</span>`).join('')}
+        </div>
+      </aside>
     </div>
   </div>
 </section>`
 
-  const contact = `<section class="section" id="contact">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label">${loc.span('contact.label', data.contact.label)}</div>
-      ${loc.el('h2', 'contact.title', data.contact.title, 'section-title')}
-      ${loc.el('p', 'contact.desc', data.contact.desc, 'section-desc')}
-    </div>
-    <div class="contact-grid">
-      ${data.contact.links
-        .map(
-          (l, i) => `<a href="${esc(l.href)}" class="contact-link reveal"${
-            l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''
-          }>
-        ${icon(l.icon, 'ico ico-sm')} ${loc.span(`contact.link${i}`, l.text)}
-      </a>`,
-        )
-        .join('\n      ')}
-    </div>
-  </div>
-</section>`
-
-  const typingData = `<script id="typing-data" type="application/json">${JSON.stringify(data.phrases).replace(
-    /</g,
-    '\\u003c',
-  )}</script>`
-
-  const markup = `<div class="bg" aria-hidden="true">
-  <div class="bg-scroll">
-    <span class="bg-orb violet"></span>
-    <span class="bg-orb cyan"></span>
-    <span class="bg-orb pink"></span>
-    <span class="bg-sweep"></span>
-  </div>
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-</div>
-
+  const markup = `${renderMotionChrome()}
+<div class="page" id="page">
 ${renderHomeNav(loc)}
-
+<main id="main" class="page-main">
 ${hero}
-
 ${projects}
-
 ${updates}
-
 ${focus}
-
 ${about}
-
-${contact}
-
 ${renderFooter(loc, { repo: 'https://github.com/jove-rina' })}
-
-${typingData}
+</main>
+</div>
+${renderCommandDock(loc, commands)}
 ${dictScript({ ...sharedDict(), ...loc.dict })}`
 
   return { markup, dict: { ...sharedDict(), ...loc.dict } }
