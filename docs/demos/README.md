@@ -7,8 +7,11 @@
 | 文件夹 | 规则 | 原型 |
 | --- | --- | --- |
 | `hero-intro/` | [首屏入场](./hero-intro/README.md) | [banner-ignition-demo.html](./hero-intro/banner-ignition-demo.html) |
-| `site-motion/` | [换页与微动](./site-motion/README.md) | [motion-demo.html](./site-motion/motion-demo.html) |
+| `page-transition/` | [页面转场](./page-transition/README.md) | [page-transition-demo.html](./page-transition/page-transition-demo.html) |
+| `site-motion/` | [微动](./site-motion/README.md) | [motion-demo.html](./site-motion/motion-demo.html) |
 | `logo-motion/` | [标志与等待](./logo-motion/README.md) | [logo-motion-demo.html](./logo-motion/logo-motion-demo.html) |
+| `detail-overview/` | [项目页概览](./detail-overview/README.md) | [detail-overview-demo.html](./detail-overview/detail-overview-demo.html) |
+| `detail-stage/` | [正文检视台](./detail-stage/README.md) | [detail-stage-demo.html](./detail-stage/detail-stage-demo.html) |
 
 静态画面在 `docs/design/`。
 
@@ -28,6 +31,9 @@
 | --- | --- |
 | 首屏入场和三行主文案 | 直接显示落位后的首屏，文字和数字是最终样子 |
 | 星云 | 只留一帧，不跟指针走，点击也不起涟漪 |
-| 滚动出现、换页、按钮跟随指针、卡片高光 | 不再位移或模糊，换页立即完成 |
+| 滚动出现、按钮跟随指针、卡片高光 | 不再位移或模糊 |
+| 站内换页 | 不显示幕布，立即打开目标页 |
+| 顶栏标志 | 保持平面。核心仍会点亮 |
+| 正文检视台 | 内容立即切换 |
 | 连线光点、在线点、等待中的环和陀螺 | 停止循环，留下静止图形和文字 |
 | 语言、复制、安装切换、视口切换、检索 | 立即可用 |

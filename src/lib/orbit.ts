@@ -171,6 +171,18 @@ export function initIntro(nebula: NebulaHandle | null): void {
     clearDust()
   }
 
+  const settle = () => {
+    rest()
+    document.body.classList.add('text-instant')
+  }
+
+  const returnedHome = (): boolean => {
+    if (document.documentElement.classList.contains('portal-arriving')) return true
+    if (document.documentElement.hasAttribute('data-skip-intro')) return true
+    const entry = performance.getEntriesByType('navigation')[0]
+    return entry instanceof PerformanceNavigationTiming && entry.type === 'back_forward'
+  }
+
   const play = () => {
     clearTimers()
     brand?.classList.remove('catching')
@@ -238,6 +250,10 @@ export function initIntro(nebula: NebulaHandle | null): void {
   )
   if (REDUCE) {
     rest()
+    return
+  }
+  if (returnedHome()) {
+    settle()
     return
   }
   play()

@@ -22,6 +22,21 @@ export const page: ProjectPage = {
       { icon: 'code', text: 'TypeScript', tone: 'cyan' },
       { icon: 'globe', text: 'Framework-agnostic', tone: 'pink' },
     ],
+    facts: {
+      version: 'v0.1.0',
+      platform: { zh: '框架无关', en: 'Framework-agnostic' },
+      stack: 'TypeScript · Shadow DOM',
+      license: 'MIT',
+      measure: {
+        num: '30.5KB',
+        label: { zh: '核心包 gzip', en: 'Core gzip' },
+        sub: { zh: '目标 &lt; 35KB', en: 'Budget &lt; 35KB' },
+      },
+    },
+    secondary: {
+      label: { zh: '文档 ↗', en: 'Docs ↗' },
+      href: 'https://github.com/jove-rina/rinova-devtools/tree/master/docs',
+    },
     install: {
       title: { zh: '本地运行', en: 'Run locally' },
       copy: 'git clone https://github.com/jove-rina/rinova-devtools.git\ncd rinova-devtools && pnpm i && pnpm dev',
@@ -167,31 +182,6 @@ export const page: ProjectPage = {
         zh: '内部的 DevTools 组件证明了两件事：业务开发真正高频需要的是<strong>贴着业务的环境配置、快捷切号、Mock 开关</strong>；而把 1600 行的 Vue 组件复制到下一个项目，会把路由、用户 store、登录接口和 UI 库一起带过去。Rinova Devtools 因此把边界钉死：内核只认 DOM，能力以插件为单元，适配器不超过 150 行。',
         en: 'An internal DevTools component proved two things: teams need <strong>environment switching, quick account changes and mock toggles next to the app</strong>, and copying a 1600-line Vue component to the next project drags routing, user stores, login APIs and UI libraries along. Rinova Devtools fixes the boundary: the core only knows the DOM, capabilities are plugins, adapters stay under 150 lines.',
       },
-    },
-    {
-      type: 'stats',
-      id: 'numbers',
-      label: { zh: '数据', en: 'NUMBERS' },
-      title: { zh: '实测与约束', en: 'Measured' },
-      stats: [
-        { num: '30.5KB', label: { zh: '核心包 gzip', en: 'Core gzip' }, sub: { zh: '目标 &lt; 35KB', en: 'Budget &lt; 35KB' } },
-        { num: '122', label: { zh: '单元测试', en: 'Unit tests' }, sub: { zh: 'core 117 + vue 5', en: 'core 117 + vue 5' } },
-        { num: '3', label: { zh: '响应式宽度', en: 'Breakpoints' }, sub: { zh: '1440 / 1024 / 390 无横滚', en: '1440 / 1024 / 390, no scroll' } },
-      ],
-      ctas: [
-        {
-          label: { zh: 'GitHub 仓库', en: 'GitHub Repository' },
-          href: 'https://github.com/jove-rina/rinova-devtools',
-          kind: 'primary',
-          icon: 'git-branch',
-        },
-        {
-          label: { zh: '架构文档', en: 'Architecture Docs' },
-          href: 'https://github.com/jove-rina/rinova-devtools/blob/master/docs/02-架构设计.md',
-          kind: 'secondary',
-          icon: 'book-open',
-        },
-      ],
     },
   ],
   footer: { license: 'MIT' },

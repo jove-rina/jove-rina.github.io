@@ -22,6 +22,12 @@ export const page: ProjectPage = {
       { icon: 'wrench', text: 'Hermes Agent', tone: 'green' },
       { icon: 'monitor', text: 'Windows Only', tone: 'orange' },
     ],
+    facts: {
+      version: 'v1.0.1',
+      platform: 'Windows',
+      stack: 'Hermes Agent',
+      license: 'CC0 1.0',
+    },
     install: {
       copy: 'hermes skills tap add jove-rina/jove-hermes-skills\nhermes skills install jove-rina/jove-hermes-skills/hermes-windows-migration\n/skill hermes-windows-migration',
       blocks: [
@@ -113,18 +119,8 @@ export const page: ProjectPage = {
       id: 'workflow',
       label: { zh: '流程', en: 'WORKFLOW' },
       title: { zh: '快速上手', en: 'Quick Start' },
-      desc: { zh: '5 步完成从安装到验证', en: 'Five steps from install to verification.' },
+      desc: { zh: '安装见顶部命令。下面 3 步是迁移本身', en: 'Install from the command above. These 3 steps are the migration.' },
       steps: [
-        {
-          title: { zh: '安装技能', en: 'Install the skill' },
-          desc: { zh: '通过 hermes tap 添加 jove-rina 技能源并安装 windows-migration 技能。', en: 'Add the jove-rina tap and install the windows-migration skill.' },
-          code: 'hermes skills tap add jove-rina/jove-hermes-skills<br />hermes skills install jove-rina/jove-hermes-skills/hermes-windows-migration',
-        },
-        {
-          title: { zh: '在聊天中加载技能', en: 'Load it in chat' },
-          desc: { zh: '使用 /skill 命令加载迁移技能，让 AI 了解你的环境。', en: 'Use /skill so the agent learns about your environment.' },
-          code: '/skill hermes-windows-migration',
-        },
         {
           title: { zh: '选择迁移方式', en: 'Pick a path' },
           desc: { zh: '三种方式可选：自动化 (A)、手动 PowerShell (B)、或 AI 引导 (C)。', en: 'Three options: automated (A), manual PowerShell (B) or AI-guided (C).' },

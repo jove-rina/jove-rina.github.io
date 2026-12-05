@@ -10,6 +10,10 @@ export function solaris(size = 24, motion: 'still' | 'slingshot' = 'still'): str
   return `<svg class="solaris" width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" aria-hidden="true">${OUTER}${beam}<g class="${orbit}">${ORBIT_PATH}${SATELLITE}</g><circle class="${core}" cx="16" cy="16" r="3.4" fill="#E8A855"/></svg>`
 }
 
+export function solarisNav(): string {
+  return `<svg class="solaris" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">${OUTER}<path class="nav-beam" d="M16 3.5 A12.5 12.5 0 1 1 15.999 3.5" stroke-width="2.1" stroke-linecap="round"/><g class="solaris-orbit nav-orbit">${ORBIT_PATH}${SATELLITE}</g><circle class="solaris-core nav-core" cx="16" cy="16" r="3.4" fill="#E8A855"/></svg>`
+}
+
 export function solarisMini(): string {
   return `<svg class="solaris-mini" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle class="mini-shock" cx="16" cy="16" r="13" stroke="#5EEAD4" stroke-width="1.5"/><circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/><path class="mini-beam" d="M16 3.5 A12.5 12.5 0 1 1 15.999 3.5" stroke-width="2.4" stroke-linecap="round"/><g class="mini-orbit"><path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9.6" cy="11.2" r="2" fill="#E8A855"/></g><circle class="mini-core" cx="16" cy="16" r="3.6" fill="#E8A855"/></svg>`
 }

@@ -7,7 +7,8 @@ import {
   renderProjectNav,
   renderProjectSwitch,
   renderSection,
-  renderSpatialHero,
+  renderDetailHero,
+  renderInspectSection,
   sharedDict,
 } from './sections'
 import type { ProjectPage } from './types'
@@ -28,7 +29,8 @@ export function renderProject(
 <div class="page" id="page">
 ${renderProjectNav(loc, page.name)}
 <main id="main" class="page-main">
-${renderSpatialHero(loc, page)}
+${renderDetailHero(loc, page)}
+${renderInspectSection(loc, page)}
 ${sections}
 ${renderProjectSwitch(loc, neighbours)}
 ${renderFooter(loc, { repo: page.footer?.repo || page.repo, license: page.footer?.license })}

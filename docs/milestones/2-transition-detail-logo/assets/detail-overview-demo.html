@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>里程碑 2 · 详情页概览区重构 Demo（有/无右侧模块自适应）</title>
+<style>
+  :root {
+    --bg-canvas: #09090b;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181d;
+    --bg-well: #08080b;
+    --bg-overlay: rgba(9, 9, 11, 0.86);
+    --bg-amber-tint: #15120e;
+    --bg-amber-badge: #241c11;
+    --bg-teal-badge: #132422;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-amber: rgba(232, 168, 85, 0.52);
+    --border-amber-muted: #3d2e1a;
+    --border-teal: #1e4a44;
+
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    --brand-amber: #e8a855;
+    --brand-amber-bright: #f7d49c;
+    --signal-teal: #5eead4;
+
+    --gradient-rim: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.58) 50%, transparent 100%);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ease-impact: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a { font-family: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+  /* ══════════════════════════════════════════════ */
+  /* TOPBAR & DEMO CONTROLS                         */
+  /* ══════════════════════════════════════════════ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    z-index: 200;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0 28px;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-group { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+  .brand-group svg { width: 24px; height: 24px; }
+  .brand-group .sep { color: var(--text-muted); font-family: var(--font-mono); font-weight: 400; }
+
+  .ctrl-wrap { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .ctrl-wrap::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: all 180ms ease;
+  }
+  .tab-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .tab-btn.active {
+    background: var(--bg-amber-badge);
+    border-color: var(--border-amber);
+    color: var(--brand-amber);
+  }
+  .ctrl-divider { width: 1px; height: 18px; background: var(--border-hairline); margin: 0 4px; flex-shrink: 0; }
+
+  /* Preview Frame */
+  .stage-outer {
+    padding: 86px 24px 72px;
+    max-width: 1248px;
+    margin: 0 auto;
+  }
+  .preview-frame {
+    width: 100%;
+    margin: 0 auto;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    transition: max-width 420ms var(--ease-impact);
+  }
+  .preview-frame[data-vp="desktop"] { max-width: 1200px; }
+  .preview-frame[data-vp="tablet"]  { max-width: 760px; }
+  .preview-frame[data-vp="mobile"]  { max-width: 390px; border-color: var(--border-amber-muted); }
+
+  /* ══════════════════════════════════════════════ */
+  /* DETAIL HERO + PURE CSS/SVG NEBULA ECHO         */
+  /* ══════════════════════════════════════════════ */
+  .detail-hero {
+    position: relative;
+    padding: 52px 36px 56px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .preview-frame[data-vp="mobile"] .detail-hero { padding: 32px 18px 36px; }
+
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .css-nebula-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(48% 68% at 69% 28%, rgba(232, 168, 85, 0.18) 0%, rgba(138, 84, 34, 0.08) 44%, transparent 76%),
+      radial-gradient(36% 52% at 84% 16%, rgba(247, 212, 156, 0.06) 0%, transparent 70%);
+    transition: opacity 320ms ease;
+  }
+  .detail-hero[data-has-stage="false"] .css-nebula-glow {
+    background:
+      radial-gradient(56% 72% at 62% 35%, rgba(232, 168, 85, 0.16) 0%, rgba(138, 84, 34, 0.07) 46%, transparent 78%);
+  }
+  .orbital-arcs { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .arc-rotate {
+    transform-box: view-box;
+    transform-origin: 980px 150px;
+    animation: slowOrbit 90s linear infinite;
+  }
+  @keyframes slowOrbit { to { transform: rotate(360deg); } }
+  .hero-legibility-mask {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(9, 9, 11, 0.88) 0%, rgba(9, 9, 11, 0.42) 48%, transparent 100%),
+      linear-gradient(180deg, rgba(9, 9, 11, 0.25) 0%, transparent 35%, #09090b 100%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1128px;
+    margin: 0 auto;
+  }
+
+  /* LAYOUT A: HAS RIGHT STAGE (5.2fr : 6.8fr) */
+  .detail-hero[data-has-stage="true"] .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+    gap: 40px;
+    align-items: center;
+  }
+
+  /* LAYOUT B: NO RIGHT STAGE (Full-Width Balanced) */
+  .detail-hero[data-has-stage="false"] .hero-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .detail-hero[data-has-stage="false"] .overview-top { max-width: 780px; }
+  .detail-hero[data-has-stage="false"] .overview-title { font-size: clamp(40px, 4.6vw, 58px); }
+  .detail-hero[data-has-stage="false"] .overview-sub { max-width: 680px; }
+  .detail-hero[data-has-stage="false"] .overview-bottom-row {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .detail-hero[data-has-stage="true"] .overview-bottom-row { display: block; }
+
+  .overview-col { display: flex; flex-direction: column; min-width: 0; }
+  .overview-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--brand-amber);
+    margin-bottom: 12px;
+  }
+  .overview-title {
+    font-size: clamp(34px, 4vw, 50px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    margin-bottom: 14px;
+  }
+  .overview-sub {
+    font-size: 15.5px;
+    color: var(--text-secondary);
+    margin-bottom: 22px;
+  }
+
+  /* Actions + Inline Section Anchors Merged */
+  .action-anchor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .detail-hero[data-has-stage="false"] .action-anchor-row { margin-bottom: 0; }
+  .cta-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill-action {
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 180ms ease;
+  }
+  .pill-action:hover { border-color: var(--border-amber); background: var(--bg-subtle); }
+  .pill-action.amber {
+    background: var(--bg-amber-badge);
+    border-color: var(--border-amber-muted);
+    color: var(--brand-amber);
+  }
+  .inline-anchors {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .inline-anchors a { text-decoration: none; transition: color 180ms ease; }
+  .inline-anchors a:hover { color: var(--brand-amber); }
+
+  /* Release / Install Terminal Block */
+  .install-box {
+    background: rgba(17, 17, 20, 0.86);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .install-bar {
+    height: 40px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+  .copy-btn {
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-primary);
+    transition: all 180ms ease;
+  }
+  .copy-btn:hover { border-color: var(--border-amber); }
+  .copy-btn.copied { background: var(--bg-teal-badge); border-color: var(--border-teal); color: var(--signal-teal); }
+  .install-body {
+    padding: 16px;
+    background: rgba(8, 8, 11, 0.88);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.75;
+    flex: 1;
+    overflow-x: auto;
+  }
+  .cmd-note { color: var(--text-muted); }
+  .cmd-line { color: var(--text-primary); white-space: nowrap; }
+  .cmd-line .prompt { color: var(--brand-amber); margin-right: 8px; font-weight: 600; }
+
+  /* Quick Spec Card (Layout B Right Complement) */
+  .spec-card {
+    background: rgba(17, 17, 20, 0.86);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .spec-head {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+  }
+  .spec-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .spec-k { color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px; }
+  .spec-v { color: var(--text-primary); font-weight: 500; text-align: right; }
+  .spec-v.amber { color: var(--brand-amber); font-family: var(--font-mono); font-size: 12px; }
+
+  /* Right Dual-Mode Stage Card (Layout A Only) */
+  .stage-card {
+    position: relative;
+    background: rgba(17, 17, 20, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .stage-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px; height: 1px;
+    background: var(--gradient-rim);
+    opacity: 0.55;
+  }
+  .stage-head {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .pipe-bus {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+  .stage-card[data-mode="modules"] .pipe-bus {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stage-card[data-mode="modules"] .pipe-link,
+  .stage-card[data-mode="modules"] .pipe-node::before,
+  .stage-card[data-mode="modules"] .pipe-node::after { display: none !important; }
+
+  .pipe-node {
+    position: relative;
+    background: rgba(24, 24, 29, 0.88);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    padding: 13px 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    transition: border-color 180ms ease, background 180ms ease;
+  }
+  .pipe-node.active { background: var(--bg-amber-tint); border-color: var(--border-amber); }
+  .pipe-node::before, .pipe-node::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border-strong);
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+  .pipe-node::before { left: -3.5px; }
+  .pipe-node::after { right: -3.5px; }
+  .pipe-node:first-child::before, .pipe-node:last-child::after { display: none; }
+  .pipe-node.active::before, .pipe-node.active::after { background: var(--brand-amber); border-color: var(--brand-amber-bright); }
+
+  .node-idx { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .pipe-node.active .node-idx { color: var(--brand-amber); }
+  .node-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .pipe-link { display: flex; align-items: center; }
+  .pipe-wire { width: 100%; height: 1.5px; background: rgba(255, 255, 255, 0.12); position: relative; overflow: hidden; }
+  .pipe-link.lit .pipe-wire { background: rgba(232, 168, 85, 0.42); }
+  .pipe-pulse {
+    position: absolute; top: -1px; left: -12px; width: 12px; height: 3.5px; border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--brand-amber-bright));
+    opacity: 0;
+  }
+  .pipe-link.lit .pipe-pulse { opacity: 1; animation: wirePulseX 1.5s var(--ease-impact) infinite; }
+  @keyframes wirePulseX { 0% { transform: translateX(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateX(40px); opacity: 0; } }
+
+  .inspector {
+    background: rgba(8, 8, 11, 0.88);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .inspector-bar {
+    height: 34px; padding: 0 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex; align-items: center;
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--brand-amber);
+  }
+  .inspector-body {
+    padding: 14px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.75;
+    color: var(--text-secondary); min-height: 88px; overflow-x: auto;
+  }
+  .inspector-foot { padding: 10px 14px; border-top: 1px solid var(--border-hairline); font-size: 12.5px; color: var(--text-secondary); }
+
+  /* Responsive Overrides via Preview Frame & Media Queries */
+  .preview-frame[data-vp="tablet"] .detail-hero[data-has-stage="true"] .hero-layout,
+  .preview-frame[data-vp="mobile"] .detail-hero[data-has-stage="true"] .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .preview-frame[data-vp="mobile"] .detail-hero[data-has-stage="false"] .overview-bottom-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .preview-frame[data-vp="mobile"] .pipe-bus,
+  .preview-frame[data-vp="mobile"] .stage-card[data-mode="modules"] .pipe-bus {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .preview-frame[data-vp="mobile"] .pipe-node::before,
+  .preview-frame[data-vp="mobile"] .pipe-node::after,
+  .preview-frame[data-vp="mobile"] .pipe-link { display: none !important; }
+
+  @media (max-width: 960px) {
+    .detail-hero[data-has-stage="true"] .hero-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .nav { padding: 0 16px; }
+    .stage-outer { padding: 78px 12px 48px; }
+    .detail-hero { padding: 28px 16px 32px; }
+    .detail-hero[data-has-stage="false"] .overview-bottom-row { grid-template-columns: 1fr; }
+    .pipe-bus, .stage-card[data-mode="modules"] .pipe-bus { grid-template-columns: 1fr; gap: 8px; }
+    .pipe-node::before, .pipe-node::after, .pipe-link { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand-group">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+        <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+        <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+      </svg>
+      <span>Jove Rina</span>
+      <span class="sep">/</span>
+      <span id="nav-proj-name">Void</span>
+    </div>
+
+    <div class="ctrl-wrap">
+      <button class="tab-btn active" data-case="void">有右侧·Void（模块）</button>
+      <button class="tab-btn" data-case="playground">有右侧·Playground（管线）</button>
+      <button class="tab-btn" data-case="migration">无右侧·Migration（双段宽幅）</button>
+      <span class="ctrl-divider"></span>
+      <button class="tab-btn vp active" data-vp="desktop">Desktop</button>
+      <button class="tab-btn vp" data-vp="tablet">Tablet</button>
+      <button class="tab-btn vp" data-vp="mobile">Mobile</button>
+    </div>
+  </div>
+</header>
+
+<div class="stage-outer">
+  <div class="preview-frame" id="preview-frame" data-vp="desktop">
+    <section class="detail-hero" id="detail-hero" data-has-stage="true">
+      <!-- Pure CSS + SVG Nebula Echo Backdrop -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="css-nebula-glow"></div>
+        <svg class="orbital-arcs" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <radialGradient id="arcFade" cx="68%" cy="29%" r="58%">
+              <stop offset="0%" stop-color="#E8A855" stop-opacity="0.22"/>
+              <stop offset="55%" stop-color="#F4F4F6" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="980" cy="150" r="240" stroke="url(#arcFade)" stroke-width="1"/>
+          <circle cx="980" cy="150" r="390" stroke="url(#arcFade)" stroke-width="1" stroke-dasharray="6 10"/>
+          <g class="arc-rotate">
+            <path d="M 980 -190 A 340 340 0 0 1 1320 150" stroke="rgba(232,168,85,0.14)" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="1320" cy="150" r="2.5" fill="#E8A855" fill-opacity="0.5"/>
+          </g>
+        </svg>
+        <div class="hero-legibility-mask"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-layout">
+          <!-- LEFT (OR FULL-WIDTH TOP+BOTTOM) OVERVIEW -->
+          <div class="overview-col">
+            <div class="overview-top">
+              <div class="overview-eyebrow" id="ov-eyebrow">V0.4.0 · TAURI 2 · MACOS · WINDOWS</div>
+              <h1 class="overview-title" id="ov-title">Void</h1>
+              <p class="overview-sub" id="ov-sub">Tauri 2 + Vue 3 桌面工具箱 —— 托盘常驻，需要时出现，不需要时不打扰。</p>
+
+              <!-- Actions + Inline Section Anchors Merged -->
+              <div class="action-anchor-row" id="action-row">
+                <div class="cta-group">
+                  <a href="#preview-frame" class="pill-action">GitHub ↗</a>
+                  <a href="#preview-frame" class="pill-action amber" id="secondary-cta">Releases ↗</a>
+                </div>
+                <nav class="inline-anchors" id="ov-anchors">
+                  <a href="#preview-frame">工具</a>
+                  <span>·</span>
+                  <a href="#preview-frame">架构</a>
+                  <span>·</span>
+                  <a href="#preview-frame">版本</a>
+                </nav>
+              </div>
+            </div>
+
+            <!-- Bottom Row (Single column in Layout A; 7fr:5fr equal row in Layout B) -->
+            <div class="overview-bottom-row" id="ov-bottom-row" style="margin-top:22px">
+              <div class="install-box">
+                <div class="install-bar">
+                  <span id="cmd-label">RELEASE</span>
+                  <button class="copy-btn" id="copy-btn">复制</button>
+                </div>
+                <div class="install-body" id="cmd-body"></div>
+              </div>
+
+              <!-- Quick Spec Card (Visible ONLY when hasStage === false) -->
+              <aside class="spec-card" id="spec-card" style="display:none">
+                <div class="spec-head">PROJECT SNAPSHOT</div>
+                <ul class="spec-list" id="spec-list"></ul>
+              </aside>
+            </div>
+          </div>
+
+          <!-- RIGHT DUAL-MODE STAGE (Visible ONLY when hasStage === true) -->
+          <div class="stage-card" id="stage-card" data-mode="modules">
+            <div class="stage-head" id="stage-head">MODULES</div>
+            <div class="pipe-bus">
+              <button class="pipe-node active" data-stage="0">
+                <div class="node-idx" id="n0-idx">01</div>
+                <div class="node-title" id="n0-title">Clash 订阅服务</div>
+              </button>
+              <div class="pipe-link lit" id="link-0"><div class="pipe-wire"><div class="pipe-pulse"></div></div></div>
+              <button class="pipe-node" data-stage="1">
+                <div class="node-idx" id="n1-idx">02</div>
+                <div class="node-title" id="n1-title">屏幕取色器</div>
+              </button>
+              <div class="pipe-link" id="link-1"><div class="pipe-wire"><div class="pipe-pulse"></div></div></div>
+              <button class="pipe-node" data-stage="2">
+                <div class="node-idx" id="n2-idx">03</div>
+                <div class="node-title" id="n2-title">图片编辑器</div>
+              </button>
+            </div>
+            <div class="inspector">
+              <div class="inspector-bar" id="ins-file">127.0.0.1:{port}/clash.yaml</div>
+              <div class="inspector-body" id="ins-body"></div>
+              <div class="inspector-foot" id="ins-summary">把机场订阅变成本地 HTTP 端点，Clash Verge 直接引用；每 60 分钟自动刷新。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CASES = {
+    void: {
+      hasStage: true,
+      mode: 'modules',
+      head: 'MODULES',
+      navName: 'Void',
+      eyebrow: 'V0.4.0 · TAURI 2 · MACOS · WINDOWS',
+      title: 'Void',
+      sub: 'Tauri 2 + Vue 3 桌面工具箱 —— 托盘常驻，需要时出现，不需要时不打扰。',
+      secondaryCta: 'Releases ↗',
+      anchors: ['工具', '架构', '版本'],
+      cmdLabel: 'RELEASE',
+      copyText: 'pnpm install && pnpm tauri:build',
+      cmdHtml: [
+        '<div class="cmd-note"># 从 GitHub Releases 下载安装包 (.dmg / .msi)</div>',
+        '<div class="cmd-note"># 或从源码构建：</div>',
+        '<div class="cmd-line"><span class="prompt">$</span>pnpm install && pnpm tauri:build</div>'
+      ].join(''),
+      stages: [
+        {
+          idx: '01', title: 'Clash 订阅服务',
+          file: '127.0.0.1:{port}/clash.yaml',
+          summary: '把机场订阅变成本地 HTTP 端点，Clash Verge 直接引用；每 60 分钟刷新上游。',
+          lines: [
+            'endpoint: <span style="color:#5eead4">127.0.0.1:24080/clash.yaml</span>',
+            'refresh: <span style="color:#f4f4f6">every 60m · tray daemon</span>',
+            'footprint: <span style="color:#e8a855">~18 MB (Tauri 2 / Rust)</span>'
+          ]
+        },
+        {
+          idx: '02', title: '屏幕取色器',
+          file: 'tool://screen-eyedropper',
+          summary: '快照式取色：缩放、平移、像素网格放大镜；左键连采自动复制 HEX。',
+          lines: [
+            'picked: <span style="color:#e8a855">#E8A855</span> · rgb(232, 168, 85)',
+            'zoom_grid: <span style="color:#f4f4f6">8x / 16x pixel crosshair</span>',
+            'clipboard: <span style="color:#5eead4">copied automatically ✓</span>'
+          ]
+        },
+        {
+          idx: '03', title: '图片编辑器',
+          file: 'tool://image-batch-studio',
+          summary: '多图上传后进入独立编辑窗口：方形 / 圆形裁剪，批量导出缩略图与 ICO。',
+          lines: [
+            'shapes: <span style="color:#f4f4f6">square · rect · circle</span>',
+            'export: <span style="color:#e8a855">PNG · Thumbnail · .ICO (16-256px)</span>',
+            'status: <span style="color:#5eead4">project saved cleanly ✓</span>'
+          ]
+        }
+      ]
+    },
+    playground: {
+      hasStage: true,
+      mode: 'pipeline',
+      head: 'PIPELINE',
+      navName: 'Rinova Playground',
+      eyebrow: 'NPM 0.1.5 · VUE 3 · VITE 8',
+      title: 'Rinova Playground',
+      sub: '面向 Vue 3 的「文件即场景」组件演示框架 —— 放一个 .vue 自动生成侧栏、源码与 API 契约。',
+      secondaryCta: 'npm 0.1.5 ↗',
+      anchors: ['演示', '契约', '更新'],
+      cmdLabel: 'PNPM / NPM',
+      copyText: 'pnpm add -D @rinova/playground',
+      cmdHtml: [
+        '<div class="cmd-note"># 安装为开发依赖</div>',
+        '<div class="cmd-line"><span class="prompt">$</span>pnpm add -D @rinova/playground</div>'
+      ].join(''),
+      stages: [
+        {
+          idx: '01', title: '*.demo.vue',
+          file: 'DataTable.demo.vue',
+          summary: '放入 .demo.vue 单文件组件，自动扫描并挂载为交互场景。',
+          lines: ['<span style="color:#e8a855">&lt;script setup lang="ts"&gt;</span>', 'const props = defineProps&lt;{ loading?: boolean }&gt;()', '<span style="color:#5eead4">// 热更新即时同步 · 零路由配置</span>']
+        },
+        {
+          idx: '02', title: '契约解析',
+          file: 'contract.manifest.json',
+          summary: '自动抽取 TypeScript Props / Events / Slots，零手写文档漂移。',
+          lines: ['{ <span style="color:#e8a855">"component"</span>: "DataTable",', '  "props": [{ "name": "columns", <span style="color:#5eead4">"required": true</span> }],', '  "events": ["select", "sortChange"] }']
+        },
+        {
+          idx: '03', title: 'AI 清单 & 舞台',
+          file: 'dist/llms.txt',
+          summary: '同时输出多视口交互舞台与 Agent 可读的 llms.txt 清单。',
+          lines: ['<span style="color:#e8a855"># Rinova Playground · AI Manifest</span>', 'Scene: /demos/data-table (Desktop / Mobile)', '<span style="color:#5eead4">✓ Ready for MCP / Agent Inspection</span>']
+        }
+      ]
+    },
+    migration: {
+      hasStage: false,
+      navName: 'Windows Migration',
+      eyebrow: 'V1.0.1 · HERMES SKILL · WINDOWS · ZERO-DELETE',
+      title: 'Windows Migration',
+      sub: '零删除将 Hermes Agent 数据从 C 盘安全迁移至自定义目录，支持增量复制与环境变量自动配置。',
+      secondaryCta: 'Skill 仓库 ↗',
+      anchors: ['能力', '命令', '注意事项'],
+      cmdLabel: 'HERMES CLI',
+      copyText: 'hermes skill add windows-migration',
+      cmdHtml: [
+        '<div class="cmd-note"># 一行安装并执行增量迁移</div>',
+        '<div class="cmd-line"><span class="prompt">$</span>hermes skill add windows-migration</div>',
+        '<div class="cmd-line"><span class="prompt">$</span>hermes migrate --to D:/Hermes</div>'
+      ].join(''),
+      specs: [
+        ['当前版本', 'v1.0.1', true],
+        ['适用平台', 'Windows 10 / 11', false],
+        ['安全策略', '零删除 · 增量校验', false],
+        ['开源许可', 'MIT License', false]
+      ]
+    }
+  };
+
+  let curKey = 'void';
+  const hero = document.getElementById('detail-hero');
+  const stageCard = document.getElementById('stage-card');
+  const specCard = document.getElementById('spec-card');
+  const specList = document.getElementById('spec-list');
+  const bottomRow = document.getElementById('ov-bottom-row');
+  const copyBtn = document.getElementById('copy-btn');
+  const nodes = document.querySelectorAll('.pipe-node');
+
+  function renderCase(key) {
+    curKey = key;
+    const c = CASES[key];
+    document.getElementById('nav-proj-name').textContent = c.navName;
+    document.getElementById('ov-eyebrow').textContent = c.eyebrow;
+    document.getElementById('ov-title').textContent = c.title;
+    document.getElementById('ov-sub').textContent = c.sub;
+    document.getElementById('secondary-cta').textContent = c.secondaryCta;
+    document.getElementById('cmd-label').textContent = c.cmdLabel;
+    document.getElementById('cmd-body').innerHTML = c.cmdHtml;
+
+    const anchorsEl = document.getElementById('ov-anchors');
+    anchorsEl.innerHTML = c.anchors.map(a => `<a href="#preview-frame">${a}</a>`).join('<span>·</span>');
+
+    hero.dataset.hasStage = String(c.hasStage);
+    bottomRow.style.marginTop = c.hasStage ? '22px' : '0px';
+
+    if (c.hasStage) {
+      stageCard.style.display = 'block';
+      specCard.style.display = 'none';
+      stageCard.dataset.mode = c.mode;
+      document.getElementById('stage-head').textContent = c.head;
+      c.stages.forEach((st, i) => {
+        document.getElementById(`n${i}-idx`).textContent = st.idx;
+        document.getElementById(`n${i}-title`).textContent = st.title;
+      });
+      selectStage(c.mode === 'pipeline' ? 1 : 0);
+    } else {
+      stageCard.style.display = 'none';
+      specCard.style.display = 'flex';
+      specList.innerHTML = c.specs.map(([k, v, amber]) =>
+        `<li class="spec-row"><span class="spec-k">${k}</span><span class="spec-v ${amber ? 'amber' : ''}">${v}</span></li>`
+      ).join('');
+    }
+  }
+
+  function selectStage(idx) {
+    const c = CASES[curKey];
+    if (!c.hasStage) return;
+    nodes.forEach((n, i) => n.classList.toggle('active', i === idx));
+    document.getElementById('link-0').classList.toggle('lit', idx >= 1);
+    document.getElementById('link-1').classList.toggle('lit', idx >= 2);
+    const st = c.stages[idx];
+    document.getElementById('ins-file').textContent = st.file;
+    document.getElementById('ins-summary').textContent = st.summary;
+    document.getElementById('ins-body').innerHTML = st.lines.map(l => `<div>${l}</div>`).join('');
+  }
+
+  nodes.forEach(n => {
+    const idx = Number(n.dataset.stage);
+    n.addEventListener('click', () => selectStage(idx));
+    n.addEventListener('mouseenter', () => selectStage(idx));
+  });
+
+  document.querySelectorAll('.tab-btn[data-case]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn[data-case]').forEach(b => b.classList.toggle('active', b === btn));
+      renderCase(btn.dataset.case);
+    });
+  });
+
+  document.querySelectorAll('.tab-btn.vp').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn.vp').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('preview-frame').dataset.vp = btn.dataset.vp;
+    });
+  });
+
+  let copyTimer = null;
+  copyBtn.addEventListener('click', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(CASES[curKey].copyText).catch(() => {});
+    copyBtn.textContent = '已复制 ✓';
+    copyBtn.classList.add('copied');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyBtn.textContent = '复制'; copyBtn.classList.remove('copied'); }, 1600);
+  });
+
+  renderCase('void');
+})();
+</script>
+</body>
+</html>

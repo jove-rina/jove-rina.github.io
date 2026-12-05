@@ -22,6 +22,16 @@ export const page: ProjectPage = {
       { icon: 'cpu', text: 'MCP', tone: 'cyan' },
       { icon: 'shield-check', text: 'MIT', tone: 'pink' },
     ],
+    facts: {
+      version: 'npm 0.1.5',
+      platform: 'Vue 3',
+      stack: 'MCP',
+      license: 'MIT',
+    },
+    secondary: {
+      label: { zh: 'npm ↗', en: 'npm ↗' },
+      href: 'https://www.npmjs.com/package/@rinova/playground',
+    },
     install: {
       title: { zh: '快速开始', en: 'Quick Start' },
       copy: 'pnpm create rinova-playground my-lib\ncd my-lib && pnpm i && pnpm dev',
@@ -64,14 +74,6 @@ export const page: ProjectPage = {
         },
       ],
     },
-  },
-  topology: {
-    source: { tag: 'SOURCE', title: { zh: '*.demo.vue', en: '*.demo.vue' } },
-    outputs: [
-      { title: { zh: '场景侧栏', en: 'Scene Sidebar' }, subtitle: { zh: '目录即导航', en: 'Directory becomes nav' }, active: true },
-      { title: { zh: '契约表', en: 'API Contract' }, subtitle: { zh: 'Props / Events / Slots', en: 'Props / Events / Slots' } },
-      { title: { zh: 'AI 清单', en: 'AI Manifest' }, subtitle: { zh: 'llms.txt · MCP', en: 'llms.txt · MCP' } },
-    ],
   },
   nav: [
     { href: '#screenshots', label: { zh: '截图', en: 'Screens' } },
@@ -189,31 +191,6 @@ export const page: ProjectPage = {
         zh: 'Storybook 要写 <strong>*.stories.ts</strong> + 手写 argTypes + 维护 main.ts；Histoire 要写 <strong>.story.vue</strong> 且仍需注册。Rinova Playground 的答案是：<strong>放一个 .vue，侧栏自动出现</strong>。契约不靠手写 argTypes，而由 vue-component-meta 从源码提取；构建产物是纯静态站点，运行时包 1.1MB，不含编辑器代码。',
         en: 'Storybook needs a <strong>*.stories.ts</strong>, hand-written argTypes and a maintained main.ts; Histoire needs <strong>.story.vue</strong> plus registration. Rinova Playground answers with: <strong>drop one .vue and it appears</strong>. Contracts come from vue-component-meta instead of hand-written argTypes; the build is a static site and the runtime bundle is 1.1MB with no editor code.',
       },
-    },
-    {
-      type: 'stats',
-      id: 'numbers',
-      label: { zh: '数据', en: 'NUMBERS' },
-      title: { zh: '版本与产物', en: 'Versions & artifacts' },
-      stats: [
-        { num: '0.1.5', label: { zh: 'npm 稳定版', en: 'npm stable' }, sub: { zh: '4 个包同步发布', en: '4 packages published' } },
-        { num: '0.3.0', label: { zh: '仓库版本', en: 'Repo version' }, sub: { zh: '类型页签 / Markdown 页 / 预览宽度', en: 'Types tabs / Markdown / widths' } },
-        { num: '4', label: { zh: 'npm 包', en: 'Packages' }, sub: { zh: 'core · vite · mcp · create', en: 'core · vite · mcp · create' } },
-      ],
-      ctas: [
-        {
-          label: { zh: 'GitHub 仓库', en: 'GitHub Repository' },
-          href: 'https://github.com/jove-rina/rinova-playground',
-          kind: 'primary',
-          icon: 'git-branch',
-        },
-        {
-          label: { zh: 'npm 包', en: 'npm package' },
-          href: 'https://www.npmjs.com/package/@rinova/playground',
-          kind: 'secondary',
-          icon: 'package',
-        },
-      ],
     },
   ],
   footer: { license: 'MIT' },

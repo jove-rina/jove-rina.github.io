@@ -22,6 +22,16 @@ export const page: ProjectPage = {
       { icon: 'pen-line', text: 'Cursor', tone: 'pink' },
       { icon: 'plug', text: 'ACP Protocol', tone: 'cyan' },
     ],
+    facts: {
+      version: 'v0.3.2',
+      platform: 'VS Code · Cursor',
+      stack: 'ACP Protocol',
+      license: 'MIT',
+    },
+    secondary: {
+      label: { zh: 'Marketplace ↗', en: 'Marketplace ↗' },
+      href: 'https://marketplace.visualstudio.com/items?itemName=JoveRina.rina-hermes-acp',
+    },
     install: {
       title: { zh: '快速安装', en: 'Quick Install' },
       copy: 'https://marketplace.visualstudio.com/items?itemName=JoveRina.rina-hermes-acp',
@@ -135,28 +145,6 @@ export const page: ProjectPage = {
             zh: 'Token 用量环、智能流式滚动、自动重连、切换中断确认；0.3.2 修复连接卡住与跨会话串流。',
             en: 'Token usage ring, smart streaming scroll, auto-reconnect, switch confirmation; 0.3.2 fixes stuck connections and cross-session stream bleed.',
           },
-        },
-      ],
-    },
-    {
-      type: 'stats',
-      stats: [
-        { num: 'v0.3.2', label: { zh: '当前版本', en: 'Version' }, sub: { zh: 'VS Code ≥ 1.85', en: 'VS Code ≥ 1.85' } },
-        { num: 'MIT', label: { zh: '开源许可', en: 'License' }, sub: { zh: '自由使用与修改', en: 'Free to use and modify' } },
-        { num: 'ACP', label: { zh: '通信协议', en: 'Protocol' }, sub: { zh: 'Agent Client Protocol', en: 'Agent Client Protocol' } },
-      ],
-      ctas: [
-        {
-          label: { zh: 'GitHub 仓库', en: 'GitHub Repository' },
-          href: 'https://github.com/jove-rina/rina-hermes-acp',
-          kind: 'primary',
-          icon: 'git-branch',
-        },
-        {
-          label: { zh: 'VS Code Marketplace', en: 'VS Code Marketplace' },
-          href: 'https://marketplace.visualstudio.com/items?itemName=JoveRina.rina-hermes-acp',
-          kind: 'secondary',
-          icon: 'package',
         },
       ],
     },

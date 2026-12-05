@@ -22,6 +22,16 @@ export const page: ProjectPage = {
       { icon: 'monitor', text: 'macOS', tone: 'cyan' },
       { icon: 'monitor', text: 'Windows', tone: 'pink' },
     ],
+    facts: {
+      version: 'v0.4.0',
+      platform: 'macOS · Windows',
+      stack: 'Tauri 2 · Vue 3',
+      license: '—',
+    },
+    secondary: {
+      label: { zh: 'Releases ↗', en: 'Releases ↗' },
+      href: 'https://github.com/jove-rina/rinova-void/releases',
+    },
     install: {
       title: { zh: '安装', en: 'Install' },
       copy: 'https://github.com/jove-rina/rinova-void/releases',
@@ -57,10 +67,56 @@ export const page: ProjectPage = {
       ],
     },
   },
+  stage: {
+    mode: 'modules',
+    nodes: [
+      {
+        title: { zh: '订阅服务', en: 'Subscription' },
+        object: 'http://127.0.0.1:{port}/clash.yaml',
+        lines: [
+          {
+            zh: '端点  http://127.0.0.1:{port}/clash.yaml',
+            en: 'endpoint  http://127.0.0.1:{port}/clash.yaml',
+          },
+          { zh: '客户端  Clash Verge', en: 'client  Clash Verge' },
+          { zh: '周期  每 60 分钟刷新上游', en: 'refresh  upstream every 60 minutes' },
+        ],
+        summary: {
+          zh: '把机场订阅变成本地 HTTP 端点',
+          en: 'Turns a subscription URL into a local HTTP endpoint.',
+        },
+      },
+      {
+        title: { zh: '屏幕取色', en: 'Color picker' },
+        object: 'HEX / RGB / HSL',
+        lines: [
+          { zh: '方式  快照取色 · 像素网格', en: 'mode  snapshot · pixel grid' },
+          { zh: '采集  左键连续取色', en: 'pick  left-click, continuous' },
+          { zh: '记录  最多 1000 条', en: 'log  up to 1,000 records' },
+        ],
+        summary: {
+          zh: '隐藏自身后再抓屏幕快照',
+          en: 'Hides itself before capturing the screen.',
+        },
+      },
+      {
+        title: { zh: '图片编辑', en: 'Image editor' },
+        object: { zh: '独立编辑窗口', en: 'dedicated editor window' },
+        lines: [
+          { zh: '裁剪  方形 / 矩形 / 圆形 / 椭圆', en: 'crop  square / rect / circle / ellipse' },
+          { zh: '会话  链式裁剪 · 项目可保存', en: 'session  chained crops · saved projects' },
+          { zh: '导出  单图 / 缩略图 / ICO', en: 'export  single / thumbnail / ICO' },
+        ],
+        summary: {
+          zh: '多图进入独立编辑窗口后导出',
+          en: 'Multiple images open in their own editor window, then export.',
+        },
+      },
+    ],
+  },
   nav: [
     { href: '#features', label: { zh: '工具', en: 'Tools' } },
     { href: '#architecture', label: { zh: '架构', en: 'Architecture' } },
-    { href: '#numbers', label: { zh: '版本', en: 'Versions' } },
   ],
   sections: [
     {
@@ -133,31 +189,6 @@ export const page: ProjectPage = {
         zh: '订阅转换不靠外部进程：<strong>rinova-proxy-sdk</strong> 直接编进应用，本地端口由 Rust 侧管理，能回收旧 Void 进程占用的端口，也能在其他应用占用时回退。取色在 Windows 走 GDI、在 macOS 走屏幕录制权限，隐藏应用后再抓快照，避免把 Void 自己的界面拍进去。图片编辑通过批量 IPC（begin / append / commit + take）把会话交给独立的 image-editor WebView。',
         en: 'Subscription conversion needs no sidecar: <strong>rinova-proxy-sdk</strong> is compiled into the app, and the Rust side owns the local port — reclaiming ports left by stale Void processes or falling back when another app holds it. Picking uses GDI on Windows and Screen Recording on macOS, hiding the app before the snapshot so Void never appears in it. The image editor hands its session to a dedicated image-editor WebView over batched IPC (begin / append / commit + take).',
       },
-    },
-    {
-      type: 'stats',
-      id: 'numbers',
-      label: { zh: '版本', en: 'VERSIONS' },
-      title: { zh: '版本与平台', en: 'Versions & platforms' },
-      stats: [
-        { num: 'v0.4.0', label: { zh: '源码版本', en: 'Source version' }, sub: { zh: '含图片编辑器', en: 'Includes the image editor' } },
-        { num: 'v0.3.4', label: { zh: 'GitHub Releases', en: 'GitHub Releases' }, sub: { zh: 'macOS / Windows 安装包', en: 'macOS / Windows installers' } },
-        { num: '3', label: { zh: '内置工具', en: 'Built-in tools' }, sub: { zh: 'Clash · 取色 · 图片', en: 'Clash · Picker · Image' } },
-      ],
-      ctas: [
-        {
-          label: { zh: 'GitHub 仓库', en: 'GitHub Repository' },
-          href: 'https://github.com/jove-rina/rinova-void',
-          kind: 'primary',
-          icon: 'git-branch',
-        },
-        {
-          label: { zh: '下载安装包', en: 'Download' },
-          href: 'https://github.com/jove-rina/rinova-void/releases',
-          kind: 'secondary',
-          icon: 'download',
-        },
-      ],
     },
   ],
 }

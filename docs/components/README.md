@@ -1,7 +1,7 @@
 # 组件设计文档索引
 
 > 归属：设计师。
-> 状态：现行基线（2026-12-05）。
+> 状态：现行基线（2026-12-06）。
 > 规则：一个组件一个文件。色值字号以 `docs/设计规范.md` 为准，跨组件流程以 `docs/PRD.md` 为准，数据字段以 `docs/API与使用说明.md` 为准。
 
 | 组件 | 文件 | 用途 |
@@ -14,7 +14,7 @@
 | `UpdatesLedger` | [UpdatesLedger.md](./UpdatesLedger.md) | 更新日志行 |
 | `FocusMatrix` | [FocusMatrix.md](./FocusMatrix.md) | 四格能力矩阵 |
 | `InstallBlock` | [InstallBlock.md](./InstallBlock.md) | 项目页终端安装器 |
-| `ArchitectureTopology` | [ArchitectureTopology.md](./ArchitectureTopology.md) | 项目页架构拓扑 |
+| `StageInspector` | [StageInspector.md](./StageInspector.md) | 项目页正文检视台。当前只有 Void 使用 |
 | `InteractiveStagePlate` | [InteractiveStagePlate.md](./InteractiveStagePlate.md) | 截图舞台与视口切换 |
 | `CommandDock` | [CommandDock.md](./CommandDock.md) | 全站 `⌘K` 指令岛 |
 

@@ -4,6 +4,7 @@ import { getLang, initLang, type Dict } from './i18n'
 import { createNebula, type NebulaHandle } from './nebula'
 import { initIntro } from './orbit'
 import { initPoetic } from './poetic'
+import { initPortal, navigateWithPortal } from './portal'
 
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const MAC = /Mac|iPhone|iPad/.test(navigator.userAgent)
@@ -308,75 +309,39 @@ function initCopy(): void {
   })
 }
 
-function initTopology(): void {
-  const langDetail = (node: HTMLElement): string => {
-    const lang = getLang()
-    return (lang === 'zh' ? node.dataset.detailZh : node.dataset.detailEn) || node.dataset.detailZh || ''
-  }
-  document.querySelectorAll<HTMLElement>('[data-topology]').forEach((root) => {
-    const nodes = [...root.querySelectorAll<HTMLButtonElement>('[data-topo-node]')]
-    const paths = [...root.querySelectorAll<SVGPathElement>('[data-topo-path]')]
-    const motion = root.querySelector<SVGAnimateMotionElement>('[data-topo-motion]')
-    const detail = root.querySelector<HTMLElement>('[data-topo-detail]')
-    const svg = root.querySelector('svg')
-    const setActive = (id: string) => {
-      root.dataset.active = id
-      const node = nodes.find((item) => item.dataset.topoNode === id)
-      nodes.forEach((item) => {
-        if (item.dataset.topoNode === 'source') return
-        item.setAttribute('aria-pressed', item.dataset.topoNode === id ? 'true' : 'false')
-      })
-      paths.forEach((path) => path.classList.toggle('is-hot', path.dataset.topoPath === id))
-      const hot = paths.find((path) => path.dataset.topoPath === id)
-      if (motion && hot) motion.setAttribute('path', hot.getAttribute('d') || '')
-      if (detail && node) detail.textContent = langDetail(node)
-    }
-    const deriveTimers = new WeakMap<HTMLElement, number>()
-    const showDerive = () => {
-      const scan = root.querySelector<HTMLElement>('[data-topo-scan]')
-      if (!scan) return
-      scan.hidden = false
-      const previous = deriveTimers.get(root)
-      if (previous) window.clearTimeout(previous)
-      deriveTimers.set(
-        root,
-        window.setTimeout(() => {
-          scan.hidden = true
-        }, REDUCE ? 260 : 900),
-      )
-    }
-    nodes.forEach((node) => {
-      if (node.dataset.topoNode === 'source') return
-      const activate = () => setActive(node.dataset.topoNode || '0')
-      node.addEventListener('mouseenter', activate)
-      node.addEventListener('focus', activate)
-      node.addEventListener('click', () => {
-        activate()
-        showDerive()
-      })
-    })
-    document.addEventListener('jove-lang', () => setActive(root.dataset.active || '0'))
-    setActive(root.dataset.active || '0')
-    if (REDUCE) {
-      svg?.pauseAnimations()
-      return
-    }
-    const sync = (on: boolean) => {
-      if (!svg) return
-      if (on) svg.unpauseAnimations()
-      else svg.pauseAnimations()
-    }
-    const observer = new IntersectionObserver(
-      (entries) => sync(entries.some((entry) => entry.isIntersecting) && !document.hidden),
-      { threshold: 0.2 },
-    )
-    observer.observe(root)
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) sync(false)
-      else {
-        const bounds = root.getBoundingClientRect()
-        sync(bounds.bottom > 0 && bounds.top < window.innerHeight)
+function initInspector(): void {
+  document.querySelectorAll<HTMLElement>('[data-inspector]').forEach((root) => {
+    const nodes = [...root.querySelectorAll<HTMLButtonElement>('[data-stage-node]')]
+    const panes = [...root.querySelectorAll<HTMLElement>('[data-stage-pane]')]
+    let current = Number(root.dataset.active || '0')
+    let timer = 0
+    const show = (index: number) => {
+      if (index === current || index < 0 || index >= panes.length) return
+      window.clearTimeout(timer)
+      const apply = () => {
+        panes.forEach((pane, paneIndex) => {
+          pane.hidden = paneIndex !== index
+          pane.querySelector('.inspector-body')?.classList.remove('swap')
+        })
+        nodes.forEach((node, nodeIndex) => {
+          const on = nodeIndex === index
+          node.classList.toggle('active', on)
+          node.setAttribute('aria-pressed', on ? 'true' : 'false')
+        })
+        root.dataset.active = String(index)
+        current = index
       }
+      const body = panes[current]?.querySelector('.inspector-body')
+      if (REDUCE || !body) {
+        apply()
+        return
+      }
+      body.classList.add('swap')
+      timer = window.setTimeout(apply, 160)
+    }
+    nodes.forEach((node, index) => {
+      node.addEventListener('mouseenter', () => show(index))
+      node.addEventListener('click', () => show(index))
     })
   })
 }
@@ -436,7 +401,7 @@ function initCommand(): void {
       .map((entry, index) => {
         const blurb = lang === 'zh' ? entry.zh : entry.en
         return `<li role="option" id="cmd-opt-${index}" aria-selected="${index === active ? 'true' : 'false'}">
-          <a href="${escapeHtml(entry.href)}">${escapeHtml(entry.name)}<small>${escapeHtml(blurb)}</small></a>
+          <a href="${escapeHtml(entry.href)}" data-transition-title="${escapeHtml(entry.name).replace(/"/g, '&quot;')}">${escapeHtml(entry.name)}<small>${escapeHtml(blurb)}</small></a>
           <button type="button" data-copy data-copy-icon="true" data-state="idle" data-cmd-index="${index}" aria-label="${escapeHtml(copyLabel)}">
             ${solarisMini()}
           </button>
@@ -492,7 +457,7 @@ function initCommand(): void {
     } else if (event.key === 'Enter') {
       event.preventDefault()
       const entry = current[active]
-      if (entry) window.location.assign(entry.href)
+      if (entry) navigateWithPortal(entry.href, entry.name)
     } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'c' && input.selectionStart === input.selectionEnd) {
       const entry = current[active]
       if (!entry) return
@@ -674,14 +639,6 @@ function initMagnetic(): void {
   })
 }
 
-function supportsCrossDocumentViewTransition(): boolean {
-  try {
-    return typeof CSS !== 'undefined' && CSS.supports('@view-transition', 'navigation: auto')
-  } catch {
-    return false
-  }
-}
-
 function playScanline(): void {
   if (REDUCE) return
   const line = document.querySelector<HTMLElement>('[data-scanline]')
@@ -693,29 +650,9 @@ function playScanline(): void {
 }
 
 function initPageTransition(): void {
-  window.addEventListener('pageshow', (event) => {
-    if (!event.persisted) return
-    document.querySelector('[data-transition-veil]')?.classList.remove('active')
-    document.getElementById('main')?.classList.remove('leaving')
-  })
-  if (!introBusy()) playScanline()
-  const native = supportsCrossDocumentViewTransition()
-  document.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]')
-    if (!link || link.target === '_blank' || link.hasAttribute('download')) return
-    const url = new URL(link.href, window.location.href)
-    if (url.origin !== window.location.origin) return
-    if (url.pathname === window.location.pathname) return
-    playScanline()
-    if (REDUCE || native) return
-    event.preventDefault()
-    document.querySelector('[data-transition-veil]')?.classList.add('active')
-    document.getElementById('main')?.classList.add('leaving')
-    window.setTimeout(() => {
-      window.location.href = url.href
-    }, 220)
-  })
+  initPortal()
+  const skipIntro = document.documentElement.hasAttribute('data-skip-intro')
+  if (!document.documentElement.classList.contains('portal-arriving') && !introBusy() && !skipIntro) playScanline()
 }
 
 export function boot(): void {
@@ -735,7 +672,7 @@ export function boot(): void {
   initFilters()
   initInstall()
   initStage()
-  initTopology()
+  initInspector()
   initCopy()
   initCommand()
   initPageTransition()
