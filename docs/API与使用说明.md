@@ -1,6 +1,6 @@
 # API 与使用说明
 
-> 状态：初始化基线草案（2026-12-05），待开发工程师确认。
+> 状态：现行基线（2026-12-05，里程碑 1 归档回写）。
 > 归属：开发工程师。
 > 范围：本项目没有对外 HTTP API；本文中的 “API” 指页面数据契约、构建接入方式与使用说明。本文只写现行接口，不写迁移过程。
 
@@ -13,8 +13,6 @@
 | `pnpm typecheck` | 运行 TypeScript 类型检查，不产出文件 |
 | `pnpm build` | 先类型检查，再构建 `dist/` |
 | `pnpm preview` | 本地预览构建产物 |
-
-当前没有 `pnpm test` 或 E2E 命令。
 
 ## 2. 页面数据契约
 
@@ -45,7 +43,10 @@ interface L10n {
 | `hero` | Hero 图标、标题、简介、徽标与安装块 |
 | `nav` | 页内导航项 |
 | `sections` | 内容区块数组 |
+| `topology` | 可选架构图。未提供时，渲染器用来源徽标和 `features` 前三条生成默认图 |
 | `footer` | 可选页脚许可与仓库信息 |
+
+`hero.install.tabs` 可选。每一项包含 `id`、`label`、`command`、`copy`。有多项时安装器显示切换；没有 `tabs` 时展示原有 `blocks`。
 
 ### 2.3 `Section`
 
@@ -64,16 +65,35 @@ interface L10n {
 
 ### 2.4 安装块复制行为
 
-`hero.install.copy` 是复制按钮优先使用的纯命令文本；未提供时，浏览器端退回复制 `.install-body` 的可见文本。若页面展示内容包含装饰字符或注释，应提供 `copy`，确保用户复制到可直接执行的命令。
+复制文本按这个顺序取值：当前 Tab 的 `copy`、安装块的 `copy`、去掉提示符后的可见命令。页面上若有装饰字符或注释，应提供 `copy`，确保用户拿到可执行命令。
 
-复制按钮使用 `data-state="idle | loading | success"`。点击后先进入 `loading`，写入剪贴板成功后进入 `success`，约 1.8 秒回到 `idle`。失败时保留原命令文本可选中，并提示手动复制。指令岛里的复制按钮使用同一状态，不改变 `copy` 字段。
+复制按钮使用 `data-state="idle | loading | success | error"`。点击后先进入 `loading`（至少约 480 毫秒，文案「同步中 / Syncing…」），成功后进入 `success`（「已复制 ✓ / Copied ✓」），约 1.8 秒回到 `idle`。失败时进入 `error`（「请按 ⌘C / Press ⌘C」），安装命令会被选中。指令岛使用同一状态和同一组文案；它的复制文本来自构建期索引，优先取该项目第一个 Tab 的 `copy`，否则取安装块 `copy`，再否则退回仓库地址。
+
+### 2.5 首页扩展字段
+
+`HomeProject` 可选：
+
+| 字段 | 说明 |
+| --- | --- |
+| `tier` | `flagship`、`featured` 或 `compact`。不填时按分组摊平后的位置：前 2 个旗舰、其后 2 个重点、其余精密卡 |
+| `schematic` | `playground`、`ide-acp`、`desktop` 或 `devtools`。只有旗舰卡会画出对应线框 |
+
+`Stat` 可选 `sub` 与 `highlight`。`highlight: true` 时数字使用品牌琥珀色。
+
+`HomeData.phrases` 与 `HomeData.marquee` 仍保留在类型和数据中，当前页面不渲染。`heroPanel.items[].tone` 同样保留，不决定颜色。
+
+首页卡片的展示顺序由渲染器中的固定 slug 表决定，不是分组数组的原始顺序。未列入该表的新 slug 排在已排序卡片之后。现行顺序见 `docs/PRD.md`。
+
+### 2.6 指令岛索引
+
+`CommandEntry` 在构建期生成，字段为 `name`、`href`、`zh`、`en`、`tags`、`copy`。浏览器只对这份静态索引做匹配。新增项目页会自动进入索引，只要它已注册到 `projects` 数组。
 
 ## 3. 新增项目页
 
 1. 新建 `src/data/projects/<slug>.ts`，导出满足 `ProjectPage` 的 `page`。
 2. 在 `src/lib/pages.ts` 中导入并加入 `projects` 数组。
 3. 新建 `projects/<slug>/index.html`；复制任意现有项目入口即可，正文仍由构建插件注入。
-4. 在 `src/data/home.ts` 的 `projects.groups[].items` 中加入首页卡片。
+4. 在 `src/data/home.ts` 的 `projects.groups[].items` 中加入首页卡片。需要指定档位或线框时填写 `tier` 与 `schematic`。若要排进首页前部，同时把 slug 写入首页渲染器的固定顺序表，否则新卡会出现在已排序卡片之后。
 5. 图片放 `public/projects/<slug>/`，数据中用 `/projects/<slug>/<file>` 引用。
 6. 运行 `pnpm typecheck` 与 `pnpm build`。
 7. 若项目页数量、接入步骤或数据契约对外可见地变化，同次更新本文与 `CHANGELOG.md`。
@@ -91,6 +111,12 @@ interface L10n {
 - 每次打开或刷新首页，都在现有 Hero 星云里播放 Solaris Orbit 三幕入场：点火、过渡移交、Hero 落位。不使用全屏黑幕，也不记会话频控。
 - 落位后主文案按三拍播放：`微光入夜`、`字句生星。`、`因好奇而起，在开源中生长。`。英文对应 `A glimmer enters the night.`、`Stars are born of words.`、`Born of curiosity, growing in the open.`。切换语言会重播这一段。
 - `prefers-reduced-motion: reduce` 时跳过前两幕和逐字动画，星云光核与山脊直接就位，文案和指标数字直接显示终值。
+
+### 4.2 指令岛与首页筛选
+
+- `⌘K` / `Ctrl+K`、顶栏按钮和底部胶囊可打开指令岛。焦点不在输入控件中时，`/` 也可以打开。
+- `Enter` 进入当前项目页。输入框没有选区时，`⌘C` / `Ctrl+C` 复制该项目安装命令。`Esc` 或点击遮罩关闭，并把焦点还给打开前的位置。
+- 首页筛选的四个按钮只切换可见卡片和页眉说明，不写 URL，也不写入 `localStorage`。
 
 ## 5. 静态资源
 
@@ -112,4 +138,5 @@ interface L10n {
 - 新增或修改 `ProjectPage`、`Section`、`InstallBlock` 等数据契约。
 - 修改新增项目页步骤、页面注册方式、静态资源路径规则。
 - 修改 i18n 的语言集合、默认语言、存储键或切换行为。
+- 修改指令岛索引字段、打开方式，或首页筛选是否写入 URL。
 - 修改部署命令、构建入口或运行时脚本的使用方式。

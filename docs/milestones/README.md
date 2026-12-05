@@ -1,10 +1,11 @@
 # 里程碑索引
 
-> 当前进行中里程碑：`1-brand-redesign`（方案 D 设计定稿，设计系统文档已就绪，移交开发阶段）。
+> 当前进行中里程碑：无。
+> 最近归档：`1-brand-redesign`（2026-12-05）。现行口径在根目录 `docs/`，不在里程碑目录。
 
 | 序号 | 目录 | 主题 | 状态 | 分支 | 当前负责角色 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [1-brand-redesign](./1-brand-redesign/README.md) | 品牌站全面视觉升级（方案 D：Obsidian Atelier × Spatial Lab） | 进行中（设计定稿 → 待开发） | `feature_milestone_1`（待开发切出） | 开发工程师（设计师已交接） |
+| 1 | [1-brand-redesign](./1-brand-redesign/README.md) | 品牌站全面视觉升级（方案 D：Obsidian Atelier × Spatial Lab） | 已归档（2026-12-05） | `main` 与 `feature_milestone_1` 均在 `ce70422` | 无 |
 
 ## 使用规则
 

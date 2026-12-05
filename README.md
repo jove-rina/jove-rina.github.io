@@ -33,26 +33,25 @@ src/
   lib/sections.ts             区块渲染（features / steps / qa / stats / screenshots …）
   lib/icons.ts                构建期把 lucide 图标节点序列化成内联 SVG
   lib/i18n.ts                 运行时语言切换（zh / en）
-  lib/shell.ts                背景光场、导航、滚动显现、打字机、星云初始化
-  styles/                     tokens / layout / home / project / fx（Less）
+  lib/shell.ts                星云、三幕入场、导航、筛选、指令岛与转场
+  lib/orbit.ts                首页三幕式 Hero 入场
+  lib/brand.ts                Solaris Orbit 分层矢量
+  styles/                     tokens / layout / home / project / fx / orbit（Less）
   entries/                    浏览器入口（引入样式 + boot）
 public/                       CNAME、图片等原样复制到 dist 的静态资源
 ```
 
-视觉层在 `src/styles/fx.less`：噪点、网格、滚动进度条、区块编号、卡片聚光、
-项目页光晕与截图缩放。背景是 `motion` 驱动的光场（`src/lib/shell.ts`）：
-三团缓慢漂移的极光光晕 + 旋转光带 + 滚动视差 + 指针光斑，全部只动 transform/opacity；
-数字滚动、面板行入场、按钮磁吸也走 Motion。`prefers-reduced-motion` 下背景静止、
-进度条与动效不初始化。
+视觉是黑曜石底加暖琥珀，品牌标为 Solaris Orbit。动效包括首页三幕入场、跨页转场、
+1px 光边和按钮磁吸；`prefers-reduced-motion` 下停掉持续动画，星云只画一帧。
+底部 `⌘K` 指令岛在浏览器里检索现有项目。
 
-项目页安装框带复制按钮（复制的是 `install.copy` 里的纯命令，不是页面上的装饰文本），
+项目页安装框带复制按钮（优先复制 `install.copy` 或当前 Tab 的纯命令，不是装饰文本），
 页尾有上一个/下一个项目导航。
 
 ## Hero 背景（WebGL 星云）
 
-首屏是实时 WebGL 渲染的星云：域扭曲 fbm 生成紫/品红云带，中心橙色裂隙、右侧青色星团，
-上方星场、底部两层山脊剪影；指针移动带来轻微视差，滚动时星云缓慢上移。整个背景没有
-视频、图片或 three.js 依赖，只有一段 GLSL。
+首屏是实时 WebGL 渲染的黑曜暖琥珀星云：域扭曲 fbm 云带、银白星场和山脊剪影；
+指针移动带来轻微视差。整个背景没有视频、图片或 three.js 依赖，只有一段 GLSL。
 
 - 着色器：`src/lib/nebula-shader.ts`（GLSL ES 1.0，单文件）
 - 渲染器：`src/lib/nebula.ts` — 全屏三角形；内部渲染分辨率为 CSS 尺寸 ×0.5（移动端 ×0.42，

@@ -150,11 +150,13 @@
   - `.nav-orbit` 执行 `transform: rotate(220deg)`（`980ms --ease-impact`）。
   - `.nav-core` 执行 `transform: scale(1.2)` + `drop-shadow(0 0 6px rgba(232, 168, 85, 0.85))`（`480ms --ease-logo-spring`）。
 
-### 5.2 按钮内联状态机（`data-state="idle | loading | success"`）
-适用场景：复制命令、异步触发操作，内置 `20×20px` 迷你 `Solaris Orbit`（外环光束同样使用 `<path d="M16 3.5 A12.5 12.5 0 1 1 15.999 3.5">`）：
+### 5.2 按钮内联状态机（`data-state="idle | loading | success | error"`）
+适用场景：复制命令。按钮内使用迷你 `Solaris Orbit`。复制文本优先取当前 Tab 的 `copy`，否则取安装块 `copy`，再否则取去掉提示符后的可见命令。
 - **`idle`**：边框 `--border-strong`，琥珀光束 `opacity: 0`，核心 `#E8A855`。
-- **`loading`**：边框亮起 `--border-amber`，底色 `#1C160D`，文字 `#E8A855`；迷你内轨与迷你光束以 `1.8s --ease-slingshot infinite` 逆向变速旋转。
-- **`success`**：边框切至 `--border-teal`，底色 `#132422`，文字与核心切至 `--signal-teal`（`#5EEAD4`），并触发单次青钛微冲击波（`radarPing 850ms --ease-impact 1 forwards`）。
+- **`loading`**：边框亮起 `--border-amber`，文字 `#E8A855`，文案「同步中 / Syncing…」；至少停留约 `480ms`。迷你内轨与光束循环旋转。
+- **`success`**：边框切至 `--border-teal`，底色 `#132422`，文字与核心切至 `--signal-teal`（`#5EEAD4`），文案「已复制 ✓ / Copied ✓」，`1800ms` 后回到 `idle`。
+- **`error`**：文案「请按 ⌘C / Press ⌘C」。安装命令被选中；状态保持到下一次点击。
+- 成功和失败都向 `aria-live="polite"` 播报。
 
 ---
 
@@ -162,5 +164,5 @@
 
 - 开启 `prefers-reduced-motion: reduce` 后：
   1. 首页直接挂载 `.act-hero` 呈现静态首屏（星云光核直接位于 `(64%, 36%)`，山脊就位，数字直接显示终值），跳过 `ACT I` / `ACT II`。
-  2. 所有循环加载动画停止，保留完整 `Solaris Orbit` 静态矢量图形 + 文案状态提示（`SYNCING...` / `ORBIT LOCKED ✓`）。
-  3. 按钮 `idle → loading → success` 颜色与文字状态切换 100% 正常工作。
+  2. 循环加载动画停止，保留 `Solaris Orbit` 静态矢量。舞台文案是「同步中 / SYNCING...」。复制按钮文案是「复制 / Copy」「同步中 / Syncing…」「已复制 ✓ / Copied ✓」「请按 ⌘C / Press ⌘C」。
+  3. 按钮 `idle`、`loading`、`success`、`error` 的颜色与文字状态切换仍然可用。

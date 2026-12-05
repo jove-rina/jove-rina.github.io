@@ -1,6 +1,6 @@
 # 设计系统总览与 Design Tokens（方案 D 定稿 · 开发交接版）
 
-> 状态：方案 D 定稿规范（2026-12-05），供开发工程师直接落地
+> 状态：与根目录基线及当前实现同一套最终口径（2026-12-05）
 > 归属角色：设计师
 > 所属里程碑：`1-brand-redesign`（Obsidian Atelier × Spatial Lab）
 > 视觉参考：`../assets-d/01-brand-system.svg`、`02-home-desktop.svg`、`03-project-detail-desktop.svg`、`04-home-mobile.svg`
@@ -9,14 +9,14 @@
 
 ## 1. 体系定位与文件映射
 
-本文档定义 Jove Rina 品牌站 **方案 D（黑曜交互工坊）** 的唯一视觉与 Token 口径。里程碑实现期间以本目录为开发依据；验收归档后，本目录将回写覆盖根目录 `docs/设计规范.md` 及 `docs/frameworks/`、`docs/components/`、`docs/pages/`。
+本文与根目录 `docs/设计规范.md`、`docs/components/`、`docs/pages/`、`docs/frameworks/` 描述同一套最终视觉口径，并与 `src/styles/tokens.less` 一致。
 
 | 文档 | 内容范围 | 对应代码落点（参考） |
 | --- | --- | --- |
 | `00-设计系统总览与Tokens.md`（本文） | 色彩、对比度、字体、字阶、空间、圆角、边框、阴影、品牌标 SVG | `src/styles/tokens.less`、`index.html` |
 | `01-框架与动效规范.md` | 站点壳层、断点栅格、语言框架、WebGL 星云调色、Motion 动效与降级 | `src/styles/layout.less`、`src/styles/fx.less`、星云与动效脚本 |
 | `02-核心组件工程规范.md` | 10 个核心组件尺寸、状态机、键盘无障碍与数据字段映射 | 组件渲染模板与样式模块 |
-| `03-页面布局与开发映射规范.md` | 首页与项目详情页逐区块蓝图、数据兼容性、性能与验收自检表 | `src/styles/home.less`、`src/styles/project.less`、`src/data/*` |
+| `03-页面布局与开发映射规范.md` | 首页与项目详情页逐区块蓝图、数据兼容性、实现核对清单 | `src/styles/home.less`、`src/styles/project.less`、`src/data/*` |
 | `04-动效与转场工程规范.md` | 首屏电影级入场、MPA 空间转场、1px 光学光边、微交互与降级 | 全局转场、光边追踪与组件状态脚本 |
 | `05-Logo与加载态动效规范.md` | `Solaris Orbit` 曲率冲击启动、引力弹弓加载、3D 陀螺仪、内联按钮 | Logo 分层 SVG 与加载状态机 |
 

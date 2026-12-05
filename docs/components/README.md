@@ -1,29 +1,21 @@
 # 组件设计文档索引
 
 > 归属：设计师。
-> 规则：一个组件一个文件；组件视觉、状态、布局与无障碍要求写在这里。色值字号以 `docs/设计规范.md` 为准，跨组件流程以 PRD 为准，数据属性以 `docs/API与使用说明.md` 为准。
+> 状态：现行基线（2026-12-05，里程碑 1 归档回写）。
+> 规则：一个组件一个文件。色值字号以 `docs/设计规范.md` 为准，跨组件流程以 `docs/PRD.md` 为准，数据字段以 `docs/API与使用说明.md` 为准。
 
-## 当前状态
-
-组件设计文档体系已初始化，但尚未形成正式单组件基线。现阶段不得把本索引当作组件设计结论。
-
-## 建议优先补录的组件
-
-| 组件 | 原因 | 状态 |
+| 组件 | 文件 | 用途 |
 | --- | --- | --- |
-| `TopNav` | 全站导航、语言切换与吸顶行为 | 待设计师补录 |
-| `Footer` | 全站出口、仓库与许可信息 | 待设计师补录 |
-| `InstallBlock` | 项目页关键转化组件，含复制状态 | 待设计师补录 |
-| `ProjectCard` | 首页项目导航核心组件 | 待设计师补录 |
-| `HeroPanel` | 当前首页发布面板；v2 是否保留待确认 | 待设计师补录 |
-| `ScreenshotPlate` | 项目截图与图注展示 | 待设计师补录 |
+| `TopNav` | [TopNav.md](./TopNav.md) | 吸顶顶栏、锚点或面包屑、语言与快捷入口 |
+| `Button` | [Button.md](./Button.md) | 主次按钮 |
+| `HeroLiveLedger` | [HeroLiveLedger.md](./HeroLiveLedger.md) | 首页右侧实时台账 |
+| `MetricStrip` | [MetricStrip.md](./MetricStrip.md) | 首屏四格指标 |
+| `ProjectBentoCard` | [ProjectBentoCard.md](./ProjectBentoCard.md) | 首页三档项目卡 |
+| `UpdatesLedger` | [UpdatesLedger.md](./UpdatesLedger.md) | 更新日志行 |
+| `FocusMatrix` | [FocusMatrix.md](./FocusMatrix.md) | 四格能力矩阵 |
+| `InstallBlock` | [InstallBlock.md](./InstallBlock.md) | 项目页终端安装器 |
+| `ArchitectureTopology` | [ArchitectureTopology.md](./ArchitectureTopology.md) | 项目页架构拓扑 |
+| `InteractiveStagePlate` | [InteractiveStagePlate.md](./InteractiveStagePlate.md) | 截图舞台与视口切换 |
+| `CommandDock` | [CommandDock.md](./CommandDock.md) | 全站 `⌘K` 指令岛 |
 
-## 单组件文档建议结构
-
-1. 使用场景与优先级。
-2. 结构与内容规则。
-3. 尺寸、间距、色彩 token 引用。
-4. 默认 / 悬停 / 聚焦 / 禁用 / 错误 / 加载等状态。
-5. 响应式行为。
-6. 无障碍要求。
-7. 与 PRD、API 或其他组件的边界。
+单组件文档包含使用场景、结构、状态、响应式、无障碍，以及和 PRD / API 的边界。

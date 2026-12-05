@@ -1,8 +1,21 @@
-# 里程碑 1：品牌站全面视觉升级（方案 D 已定稿 · 待开发落地）
+# 里程碑 1：品牌站全面视觉升级（方案 D）
 
-> 状态：设计已定稿（方案 D：Obsidian Atelier × Spatial Lab），设计系统与开发交接文档已就绪
-> 立项日期：2026-12-05
-> 目标分支：`feature_milestone_1`（开发工程师自 `main` 切出）
+> 状态：**已归档**（2026-12-05 立项，2026-12-05 归档，日期按 Asia/Shanghai）
+> 目标分支：`feature_milestone_1`。实现提交 `ce70422` 已在 `main` 与 `feature_milestone_1`。
+
+## 归档结论（2026-12-05）
+
+仓库所有者指示归档。方案 D 已落地，现行基线已回写根目录文档。本目录此后只作历史记录。
+
+- 视觉与页面口径回写到 `docs/设计规范.md`、`docs/components/`、`docs/pages/`、`docs/frameworks/`。
+- 产品信息架构回写到 `docs/PRD.md`。首页筛选、三幕入场、复制状态机和指令岛已写入现行需求。
+- 架构与数据契约回写到 `docs/架构设计.md`、`docs/API与使用说明.md`。根目录 `README.md` 与 `CHANGELOG.md` 已同步。
+- 开发任务记录 `pnpm typecheck` 与 `pnpm build` 已通过。本项目不设测试角色。
+- `design-system/` 与根目录基线描述同一套最终行为：复制状态为 `idle / loading / success / error`，首页有四个筛选，项目卡按固定 slug 顺序排列，`phrases`、`marquee` 和 `tone` 保留在数据中但不参与渲染。
+
+以下正文保留立项与交接时的记录。
+
+## 原阶段说明（历史记录）
 
 ## 1. 最终定稿方向：方案 D（Obsidian Atelier × Spatial Lab）
 
@@ -18,19 +31,20 @@
 | 阶段 | 负责角色 | 产出文档 / 资产 | 状态 |
 | --- | --- | --- | --- |
 | 1. 方案探索与定稿 | 设计师 | 方案 A/B/C/D 视觉提案与 16 张 SVG 设计稿 | 已完成（方案 D 定稿） |
-| 2. 开发级设计系统规范 | 设计师 | `design-system/00`–`03` 详细工程交接文档 | 已完成 |
-| 3. 需求口径同步（按需） | 产品经理 | 如有文案或区块增删调整，更新里程碑 `PRD.md` | 待确认 |
-| 4. 工程拆分与实现 | 开发工程师 | 切出 `feature_milestone_1`、`开发任务.md`、代码实现、`架构设计.md` / `CHANGELOG.md` | 待开始（当前移交） |
-| 5. 验收与回归 | 测试工程师 | 里程碑 `测试用例.md`、`功能验收.md`、`issues/` | 待开始 |
-| 6. 归档与基线回写 | 各角色负责人 | 回写根目录 `docs/设计规范.md`、`docs/components/`、`docs/pages/`、`docs/frameworks/` | 待开始 |
+| 2. 开发级设计系统规范 | 设计师 | `design-system/00`–`05` 详细工程交接文档 | 已完成 |
+| 3. 需求口径同步（按需） | 产品经理 | 如有文案或区块增删调整，更新里程碑 `PRD.md` | 未单独立项；现行口径在归档时写入根目录 `docs/PRD.md` |
+| 4. 工程拆分与实现 | 开发工程师 | `feature_milestone_1`、`开发任务.md`、代码实现 | 已完成（`ce70422`） |
+| 5. 归档与基线回写 | 仓库所有者指示，回写根目录基线 | 根目录设计、产品、架构、API 与 README | 已完成（2026-12-05） |
 
-## 3. 开发工程师必读设计资产（方案 D 唯一现行口径）
+## 3. 设计资产
+
+下面的设计系统与根目录基线是同一套最终口径。方案 A/B/C 只保留比选过程，不作为现行规则。
 
 ### 面向开发的详细设计系统文档（`design-system/`）
 1. [00-设计系统总览与Tokens.md](./design-system/00-设计系统总览与Tokens.md) — CSS Tokens 全表、WCAG 对比度审计、字体加载与字阶矩阵、空间圆角、`Solaris Orbit` 精确 SVG 代码。
 2. [01-框架与动效规范.md](./design-system/01-框架与动效规范.md) — 断点栅格、吸顶导航与分段语言框架、WebGL 星云着色器重调色 RGB 参数与降级策略。
 3. [02-核心组件工程规范.md](./design-system/02-核心组件工程规范.md) — 10 个核心组件（含 `InstallBlock`、`ArchitectureTopology`、`InteractiveStagePlate`、`CommandDock` 等）精确像素尺寸、状态机与 ARIA 无障碍要求。
-4. [03-页面布局与开发映射规范.md](./design-system/03-页面布局与开发映射规范.md) — 首页与项目详情页逐区块蓝图、与现有 `src/data/` 向后兼容扩展字段、10 条工程验收自检清单。
+4. [03-页面布局与开发映射规范.md](./design-system/03-页面布局与开发映射规范.md) — 首页与项目详情页逐区块蓝图、与现有 `src/data/` 向后兼容扩展字段、10 条实现核对项。
 5. [04-动效与转场工程规范.md](./design-system/04-动效与转场工程规范.md) — 电影级首屏入场编排、MPA 跨页空间转场（`@view-transition` + JS 兜底）、1px 光学金属光边、磁吸按钮、拓扑脉冲、视口形变与无障碍降级全表。
 6. [05-Logo与加载态动效规范.md](./design-system/05-Logo与加载态动效规范.md) — `Solaris Orbit` 三幕式 Hero 星云融合入场（入场 → 过渡移交 → Hero 落位）、引力弹弓主加载态、双轴 3D 陀螺仪 AI 思考态与按钮内联状态机。
 
@@ -53,6 +67,6 @@
 
 - [x] 仓库所有者确认方案 D 定稿。
 - [x] 设计师产出开发级设计系统文档与完整 SVG 设计稿。
-- [ ] 开发工程师在 `feature_milestone_1` 完成实现并通过 `pnpm typecheck` 与 `pnpm build`。
-- [ ] 测试工程师完成视觉一致性、WCAG 对比度、双语切换、动效降级与 WebGL 降级验收，无阻塞/重要级未关闭缺陷。
-- [ ] 设计师将 `design-system/` 定稿内容回写至根目录 `docs/设计规范.md` 及 `docs/components/`、`docs/pages/`、`docs/frameworks/`。
+- [x] 开发工程师完成实现。`开发任务.md` 记录 `pnpm typecheck` 与 `pnpm build` 已通过，提交 `ce70422` 已在 `main`。
+- [x] 仓库所有者于 2026-12-05 指示归档。本项目不设测试角色。
+- [x] 现行基线已回写根目录 `docs/设计规范.md`、`docs/components/`、`docs/pages/`、`docs/frameworks/`，并同步产品、架构与 API。
