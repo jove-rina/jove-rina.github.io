@@ -1,7 +1,7 @@
 # 里程碑 2：页面转场、详情页与 LOGO 动画
 
 > 状态：**已归档**（2026-12-05 立项，2026-12-06 归档，日期按 Asia/Shanghai）
-> 目标分支：`feature_milestone_2`，自 `main` 的 `df5947f` 切出。实现仍在工作区，尚未提交，也尚未推送。
+> 目标分支：`feature_milestone_2`，自 `main` 的 `df5947f` 切出。实现提交 `5c9f5e2` 已在 `main` 与 `feature_milestone_2`。
 
 ## 归档结论（2026-12-06）
 

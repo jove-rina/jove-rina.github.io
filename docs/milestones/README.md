@@ -5,7 +5,7 @@
 
 | 序号 | 目录 | 主题 | 状态 | 分支 | 当前负责角色 |
 | --- | --- | --- | --- | --- | --- |
-| 2 | [2-transition-detail-logo](./2-transition-detail-logo/README.md) | 页面转场、详情页与 LOGO 动画 | 已归档（2026-12-06） | `feature_milestone_2`（自 `main` `df5947f` 切出。实现仍在工作区，尚未提交，也尚未推送） | 无 |
+| 2 | [2-transition-detail-logo](./2-transition-detail-logo/README.md) | 页面转场、详情页与 LOGO 动画 | 已归档（2026-12-06） | 实现提交 `5c9f5e2` 已合入 `main` 与 `feature_milestone_2` | 无 |
 | 1 | [1-brand-redesign](./1-brand-redesign/README.md) | 品牌站全面视觉升级（方案 D：Obsidian Atelier × Spatial Lab） | 已归档（2026-12-05） | `main` 与 `feature_milestone_1` 均在 `ce70422` | 无 |
 
 ## 使用规则
