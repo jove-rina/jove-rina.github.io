@@ -23,9 +23,12 @@
   <rect x="0" y="0" width="390" height="56" fill="#09090B" fill-opacity="0.92"/>
   <line x1="0" y1="56" x2="390" y2="56" stroke="#1E1E24"/>
   <g transform="translate(20, 14)">
-    <polygon points="13,1 25,13 13,25 1,13" fill="none" stroke="#F4F4F6" stroke-width="1.6"/>
-    <path d="M 13 5 L 19.5 11.5 L 13 18 L 9 14" fill="none" stroke="#F4F4F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="13" cy="11.5" r="2" fill="#E8A855"/>
+    <g transform="translate(13,13) scale(0.75) translate(-16,-16)">
+      <circle cx="16" cy="16" r="12.5" fill="none" stroke="#F4F4F6" stroke-width="1.8"/>
+      <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" fill="none" stroke="#F4F4F6" stroke-width="1.75" stroke-linecap="round"/>
+      <circle cx="9.6" cy="11.2" r="1.7" fill="#E8A855"/>
+      <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+    </g>
     <text class="sans" x="34" y="18" fill="#F4F4F6" font-size="15" font-weight="600">Jove Rina</text>
   </g>
   <g transform="translate(284, 13)">
@@ -41,11 +44,10 @@
     <circle cx="14" cy="13" r="3" fill="#E8A855"/>
     <text class="mono" x="25" y="17" fill="#E8A855" font-size="9.5" letter-spacing="1.2">OPEN SOURCE ATELIER</text>
 
-    <text class="sans" x="0" y="80" fill="#F4F4F6" font-size="42" font-weight="600" letter-spacing="-1.4">Tools crafted</text>
-    <text class="serif" x="0" y="128" fill="#E8A855" font-size="48" font-style="italic">to disappear.</text>
+    <text class="sans" x="0" y="80" fill="#F4F4F6" font-size="40" font-weight="600" letter-spacing="-1.2">微光入夜</text>
+    <text class="sans" x="0" y="128" fill="#E8A855" font-size="40" font-weight="600" letter-spacing="-1">字句生星。</text>
 
-    <text class="sans" x="0" y="164" fill="#A1A1AA" font-size="14.5">面向 AI Agent 与现代开发者的精密开源</text>
-    <text class="sans" x="0" y="186" fill="#A1A1AA" font-size="14.5">工具——开箱即用，持续交付。</text>
+    <text class="sans" x="0" y="164" fill="#A1A1AA" font-size="14.5">因好奇而起，在开源中生长。</text>
 
     <rect x="0" y="214" width="350" height="48" rx="24" fill="url(#amberBtn)"/>
     <text class="sans" x="175" y="243" text-anchor="middle" fill="#09090B" font-size="14" font-weight="600">Explore Projects →</text>

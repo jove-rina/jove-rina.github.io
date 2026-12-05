@@ -1,6 +1,6 @@
 # Jove Rina 品牌站融合定稿候选方案 D — Obsidian Atelier × Spatial Lab（黑曜交互工坊）
 
-> 文档状态：融合方案 D（v1.0，2026-12-05）
+> 文档状态：归档参考（2026-12-05）。方案 D 的布局方向后来落地，但品牌标改为 Solaris Orbit，首页主文案改为「微光入夜 / 字句生星。」。本文里的 JR Prism 与 “Tools crafted / to disappear.” 不是现行规则。
 > 归属角色：设计师
 > 所属里程碑：`1-brand-redesign`
 > 融合策略：**首页架构取方案 A（Obsidian Atelier）+ 项目详情页交互架构取方案 C v2.0（Spatial Lab）+ 全站色彩、字体、圆角与品牌标志 100% 统一方案 A 黑曜暖琥珀体系**。
@@ -22,7 +22,7 @@
 
 ## 2. 统一设计系统（100% 方案 A 色系 × 融合组件库）
 
-![方案 D 融合设计系统与组件规范](./assets-d/01-brand-system.svg)
+![方案 D 融合设计系统与组件规范](../../design/brand/01-brand-system.svg)
 
 ### 2.1 全站唯一色彩 Tokens（WCAG AA/AAA 审计）
 
@@ -53,7 +53,7 @@
 
 ### 3.1 首页桌面端（1440px）— 方案 A 骨架 + ⌘K 指令入口
 
-![方案 D 首页桌面端设计稿](./assets-d/02-home-desktop.svg)
+![方案 D 首页桌面端设计稿](../../design/pages/02-home-desktop.svg)
 
 - **TopNav**：`JR Prism` 徽标 + `Jove Rina` + 4 项锚点导航 + 右侧 `⌘K` 快捷检索胶囊与 `中 | EN` 分段开关。
 - **Hero**：重调色黑曜琥珀 WebGL 星云 + 左侧雕塑感大标题（`Tools crafted` / *`to disappear.`*）+ 暖琥珀主按钮 + 右侧 `Atelier Live Ledger` 实时台账 + 底部 4 格发丝线指标带。
@@ -62,7 +62,7 @@
 
 ### 3.2 项目详情页桌面端（1440px）— 方案 C 空间实验室 × 黑曜琥珀色系
 
-![方案 D 项目详情页桌面端设计稿](./assets-d/03-project-detail-desktop.svg)
+![方案 D 项目详情页桌面端设计稿](../../design/pages/03-project-detail-desktop.svg)
 
 - **Spatial Atelier Hero**：
   - 左侧：面包屑眉标 + 标题 + 摘要 + **支持 `pnpm | npm | bun` 切换动效的拟真终端安装器**（激活态为暖琥珀微边，复制成功反馈为青钛 `Copied ✓`）。
@@ -72,7 +72,7 @@
 
 ### 3.3 首页移动端（390px）
 
-![方案 D 首页移动端设计稿](./assets-d/04-home-mobile.svg)
+![方案 D 首页移动端设计稿](../../design/pages/04-home-mobile.svg)
 
 - 390px 视口下完整保留方案 A 的清晰阅读节律（顶栏 + 雕塑感标题 + 全宽暖琥珀 CTA + 紧凑 Live Ledger + 2×2 指标格 + 单列旗舰卡），并在底部增加拇指一键可达的黑曜琥珀 `⌘K` 指令胶囊。
 

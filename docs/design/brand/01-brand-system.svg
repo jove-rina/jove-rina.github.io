@@ -34,9 +34,9 @@
   </g>
   <line x1="64" y1="124" x2="1376" y2="124" stroke="#222228"/>
 
-  <!-- 01 / BRAND MARK (JR PRISM) -->
+  <!-- 01 / BRAND MARK (SOLARIS ORBIT) -->
   <g transform="translate(64, 154)">
-    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.6">01 / BRAND MARK — JR PRISM (UNIFIED)</text>
+    <text class="mono" x="0" y="12" fill="#71717A" font-size="11" letter-spacing="1.6">01 / BRAND MARK — SOLARIS ORBIT</text>
     <rect x="0" y="28" width="410" height="296" rx="14" fill="#111114" stroke="#222228"/>
     <line x1="24" y1="28" x2="386" y2="28" stroke="url(#amberRim)" stroke-width="1"/>
 
@@ -47,19 +47,24 @@
     </g>
 
     <g transform="translate(141, 88)">
-      <polygon points="64,4 124,64 64,124 4,64" fill="none" stroke="#F4F4F6" stroke-width="3.2" stroke-linejoin="round"/>
-      <path d="M 64 22 L 96 54 L 64 86 L 44 66" fill="none" stroke="#F4F4F6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 64 86 L 90 106" fill="none" stroke="#E8A855" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="64" cy="54" r="7" fill="#E8A855"/>
+      <g transform="translate(64,64) scale(3.75) translate(-16,-16)">
+        <circle cx="16" cy="16" r="12.5" fill="none" stroke="#F4F4F6" stroke-width="0.85"/>
+        <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" fill="none" stroke="#F4F4F6" stroke-width="0.82" stroke-linecap="round"/>
+        <circle cx="9.6" cy="11.2" r="1.7" fill="#E8A855"/>
+        <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+      </g>
     </g>
 
     <text class="mono" x="20" y="302" fill="#A1A1AA" font-size="10.5">32×32 BASE GRID · FAVICON + NAV + FOOTER</text>
 
     <rect x="0" y="340" width="410" height="72" rx="12" fill="#111114" stroke="#222228"/>
     <g transform="translate(22, 362)">
-      <polygon points="14,1 27,14 14,27 1,14" fill="none" stroke="#F4F4F6" stroke-width="1.8"/>
-      <path d="M 14 5.5 L 21 12.5 L 14 19.5 L 9.5 15" fill="none" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="14" cy="12.5" r="2.2" fill="#E8A855"/>
+      <g transform="translate(14,14) scale(0.8125) translate(-16,-16)">
+        <circle cx="16" cy="16" r="12.5" fill="none" stroke="#F4F4F6" stroke-width="1.8"/>
+        <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" fill="none" stroke="#F4F4F6" stroke-width="1.75" stroke-linecap="round"/>
+        <circle cx="9.6" cy="11.2" r="1.7" fill="#E8A855"/>
+        <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+      </g>
       <text class="sans" x="40" y="19" fill="#F4F4F6" font-size="16" font-weight="600">Jove Rina</text>
       <text class="mono" x="364" y="18" text-anchor="end" fill="#E8A855" font-size="10.5">ATELIER · LAB</text>
     </g>

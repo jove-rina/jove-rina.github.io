@@ -6,7 +6,7 @@
 
 外框 `--radius-lg`、`--bg-elevated`、发丝线。顶栏高 `42px`：左侧是 Tab 或单一标签，右侧是复制按钮。命令区背景 `--bg-well`，等宽字。提示符 `$` 为琥珀，命令为 `--text-primary`，注释为 `--text-muted`。
 
-选中 Tab 使用琥珀胶囊。滑块动效见 `docs/frameworks/动效框架.md`。
+选中 Tab 使用琥珀胶囊。滑块动效见 `docs/demos/site-motion/`。
 
 ## 复制状态
 

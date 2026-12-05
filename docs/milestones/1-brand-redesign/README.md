@@ -5,13 +5,13 @@
 
 ## 归档结论（2026-12-05）
 
-仓库所有者指示归档。方案 D 已落地，现行基线已回写根目录文档。本目录此后只作历史记录。
+仓库所有者指示归档。本目录只作参考，不是现行契约。要执行的规则以根目录基线为准。
 
 - 视觉与页面口径回写到 `docs/设计规范.md`、`docs/components/`、`docs/pages/`、`docs/frameworks/`。
 - 产品信息架构回写到 `docs/PRD.md`。首页筛选、三幕入场、复制状态机和指令岛已写入现行需求。
 - 架构与数据契约回写到 `docs/架构设计.md`、`docs/API与使用说明.md`。根目录 `README.md` 与 `CHANGELOG.md` 已同步。
 - 开发任务记录 `pnpm typecheck` 与 `pnpm build` 已通过。本项目不设测试角色。
-- `design-system/` 与根目录基线描述同一套最终行为：复制状态为 `idle / loading / success / error`，首页有四个筛选，项目卡按固定 slug 顺序排列，`phrases`、`marquee` 和 `tone` 保留在数据中但不参与渲染。
+- `design-system/` 是当时的交接稿，只作参考。现行行为以根目录基线为准。
 
 以下正文保留立项与交接时的记录。
 
@@ -38,9 +38,9 @@
 
 ## 3. 设计资产
 
-下面的设计系统与根目录基线是同一套最终口径。方案 A/B/C 只保留比选过程，不作为现行规则。
+下面的设计系统是归档参考，不是现行契约。方案 A/B/C 只保留比选过程。
 
-### 面向开发的详细设计系统文档（`design-system/`）
+### 当时的交接文档（归档参考，`design-system/`）
 1. [00-设计系统总览与Tokens.md](./design-system/00-设计系统总览与Tokens.md) — CSS Tokens 全表、WCAG 对比度审计、字体加载与字阶矩阵、空间圆角、`Solaris Orbit` 精确 SVG 代码。
 2. [01-框架与动效规范.md](./design-system/01-框架与动效规范.md) — 断点栅格、吸顶导航与分段语言框架、WebGL 星云着色器重调色 RGB 参数与降级策略。
 3. [02-核心组件工程规范.md](./design-system/02-核心组件工程规范.md) — 10 个核心组件（含 `InstallBlock`、`ArchitectureTopology`、`InteractiveStagePlate`、`CommandDock` 等）精确像素尺寸、状态机与 ARIA 无障碍要求。
@@ -48,20 +48,23 @@
 5. [04-动效与转场工程规范.md](./design-system/04-动效与转场工程规范.md) — 电影级首屏入场编排、MPA 跨页空间转场（`@view-transition` + JS 兜底）、1px 光学金属光边、磁吸按钮、拓扑脉冲、视口形变与无障碍降级全表。
 6. [05-Logo与加载态动效规范.md](./design-system/05-Logo与加载态动效规范.md) — `Solaris Orbit` 三幕式 Hero 星云融合入场（入场 → 过渡移交 → Hero 落位）、引力弹弓主加载态、双轴 3D 陀螺仪 AI 思考态与按钮内联状态机。
 
-### 方案 D 视觉设计稿与交互原型（`assets-d/`）
-- [assets-d/motion-demo.html](./assets-d/motion-demo.html)（**全站动效与转场基准原型**，直接在浏览器打开参照体感）
-- [assets-d/banner-ignition-demo.html](./assets-d/banner-ignition-demo.html)（**Solaris Orbit 三幕式 Hero 星云融合入场与修复后加载态原型**）
-- [assets-d/logo-motion-demo.html](./assets-d/logo-motion-demo.html)（**Solaris Orbit 加载态组件独立原型**）
-- [设计方案-D-黑曜交互工坊.md](./设计方案-D-黑曜交互工坊.md)（方案摘要）
-- [assets-d/01-brand-system.svg](./assets-d/01-brand-system.svg)（品牌与组件总览 1440×980）
-- [assets-d/02-home-desktop.svg](./assets-d/02-home-desktop.svg)（首页桌面端 1440×2400）
-- [assets-d/03-project-detail-desktop.svg](./assets-d/03-project-detail-desktop.svg)（项目详情页 1440×1780）
-- [assets-d/04-home-mobile.svg](./assets-d/04-home-mobile.svg)（首页移动端 390×1540）
+### 现行设计稿（`docs/design/`、`docs/demos/`）
+
+最终画面在基线目录，不在本里程碑里另存一份：
+
+- [品牌与组件总览](../../design/brand/01-brand-system.svg)
+- [首页桌面端](../../design/pages/02-home-desktop.svg)
+- [项目页桌面端](../../design/pages/03-project-detail-desktop.svg)
+- [首页移动端](../../design/pages/04-home-mobile.svg)
+- [全站动效原型](../../demos/site-motion/motion-demo.html)
+- [三幕入场原型](../../demos/hero-intro/banner-ignition-demo.html)
+- [加载态原型](../../demos/logo-motion/logo-motion-demo.html)
 
 ### 历史比选存档（仅供参考，不作开发依据）
 - 方案 A：[设计方案.md](./设计方案.md)（`assets/`）
 - 方案 B：[设计方案-B-瑞士白昼印务.md](./设计方案-B-瑞士白昼印务.md)（`assets-b/`）
 - 方案 C v2.0：[设计方案-C-以太神经空间.md](./设计方案-C-以太神经空间.md)（`assets-c/`）
+- Logo 候选对比：[assets-d/logo-candidates-demo.html](./assets-d/logo-candidates-demo.html)
 
 ## 4. 归档条件
 

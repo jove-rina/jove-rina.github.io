@@ -1,15 +1,15 @@
 # 设计系统总览与 Design Tokens（方案 D 定稿 · 开发交接版）
 
-> 状态：与根目录基线及当前实现同一套最终口径（2026-12-05）
+> 状态：归档参考（2026-12-05）。现行契约见根目录 `docs/设计规范.md` 与 `docs/design/`。
 > 归属角色：设计师
 > 所属里程碑：`1-brand-redesign`（Obsidian Atelier × Spatial Lab）
-> 视觉参考：`../assets-d/01-brand-system.svg`、`02-home-desktop.svg`、`03-project-detail-desktop.svg`、`04-home-mobile.svg`
+> 视觉参考：[品牌与组件总览](../../../design/brand/01-brand-system.svg)、[首页桌面端](../../../design/pages/02-home-desktop.svg)、[项目页桌面端](../../../design/pages/03-project-detail-desktop.svg)、[首页移动端](../../../design/pages/04-home-mobile.svg)
 
 ---
 
 ## 1. 体系定位与文件映射
 
-本文与根目录 `docs/设计规范.md`、`docs/components/`、`docs/pages/`、`docs/frameworks/` 描述同一套最终视觉口径，并与 `src/styles/tokens.less` 一致。
+本文是里程碑 1 的交接记录，只作参考。现行视觉契约见根目录 `docs/设计规范.md`、`docs/components/`、`docs/pages/`、`docs/frameworks/` 与 `docs/design/`。
 
 | 文档 | 内容范围 | 对应代码落点（参考） |
 | --- | --- | --- |

@@ -17,7 +17,7 @@ pnpm preview    # 预览构建产物
 
 - `AGENTS.md`：角色分工、写入范围、变更顺序与 Git 约定。
 - `docs/README.md`：文档中心与基线说明。
-- `docs/milestones/README.md`：里程碑索引；当前无进行中的里程碑。
+- `docs/milestones/README.md`：里程碑索引。已归档里程碑只作参考，现行规则见 `docs/README.md` 列出的基线。
 
 ## 结构
 

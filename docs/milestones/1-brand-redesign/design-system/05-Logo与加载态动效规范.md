@@ -1,9 +1,9 @@
 # Logo 与加载态动效工程规范（Solaris Orbit 定稿 · 开发交接版）
 
-> 状态：经仓库所有者通过交互原型验收定稿（2026-12-05）
+> 状态：归档参考（2026-12-05）。现行加载态见 `docs/demos/logo-motion/` 与 `docs/demos/hero-intro/`。
 > 归属角色：设计师
 > 所属里程碑：`1-brand-redesign`（Obsidian Atelier × Spatial Lab）
-> 交互基准原型：`../assets-d/banner-ignition-demo.html`（三幕式 Hero 星云融合入场与全套加载态基准）、`../assets-d/logo-motion-demo.html`（加载态组件独立对照）
+> 交互基准原型：[banner-ignition-demo.html](../../../demos/hero-intro/banner-ignition-demo.html)、[logo-motion-demo.html](../../../demos/logo-motion/logo-motion-demo.html)
 
 ---
 

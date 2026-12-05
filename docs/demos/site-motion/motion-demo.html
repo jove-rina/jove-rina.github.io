@@ -86,8 +86,13 @@
   .nav-inner { max-width: 1240px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .nav-brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-link { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer; background: none; border: none; }
-  .brand-mark { width: 24px; height: 24px; transition: transform 420ms var(--ease-spring); }
-  .brand-link:hover .brand-mark { transform: rotate(45deg) scale(1.06); }
+  .brand-mark { width: 24px; height: 24px; }
+  .brand-mark .nav-orbit,
+  .brand-mark .nav-core { transform-box: view-box; transform-origin: 16px 16px; }
+  .brand-mark .nav-orbit { transition: transform 980ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .brand-mark .nav-core { transition: transform 480ms var(--ease-spring); }
+  .brand-link:hover .nav-orbit { transform: rotate(220deg); }
+  .brand-link:hover .nav-core { transform: scale(1.2); }
   .nav-crumb { display: none; align-items: center; gap: 10px; font-size: 14px; color: var(--text-primary); font-weight: 600; }
   .nav-crumb.visible { display: inline-flex; animation: fadeSlideIn 340ms var(--ease-out-expo) both; }
   .nav-crumb .sep { color: var(--text-muted); font-family: var(--font-mono); font-weight: 400; }
@@ -449,10 +454,12 @@
     <div class="nav-brand-group">
       <button class="brand-link" id="brand-home-btn" title="返回首页">
         <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
-          <polygon points="16,2 30,16 16,30 2,16" stroke="#F4F4F6" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M16 6.5 L23 13.5 L16 20.5 L11.5 16" stroke="#F4F4F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M16 20.5 L22 25" stroke="#E8A855" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="16" cy="13.5" r="2.2" fill="#E8A855"/>
+          <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+          <g class="nav-orbit">
+            <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.75" stroke-linecap="round"/>
+            <circle cx="9.6" cy="11.2" r="1.7" fill="#E8A855"/>
+          </g>
+          <circle class="nav-core" cx="16" cy="16" r="3.4" fill="#E8A855"/>
         </svg>
         <span>Jove Rina</span>
       </button>
@@ -487,11 +494,11 @@
         <div>
           <div class="eyebrow fade-enter"><span class="dot-amber"></span><span data-zh="开源工坊 · 动效交互原型" data-en="OPEN SOURCE ATELIER · MOTION DEMO">开源工坊 · 动效交互原型</span></div>
           <h1 class="hero-title">
-            <span class="mask-line"><span class="mask-inner delay-1" data-zh="精心打磨，" data-en="Tools crafted">精心打磨，</span></span>
-            <span class="mask-line"><span class="mask-inner delay-2 italic-accent" data-zh="隐于无形。" data-en="to disappear.">隐于无形。</span></span>
+            <span class="mask-line"><span class="mask-inner delay-1" data-zh="微光入夜" data-en="A glimmer enters the night.">微光入夜</span></span>
+            <span class="mask-line"><span class="mask-inner delay-2 italic-accent" data-zh="字句生星。" data-en="Stars are born of words.">字句生星。</span></span>
           </h1>
-          <p class="hero-lead fade-enter delay-3" data-zh="Jove Rina 打造面向 AI Agent 与现代开发者的精密开源工具——移动鼠标感受光场视差，点击任意项目体验空间转场。" data-en="Jove Rina crafts precision open-source tools for AI Agents and modern developers — move your pointer for optical parallax, click any project for spatial transitions.">
-            Jove Rina 打造面向 AI Agent 与现代开发者的精密开源工具——移动鼠标感受光场视差，点击任意项目体验空间转场。
+          <p class="hero-lead fade-enter delay-3" data-zh="因好奇而起，在开源中生长。" data-en="Born of curiosity, growing in the open.">
+            因好奇而起，在开源中生长。
           </p>
           <div class="cta-row fade-enter delay-4">
             <a href="#projects" class="btn btn-primary magnetic"><span data-zh="探索项目" data-en="Explore Projects">探索项目</span> <span class="arrow">→</span></a>
