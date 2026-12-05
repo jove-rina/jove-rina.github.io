@@ -58,9 +58,18 @@ export interface InstallTab {
 
 export type LocalText = string | L10n
 
-export interface Topology {
-  source: { tag: string; title: LocalText }
-  outputs: { title: LocalText; subtitle?: LocalText; active?: boolean }[]
+export type StageMode = 'pipeline' | 'modules'
+
+export interface StageNode {
+  title: L10n
+  object: LocalText
+  lines: L10n[]
+  summary: L10n
+}
+
+export interface Stage {
+  mode: StageMode
+  nodes: StageNode[]
 }
 
 export interface Cta {
@@ -107,10 +116,19 @@ export interface ProjectPage {
     sub: L10n
     badges: Badge[]
     install: { title?: L10n; mark?: string; copy?: string; blocks: InstallBlock[]; tabs?: InstallTab[] }
+    facts: {
+      version: string
+      platform: LocalText
+      stack: LocalText
+      license: string
+      measure?: { num: string; label: L10n; sub?: L10n }
+    }
+    secondary?: { label: L10n; href: string }
   }
   nav: { href: string; label: L10n }[]
   sections: Section[]
-  topology?: Topology
+  /** 正文区可选检视台。恰好 3 个节点才渲染，不进入顶部概览。 */
+  stage?: Stage
   footer?: { license?: string; repo?: string }
 }
 

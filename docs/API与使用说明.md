@@ -1,6 +1,6 @@
 # API 与使用说明
 
-> 状态：现行基线（2026-12-05）。
+> 状态：现行基线（2026-12-06）。
 > 归属：开发工程师。
 > 范围：本项目没有对外 HTTP API；本文中的 “API” 指页面数据契约、构建接入方式与使用说明。本文只写现行接口，不写迁移过程。
 
@@ -43,7 +43,9 @@ interface L10n {
 | `hero` | Hero 图标、标题、简介、徽标与安装块 |
 | `nav` | 页内导航项 |
 | `sections` | 内容区块数组 |
-| `topology` | 可选架构图。未提供时，渲染器用来源徽标和 `features` 前三条生成默认图 |
+| `hero.facts` | 底座条右侧四项：`version`、`platform`、`stack`、`license`。`platform` 与 `stack` 可以是字符串或中英文。可选 `measure`：`num`、`label`、`sub`，显示在这四项下方 |
+| `hero.secondary` | 可选的第二个行动按钮，含 `label` 与 `href`。GitHub 按钮始终指向 `repo` |
+| `stage` | 可选正文检视台，不进入顶部概览。`mode` 为 `modules` 或 `pipeline`，`nodes` 必须恰好 3 项，每项含 `title`、`object`、3 行 `lines` 和 `summary`。不足 3 项或未提供时不渲染。当前只有 `rinova-void` 提供，模式为 `modules` |
 | `footer` | 可选页脚许可与仓库信息 |
 
 `hero.install.tabs` 可选。每一项包含 `id`、`label`、`command`、`copy`。有多项时安装器显示切换；没有 `tabs` 时展示原有 `blocks`。
@@ -108,7 +110,7 @@ interface L10n {
 
 ### 4.1 首页三幕式入场
 
-- 每次打开或刷新首页，都在现有 Hero 星云里播放 Solaris Orbit 三幕入场：点火、过渡移交、Hero 落位。不使用全屏黑幕，也不记会话频控。
+- 直接打开或刷新首页时，在现有 Hero 星云里播放 Solaris Orbit 三幕入场：点火、过渡移交、Hero 落位。不使用全屏黑幕，也不记会话频控。从项目页返回首页时不播放，直接显示落位后的首屏；切换语言仍会重播三行主文案。
 - 落位后主文案按三拍播放：`微光入夜`、`字句生星。`、`因好奇而起，在开源中生长。`。英文对应 `A glimmer enters the night.`、`Stars are born of words.`、`Born of curiosity, growing in the open.`。切换语言会重播这一段。
 - `prefers-reduced-motion: reduce` 时跳过前两幕和逐字动画，星云光核与山脊直接就位，文案和指标数字直接显示终值。
 
@@ -118,9 +120,22 @@ interface L10n {
 - `Enter` 进入当前项目页。输入框没有选区时，`⌘C` / `Ctrl+C` 复制该项目安装命令。`Esc` 或点击遮罩关闭，并把焦点还给打开前的位置。
 - 首页筛选的四个按钮只切换可见卡片和页眉说明，不写 URL，也不写入 `localStorage`。
 
+### 4.3 页面转场
+
+首页与项目页之间、项目页之间的站内跳转会经过极简幕布。幕布从顶栏下沿开始，铺满其余视口，背景是不透明的深黑曜色，中央只有三样东西：46px 的 Solaris Orbit、目标页面名称、一条 120px 的暖琥珀进度丝。
+
+- 会拦截的跳转：项目卡片、首页列表、顶栏品牌与返回、页脚品牌、上一个 / 下一个项目，以及指令岛里选中的项目（点击或 `Enter`）。
+- 不拦截：外链、`mailto:`、`target="_blank"`、下载、带 `⌘` / `Ctrl` / `Shift` / `Alt` 的点击，以及同一页里的锚点。
+- 目标名称优先用链接上的 `data-transition-title`。没有该属性时，用指令岛索引里的项目名。回到首页时名称是 `Jove Rina`。
+- 点击后把名称写入 `sessionStorage` 的 `jr_transition_target`，把时间写入 `jr_transition_at`。新页面只在 30 秒内承认这次跳转，承接幕布后即删除这两个键。
+- 标准时序约 720ms。大约 340ms 时真正换页；新页面在幕布下退场，正文用约 380–420ms 从轻微下移和缩小回到原位。没有 hash 时滚动回到顶部；链接自带 hash 时滚到对应锚点。
+- `prefers-reduced-motion: reduce` 时不显示幕布，点击后立即跳转。
+- 浏览器前进、后退，或 `pageshow` 且 `persisted === true` 时，立刻去掉幕布并恢复页面可点。这是为了避免往返缓存把转场层留在页面上。
+
 ## 5. 静态资源
 
 - `public/` 下文件会原样复制到 `dist/`。
+- 浏览器图标放在 `public/` 根目录：`favicon-32x32.png`（32×32）、`favicon-64x64.png`（64×64）、`apple-touch-icon.png`（180×180）。三张都是背景透明的 Solaris Orbit。首页和各项目页用站点根路径引用。
 - 项目截图建议放 `public/projects/<slug>/`。
 - 引用路径使用站点根路径，例如 `/projects/rinova-devtools/panel-dark.png`。
 - 新增图片时应提供有意义的中英文 alt 或图注；装饰性内容不得替代关键信息。

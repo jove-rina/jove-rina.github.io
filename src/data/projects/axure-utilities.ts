@@ -22,6 +22,16 @@ export const page: ProjectPage = {
       { icon: 'zap', text: 'Vite + TypeScript', tone: 'pink' },
       { icon: 'package', text: 'v2.0.0' },
     ],
+    facts: {
+      version: 'v2.0.0',
+      platform: 'Chrome · Edge',
+      stack: 'Manifest V3 · Vite + TypeScript',
+      license: 'GPL-3.0',
+    },
+    secondary: {
+      label: { zh: 'Releases ↗', en: 'Releases ↗' },
+      href: 'https://github.com/jove-rina/lanhu-axure-extractor-ext/releases/tag/v2.0.0',
+    },
     install: {
       copy: 'https://github.com/jove-rina/lanhu-axure-extractor-ext/releases/tag/v2.0.0',
       blocks: [
@@ -43,12 +53,20 @@ export const page: ProjectPage = {
             },
           ],
         },
+        { kind: 'gap' },
+        {
+          kind: 'comment',
+          text: {
+            zh: '用于 Chrome / Edge 上的蓝湖 Axure 页面（lanhuapp.com）。商店上架筹备中',
+            en: 'For Lanhu Axure pages (lanhuapp.com) in Chrome or Edge. Store listing is in preparation',
+          },
+        },
       ],
     },
   },
   nav: [
     { href: '#features', label: { zh: '功能', en: 'Features' } },
-    { href: '#install-detail', label: { zh: '安装', en: 'Install' } },
+    { href: '#install', label: { zh: '安装', en: 'Install' } },
   ],
   sections: [
     {
@@ -151,42 +169,6 @@ export const page: ProjectPage = {
           },
         },
       ],
-    },
-    {
-      type: 'steps',
-      id: 'install-detail',
-      label: { zh: '安装', en: 'INSTALL' },
-      title: { zh: '安装说明', en: 'Installation' },
-      desc: { zh: '两步完成，无需编译', en: 'Two steps, no build required.' },
-      steps: [
-        {
-          title: { zh: '前置条件', en: 'Prerequisites' },
-          desc: {
-            zh: '<strong>浏览器</strong>：Chrome 或 Edge<br /><strong>站点</strong>：蓝湖 Axure 页面（lanhuapp.com）',
-            en: '<strong>Browser</strong>: Chrome or Edge<br /><strong>Site</strong>: Lanhu Axure pages (lanhuapp.com)',
-          },
-        },
-        {
-          title: { zh: '安装步骤', en: 'Steps' },
-          desc: {
-            zh: '① 前往 GitHub Releases 下载 lanhu-axure-extractor-ext-v2.0.0.zip<br />② 解压 zip 文件<br />③ 打开 chrome://extensions 或 edge://extensions<br />④ 开启「开发者模式」→「加载已解压的扩展」，选择解压后的 dist 目录',
-            en: '① Download lanhu-axure-extractor-ext-v2.0.0.zip from GitHub Releases<br />② Unzip it<br />③ Open chrome://extensions or edge://extensions<br />④ Enable Developer mode → Load unpacked → pick the dist folder',
-          },
-        },
-        {
-          title: { zh: '商店安装', en: 'Store listing' },
-          desc: {
-            zh: 'Chrome Web Store / Edge Add-ons 上架筹备中。',
-            en: 'Chrome Web Store / Edge Add-ons listing is in preparation.',
-          },
-        },
-      ],
-    },
-    {
-      type: 'repo',
-      label: { zh: '源代码', en: 'SOURCE' },
-      name: 'jove-rina/lanhu-axure-extractor-ext',
-      href: 'https://github.com/jove-rina/lanhu-axure-extractor-ext',
     },
   ],
   footer: { license: 'GPL-3.0' },

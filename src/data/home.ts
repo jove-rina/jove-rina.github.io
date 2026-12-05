@@ -276,11 +276,6 @@ export const home: HomeData = {
     links: [
       { icon: 'mail', text: { zh: 'jove.rina@outlook.com', en: 'jove.rina@outlook.com' }, href: 'mailto:jove.rina@outlook.com' },
       { icon: 'git-branch', text: { zh: 'GitHub · jove-rina', en: 'GitHub · jove-rina' }, href: 'https://github.com/jove-rina' },
-      {
-        icon: 'messages-square',
-        text: { zh: '反馈 Issue', en: 'Issues & Feedback' },
-        href: 'https://github.com/jove-rina/jove-hermes-skills/issues',
-      },
     ],
   },
 }

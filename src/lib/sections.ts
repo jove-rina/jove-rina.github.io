@@ -1,4 +1,4 @@
-import { solaris, solarisGyro, solarisMini, solarisSlingshot } from './brand'
+import { solaris, solarisGyro, solarisMini, solarisNav, solarisSlingshot } from './brand'
 import { icon, githubIcon, type IconName } from './icons'
 import { Loc, esc } from './loc'
 import type { CommandEntry } from './command-index'
@@ -10,9 +10,9 @@ import type {
   LocalText,
   ProjectPage,
   Section,
+  Stage,
   Stat,
   Step,
-  Topology,
 } from './types'
 
 const COPY: Record<string, L10n> = {
@@ -40,11 +40,9 @@ const COPY: Record<string, L10n> = {
   'stage.tablet': { zh: '平板', en: 'Tablet' },
   'stage.mobile': { zh: '手机', en: 'Mobile' },
   'stage.live': { zh: '实机画面', en: 'Live sandbox' },
-  'topo.kicker': { zh: '数据流', en: 'Data flow' },
   'install.copy': { zh: '复制', en: 'Copy' },
   'stage.sync': { zh: '同步中', en: 'SYNCING...' },
   'cmd.scan': { zh: '检索中', en: 'SCANNING' },
-  'topo.derive': { zh: '推导中', en: 'DERIVING' },
 }
 
 export function sharedDict(): Record<string, L10n> {
@@ -92,7 +90,7 @@ export function renderHomeNav(loc: Loc): string {
   return `<nav class="nav" id="nav">
   <div class="nav-progress" aria-hidden="true"></div>
   <div class="nav-inner">
-    <a href="/" class="nav-brand">${solaris(26)}<span class="nav-word">Jove Rina</span></a>
+    <a href="/" class="nav-brand">${solarisNav()}<span class="nav-word">Jove Rina</span></a>
     <div class="nav-links">
       <a href="#projects" ${loc.attr('nav.projects', COPY['nav.projects'])}>${COPY['nav.projects'].zh}</a>
       <a href="#updates" ${loc.attr('nav.updates', COPY['nav.updates'])}>${COPY['nav.updates'].zh}</a>
@@ -114,20 +112,29 @@ export function renderProjectNav(loc: Loc, name: string): string {
   return `<nav class="nav" id="nav">
   <div class="nav-progress" aria-hidden="true"></div>
   <div class="nav-inner">
-    <a href="/" class="nav-brand">${solaris(26)}<span class="nav-word">Jove Rina</span><span class="nav-sep">/</span><span class="nav-project">${esc(name)}</span></a>
+    <a href="/" class="nav-brand" data-transition-title="Jove Rina">${solarisNav()}<span class="nav-word">Jove Rina</span><span class="nav-sep">/</span><span class="nav-project">${esc(name)}</span></a>
     <div class="nav-tools">
       <button type="button" class="nav-chip cmd-trigger" data-cmd-open aria-haspopup="dialog" aria-expanded="false" aria-controls="cmdDialog">
         ${loc.span('cmd.jump', COPY['cmd.jump'])}
       </button>
       ${langToggle()}
-      <a class="nav-chip" href="/">${icon('arrow-left', 'ico ico-xs')} ${loc.span('nav.back', COPY['nav.back'])}</a>
+      <a class="nav-chip" href="/" data-transition-title="Jove Rina">${icon('arrow-left', 'ico ico-xs')} ${loc.span('nav.back', COPY['nav.back'])}</a>
     </div>
   </div>
 </nav>`
 }
 
+const PORTAL_BOOT = `<script>(function(){try{var root=document.documentElement;if(!root.classList.contains('portal-arriving'))return;var title=root.getAttribute('data-portal-title')||'';var name=document.querySelector('[data-portal-name]');if(name)name.textContent=title;var veil=document.querySelector('[data-portal-veil]');if(veil){veil.classList.add('active');veil.setAttribute('aria-hidden','false')}var at=Number(sessionStorage.getItem('jr_transition_at')||0);var p=Math.max(0,Math.min(1,(Date.now()-at)/720));var eased=1-Math.pow(1-p,2.2);var fill=document.querySelector('[data-portal-fill]');if(fill)fill.style.transform='scaleX('+eased+')'}catch(e){}})()</script>`
+
 export function renderMotionChrome(): string {
-  return `<div class="transition-veil" data-transition-veil aria-hidden="true"></div>
+  return `<div class="portal-veil" data-portal-veil aria-live="polite" aria-hidden="true">
+  <div class="portal-core">
+    <div class="portal-loader">${solarisSlingshot()}</div>
+    <div class="portal-title" data-portal-name></div>
+    <div class="portal-track" aria-hidden="true"><div class="portal-fill" data-portal-fill></div></div>
+  </div>
+</div>
+${PORTAL_BOOT}
 <div class="transition-scanline" data-scanline aria-hidden="true"></div>`
 }
 
@@ -135,7 +142,7 @@ export function renderFooter(loc: Loc, opts: { repo: string; license?: string })
   const repoLabel = opts.repo.replace('https://github.com/', '')
   return `<footer class="footer">
   <div class="footer-inner wrap">
-    <a class="footer-brand" href="/">${solaris(20)}<span>Jove Rina</span></a>
+    <a class="footer-brand" href="/" data-transition-title="Jove Rina">${solaris(20)}<span>Jove Rina</span></a>
     <p class="footer-meta">
       <span ${loc.attr('footer.made', COPY['footer.made'])}>${COPY['footer.made'].zh}</span>
       ${opts.license ? `<span>${esc(opts.license)}</span>` : ''}
@@ -219,16 +226,16 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
           )
           .join('')}
       </div>`
-    : `<span class="install-mark">${esc(installMark(install))}</span>`
-  return `<div class="install-box" id="install" data-install>
-    <div class="install-header">
+    : `<span class="install-mark">${esc(install.mark || installMark(install))}</span>`
+  return `<div class="vb-cmd-pane" id="install" data-install>
+    <div class="vb-pane-bar">
       ${tabsHtml}
       <button class="copy-btn" type="button" data-copy data-state="idle"${copyText ? ` data-copy-text="${attr(copyText)}"` : ''}>
         ${solarisMini()}
         <span class="copy-label">${COPY['install.copy'].zh}</span>
       </button>
     </div>
-    <div class="install-body" data-install-body>${body}</div>
+    <div class="vb-cmd-body install-body" data-install-body>${body}</div>
   </div>`
 }
 
@@ -252,97 +259,105 @@ function renderPart(part: InstallPart, loc: Loc, key: string): string {
   return part.cls ? `<span class="${part.cls}">${inner}</span>` : inner
 }
 
-function fallbackTopology(page: ProjectPage): Topology {
-  const features = page.sections.find((section) => section.type === 'features')
-  const cards = features && features.type === 'features' ? features.cards.slice(0, 3) : []
-  const outputs = cards.length
-    ? cards.map((card, index) => ({ title: card.title, subtitle: card.desc, active: index === 0 }))
-    : page.hero.badges.slice(0, 3).map((badge, index) => ({ title: badge.text, active: index === 0 }))
-  return {
-    source: { tag: 'SOURCE', title: page.hero.badges[0]?.text || page.name },
-    outputs: outputs.length ? outputs : [{ title: page.name, active: true }],
-  }
-}
-
-function localPair(value: LocalText | undefined): { zh: string; en: string } {
-  if (!value) return { zh: '', en: '' }
-  if (typeof value === 'string') return { zh: value, en: value }
-  return value
-}
-
-export function renderTopology(loc: Loc, page: ProjectPage): string {
-  const topology = page.topology ?? fallbackTopology(page)
-  const activeIndex = Math.max(0, topology.outputs.findIndex((output) => output.active))
-  const pathOf = (index: number): string => {
-    const y = topology.outputs.length === 1 ? 50 : 18 + (64 / Math.max(1, topology.outputs.length - 1)) * index
-    return `M0,50 C38,50 62,${y} 100,${y}`
-  }
-  const paths = topology.outputs
-    .map((_, index) => `<path data-topo-path="${index}" class="${index === activeIndex ? 'is-hot' : ''}" d="${pathOf(index)}" />`)
-    .join('')
-  const outputs = topology.outputs
-    .map((output, index) => {
-      const detail = localPair(output.subtitle ?? output.title)
-      return `<button type="button" class="topo-node" data-topo-node="${index}" data-detail-zh="${esc(detail.zh)}" data-detail-en="${esc(detail.en)}" aria-pressed="${index === activeIndex ? 'true' : 'false'}">
-        <span class="topo-tag">${String(index + 1).padStart(2, '0')}</span>
-        ${renderLocal(loc, `topo.out${index}.title`, output.title, 'topo-title')}
-        ${output.subtitle ? renderLocal(loc, `topo.out${index}.sub`, output.subtitle, 'topo-sub') : ''}
+function renderStage(loc: Loc, stage: Stage): string {
+  if (stage.nodes.length !== 3 || stage.nodes.some((node) => node.lines.length !== 3)) return ''
+  const mode = stage.mode
+  const active = mode === 'pipeline' ? 1 : 0
+  const head = mode === 'pipeline' ? 'PIPELINE' : 'MODULES'
+  const nodes = stage.nodes
+    .map((node, index) => {
+      const on = index === active
+      return `<button type="button" class="pipe-node${on ? ' active' : ''}" data-stage-node="${index}" aria-pressed="${on ? 'true' : 'false'}">
+        <span class="node-idx">${String(index + 1).padStart(2, '0')}</span>
+        ${renderLocal(loc, `inspect.${index}.title`, node.title, 'node-title')}
       </button>`
     })
     .join('')
-  const activeDetail = localPair(topology.outputs[activeIndex]?.subtitle ?? topology.outputs[activeIndex]?.title)
-  return `<aside class="topology specular-card" data-topology data-active="${activeIndex}">
-    <div class="topo-bar">
-      <span class="kicker">${loc.span('topo.kicker', COPY['topo.kicker'])}</span>
-      <span class="topo-scan" data-topo-scan hidden>${solarisGyro(true)}<span ${loc.attr('topo.derive', COPY['topo.derive'])}>${COPY['topo.derive'].zh}</span></span>
-      <span class="topo-count">${esc(topology.source.tag)} → ${String(topology.outputs.length).padStart(2, '0')}</span>
-    </div>
-    <div class="topology-stage">
-      <button type="button" class="topo-node is-source" data-topo-node="source" tabindex="-1">
-        <span class="topo-tag">${esc(topology.source.tag)}</span>
-        ${renderLocal(loc, 'topo.source', topology.source.title, 'topo-title')}
-      </button>
-      <div class="topo-paths">
-        <svg class="topo-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          ${paths}
-          <circle r="2.2" fill="#E8A855">
-            <animateMotion dur="1.9s" repeatCount="indefinite" data-topo-motion path="${pathOf(activeIndex)}" />
-          </circle>
-        </svg>
-      </div>
-      <div class="topo-outs">${outputs}</div>
-    </div>
-    <p class="topo-detail" data-topo-detail data-detail-zh="${esc(activeDetail.zh)}" data-detail-en="${esc(activeDetail.en)}">${esc(activeDetail.zh)}</p>
+  const panes = stage.nodes
+    .map((node, index) => {
+      const lines = node.lines
+        .map((line, lineIndex) => renderLocal(loc, `inspect.${index}.line${lineIndex}`, line, 'code-line'))
+        .join('')
+      return `<div class="inspector-pane" data-stage-pane="${index}"${index === active ? '' : ' hidden'}>
+        ${renderLocal(loc, `inspect.${index}.object`, node.object, 'inspector-bar')}
+        <div class="inspector-body">${lines}</div>
+        ${renderLocal(loc, `inspect.${index}.summary`, node.summary, 'inspector-foot')}
+      </div>`
+    })
+    .join('')
+  return `<aside class="stage-card specular-card" data-inspector data-mode="${mode}" data-active="${active}">
+    <div class="stage-head">${head}</div>
+    <div class="pipe-bus" role="group" aria-label="${head}">${nodes}</div>
+    <div class="inspector">${panes}</div>
   </aside>`
 }
 
-export function renderSpatialHero(loc: Loc, page: ProjectPage): string {
-  const badges = page.hero.badges
-    .map((badge) => `<span class="meta-tag">${badge.icon ? icon(badge.icon, 'ico ico-xs') : ''}${esc(badge.text)}</span>`)
-    .join('')
-  const kicker = page.hero.badges.map((badge) => badge.text).join(' · ')
+function factValue(loc: Loc, key: string, value: LocalText, cls: string): string {
+  return renderLocal(loc, key, value, cls)
+}
+
+export function renderDetailHero(loc: Loc, page: ProjectPage): string {
+  const facts = page.hero.facts
+  const secondary = page.hero.secondary
   const anchors = page.nav
-    .map((link) => {
+    .map((link, index) => {
       const key = `anchor.${link.href.replace('#', '')}`
-      return `<a href="${esc(link.href)}" ${loc.attr(key, link.label)}>${link.label.zh}</a>`
+      const sep = index === 0 ? '' : '<span aria-hidden="true">·</span>'
+      return `${sep}<a href="${esc(link.href)}" ${loc.attr(key, link.label)}>${link.label.zh}</a>`
     })
     .join('')
-  return `<header class="spatial-hero">
-  <div class="wrap spatial-grid">
-    <div class="spatial-copy">
-      <p class="kicker"><span class="kicker-idx">${esc(kicker)}</span></p>
-      <h1>${esc(page.hero.title)}</h1>
-      ${loc.el('p', 'hero.sub', page.hero.sub, 'lead')}
-      <div class="meta-tags">${badges}</div>
-      <div class="hero-actions">
-        <a class="btn-secondary magnetic" href="${esc(page.repo)}" target="_blank" rel="noopener">${githubIcon('ico ico-sm')}<span>GitHub</span></a>
+  const secondaryHtml = secondary
+    ? `<a class="pill-btn amber" href="${esc(secondary.href)}" target="_blank" rel="noopener" ${loc.attr('hero.secondary', secondary.label)}>${secondary.label.zh}</a>`
+    : ''
+  return `<header class="detail-hero">
+  <div class="hero-backdrop" aria-hidden="true">
+    <div class="css-nebula-glow"></div>
+    <svg class="orbital-arcs" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <radialGradient id="detail-arc-fade" cx="55%" cy="28%" r="58%">
+          <stop offset="0%" stop-color="#E8A855" stop-opacity="0.18"/>
+          <stop offset="55%" stop-color="#F4F4F6" stop-opacity="0.05"/>
+          <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="760" cy="140" r="240" stroke="url(#detail-arc-fade)" stroke-width="1"/>
+      <circle cx="760" cy="140" r="390" stroke="url(#detail-arc-fade)" stroke-width="1" stroke-dasharray="6 10"/>
+    </svg>
+    <div class="hero-mask"></div>
+  </div>
+  <div class="wrap">
+    <div class="vb-head">
+      <div>
+        <h1 class="vb-title">${esc(page.hero.title)}</h1>
+        ${loc.el('p', 'hero.sub', page.hero.sub, 'vb-sub')}
       </div>
-      ${anchors ? `<div class="page-anchors">${anchors}</div>` : ''}
-      ${renderInstall(loc, page.hero.install)}
+      <div class="vb-actions">
+        <a class="pill-btn" href="${esc(page.repo)}" target="_blank" rel="noopener">GitHub ↗</a>
+        ${secondaryHtml}
+      </div>
     </div>
-    ${renderTopology(loc, page)}
+    <div class="vb-strip">
+      ${renderInstall(loc, page.hero.install)}
+      <div class="vb-meta-pane">
+        <dl class="vb-meta-grid">
+          <div><dt class="vb-kv-k">VERSION</dt><dd class="vb-kv-v amber">${esc(facts.version)}</dd></div>
+          <div><dt class="vb-kv-k">PLATFORM</dt>${factValue(loc, 'hero.platform', facts.platform, 'vb-kv-v')}</div>
+          <div><dt class="vb-kv-k">STACK</dt>${factValue(loc, 'hero.stack', facts.stack, 'vb-kv-v')}</div>
+          <div><dt class="vb-kv-k">LICENSE</dt><dd class="vb-kv-v">${esc(facts.license)}</dd></div>
+          ${facts.measure ? `<div class="vb-measure"><div class="vb-kv-v amber">${esc(facts.measure.num)}</div>${loc.el('div', 'hero.measure', facts.measure.label, 'vb-measure-label')}${facts.measure.sub ? loc.el('div', 'hero.measure.sub', facts.measure.sub, 'vb-measure-sub') : ''}</div>` : ''}
+        </dl>
+        ${anchors ? `<nav class="vb-anchors" aria-label="JUMP"><span class="vb-jump">JUMP</span>${anchors}</nav>` : ''}
+      </div>
+    </div>
   </div>
 </header>`
+}
+
+export function renderInspectSection(loc: Loc, page: ProjectPage): string {
+  if (!page.stage) return ''
+  const stage = renderStage(loc, page.stage)
+  if (!stage) return ''
+  return `<section class="section" id="inspect"><div class="wrap">${stage}</div></section>`
 }
 
 function header(s: { label?: L10n; title: L10n; desc?: L10n }, loc: Loc, base: string, index: number): string {
@@ -528,13 +543,13 @@ export function renderProjectSwitch(
 ): string {
   if (!neighbours?.prev && !neighbours?.next) return ''
   const prev = neighbours.prev
-    ? `<a class="switch-card" href="${esc(neighbours.prev.href)}">
+    ? `<a class="switch-card" href="${esc(neighbours.prev.href)}" data-transition-title="${esc(neighbours.prev.name)}">
         <span class="kicker">${icon('arrow-left', 'ico ico-xs')} ${loc.span('project.prev', COPY['project.prev'])}</span>
         <span class="switch-name">${esc(neighbours.prev.name)}</span>
       </a>`
     : '<span></span>'
   const next = neighbours.next
-    ? `<a class="switch-card is-next" href="${esc(neighbours.next.href)}">
+    ? `<a class="switch-card is-next" href="${esc(neighbours.next.href)}" data-transition-title="${esc(neighbours.next.name)}">
         <span class="kicker">${loc.span('project.next', COPY['project.next'])} ${icon('arrow-right', 'ico ico-xs')}</span>
         <span class="switch-name">${esc(neighbours.next.name)}</span>
       </a>`

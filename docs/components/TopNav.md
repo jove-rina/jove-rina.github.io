@@ -12,6 +12,7 @@
 ## 状态
 
 - 导航默认 `--text-secondary`，悬停和当前区块为 `--text-primary`。当前区块在文字下加 `4×4px` 琥珀圆点。
+- 悬停或键盘聚焦左侧品牌标时，标志播放引力弹弓变速轨道。减少动态时标志保持平面，核心仍会点亮。
 - 可聚焦控件的 `focus-visible` 为 `2px solid var(--brand-amber)`，`outline-offset: 3px`。
 
 ## 边界

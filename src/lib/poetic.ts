@@ -139,6 +139,7 @@ export function initPoetic(): void {
   }
 
   const replay = () => {
+    document.body.classList.remove('text-instant')
     window.clearTimeout(sparkTimer)
     sparks = []
     if (REDUCE) {

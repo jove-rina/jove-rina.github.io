@@ -171,19 +171,151 @@ html.js body.act-hero:not(.act-settled) .hero .metric-strip {
 
 .hero-media { pointer-events: none; }
 
-.transition-veil {
+.portal-veil {
   position: fixed;
-  inset: 0;
-  z-index: 400;
-  pointer-events: none;
-  background: radial-gradient(70% 50% at 50% 45%, rgba(232, 168, 85, 0.08), rgba(9, 9, 11, 0.92) 72%);
+  inset: var(--nav-h) 0 0 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #09090b;
+  background-image: radial-gradient(45% 40% at 50% 46%, rgba(232, 168, 85, 0.08) 0%, #09090b 65%);
   opacity: 0;
-  transition: opacity 220ms var(--ease-out-expo);
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-impact);
 }
 
-.transition-veil.active {
+.portal-veil.active {
   opacity: 1;
   pointer-events: auto;
+}
+
+.portal-veil.closing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-impact);
+}
+
+html.portal-arriving .portal-veil {
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+
+html.portal-arriving .portal-veil.closing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-impact);
+}
+
+html.portal-arriving,
+html.portal-out {
+  overflow: hidden;
+  scroll-behavior: auto;
+}
+
+html.portal-arriving .nav,
+html.portal-out .nav {
+  z-index: 600;
+}
+
+html.portal-arriving body[data-page='home'].act-hold .nav,
+html.portal-arriving body[data-page='home'].act-ignition:not(.act-transition) .nav {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.portal-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  transform: translateY(10px) scale(0.97);
+  opacity: 0;
+  transition: transform 320ms var(--ease-impact), opacity 240ms ease;
+}
+
+.portal-veil.active .portal-core {
+  transform: none;
+  opacity: 1;
+}
+
+.portal-veil.closing .portal-core,
+html.portal-arriving .portal-veil.closing .portal-core {
+  transform: translateY(-10px) scale(0.97);
+  opacity: 0;
+  transition: transform 320ms var(--ease-impact), opacity 240ms ease;
+}
+
+html.portal-arriving .portal-core {
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+
+.portal-loader {
+  width: 46px;
+  height: 46px;
+}
+
+.portal-loader .slingshot-svg {
+  width: 46px;
+  height: 46px;
+  overflow: visible;
+}
+
+.portal-loader .slingshot-outer-beam {
+  stroke: var(--brand-amber);
+  stroke-dasharray: 18 61;
+  stroke-dashoffset: 79;
+  filter: drop-shadow(0 0 6px rgba(232, 168, 85, 0.55));
+  animation: portal-sling-outer 1.9s var(--ease-slingshot) infinite;
+}
+
+.portal-loader .slingshot-inner {
+  animation: portal-sling-inner 1.9s var(--ease-slingshot) infinite;
+}
+
+.portal-loader .slingshot-core {
+  animation: portal-core-pulse 1.9s ease-in-out infinite;
+}
+
+.portal-title {
+  max-width: min(92vw, 720px);
+  color: #f4f4f6;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.portal-track {
+  width: 120px;
+  height: 1.5px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.portal-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #e8a855, #f7d49c);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+html.portal-arriving .page-main {
+  animation: none;
+  opacity: 0;
+  transform: translateY(12px) scale(0.994);
+}
+
+html.portal-reveal .page-main {
+  animation: portal-fade 380ms var(--ease-impact) both, portal-rise 420ms var(--ease-impact) both;
 }
 
 .transition-scanline {
@@ -204,13 +336,6 @@ html.js body.act-hero:not(.act-settled) .hero .metric-strip {
 .transition-scanline.active {
   transform: scaleX(1);
   opacity: 1;
-}
-
-.page-main.leaving {
-  opacity: 0;
-  transform: scale(0.975);
-  filter: blur(4px);
-  transition: opacity 220ms var(--ease-out-expo), transform 220ms var(--ease-out-expo), filter 220ms var(--ease-out-expo);
 }
 
 .cmd-pill {
@@ -323,40 +448,30 @@ html.js body.act-hero:not(.act-settled) .hero .metric-strip {
   }
 }
 
-@keyframes pageEnter {
-  from { opacity: 0; transform: translateY(10px) scale(0.992); }
-  to { opacity: 1; transform: none; }
+@keyframes portal-sling-outer {
+  0% { stroke-dashoffset: 79; stroke-dasharray: 10 69; }
+  50% { stroke-dasharray: 34 45; }
+  100% { stroke-dashoffset: 0; stroke-dasharray: 10 69; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @vt: ~"@view-transition";
-  @{vt} {
-    navigation: auto;
-  }
-
-  ::view-transition-old(root) {
-    animation: page-leave 260ms var(--ease-out-expo) forwards;
-  }
-
-  ::view-transition-new(root) {
-    animation: page-enter 420ms var(--ease-out-expo) forwards;
-  }
-
-  html:not(.vt) .page-main {
-    animation: pageEnter 420ms var(--ease-out-expo) both;
-  }
+@keyframes portal-sling-inner {
+  to { transform: rotate(-360deg); }
 }
 
-.nav { view-transition-name: site-nav; }
-.cmd-dock { view-transition-name: site-dock; }
-
-@keyframes page-leave {
-  to { opacity: 0; transform: scale(0.975); filter: blur(4px); }
+@keyframes portal-core-pulse {
+  0%,
+  100% { transform: scale(0.88); }
+  50% { transform: scale(1.16); }
 }
 
-@keyframes page-enter {
-  from { opacity: 0; transform: translateY(10px) scale(0.992); }
-  to { opacity: 1; transform: none; }
+@keyframes portal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes portal-rise {
+  from { transform: translateY(12px) scale(0.994); }
+  to { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -374,11 +489,14 @@ html.js body.act-hero:not(.act-settled) .hero .metric-strip {
   .fade-enter,
   html.js .hero .mask-inner,
   html.js .hero .fade-enter,
-  .page-main,
-  .page-main.leaving {
+  .page-main {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
     animation: none !important;
+  }
+
+  .portal-veil {
+    display: none !important;
   }
 }

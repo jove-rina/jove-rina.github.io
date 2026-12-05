@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>里程碑 2 · 极简页面转场 Demo</title>
+<style>
+  :root {
+    --bg-canvas: #09090b;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181d;
+    --bg-well: #0a0a0d;
+    --bg-overlay: rgba(9, 9, 11, 0.86);
+    --bg-amber-badge: #241c11;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-amber: rgba(232, 168, 85, 0.52);
+
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    --brand-amber: #e8a855;
+    --brand-amber-bright: #f7d49c;
+
+    --gradient-rim: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.55) 50%, transparent 100%);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ease-impact: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-slingshot: cubic-bezier(0.76, 0, 0.24, 1);
+    --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+  /* ══════════════════════════════════════════════ */
+  /* TOP NAVIGATION                                 */
+  /* ══════════════════════════════════════════════ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    z-index: 600;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0 36px;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+  .brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .brand-btn svg { width: 26px; height: 26px; overflow: visible; }
+  .brand-btn .nav-orbit {
+    transform-box: view-box;
+    transform-origin: 16px 16px;
+    transition: transform 980ms var(--ease-impact);
+  }
+  .brand-btn:hover .nav-orbit { transform: rotate(220deg); }
+  .brand-btn .nav-core {
+    transform-box: view-box;
+    transform-origin: 16px 16px;
+    transition: transform 480ms var(--ease-spring), filter 480ms ease;
+  }
+  .brand-btn:hover .nav-core { transform: scale(1.2); filter: drop-shadow(0 0 6px rgba(232,168,85,0.85)); }
+
+  .nav-crumb {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .nav-crumb.visible { display: inline-flex; }
+  .nav-crumb .sep { color: var(--text-muted); font-family: var(--font-mono); font-weight: 400; }
+
+  .speed-bar { display: flex; align-items: center; gap: 6px; }
+  .mode-btn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    transition: all 180ms ease;
+  }
+  .mode-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .mode-btn.active { background: var(--bg-amber-badge); border-color: var(--border-amber); color: var(--brand-amber); }
+
+  /* ══════════════════════════════════════════════ */
+  /* MINIMAL TRANSITION PORTAL                      */
+  /* Only 3 focused elements:                       */
+  /* 1. Solaris Orbit  2. Target Name  3. Hairline  */
+  /* ══════════════════════════════════════════════ */
+  .portal-veil {
+    position: fixed;
+    inset: 64px 0 0 0;
+    z-index: 500;
+    background: radial-gradient(45% 40% at 50% 46%, rgba(232, 168, 85, 0.08) 0%, #09090b 65%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-impact);
+  }
+  .portal-veil.active { opacity: 1; pointer-events: all; }
+  .portal-veil.closing { opacity: 0; transition: opacity 260ms var(--ease-impact); }
+
+  .portal-core {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    transform: translateY(10px) scale(0.97);
+    opacity: 0;
+    transition: transform 320ms var(--ease-impact), opacity 240ms ease;
+  }
+  .portal-veil.active .portal-core { transform: translateY(0) scale(1); opacity: 1; }
+  .portal-veil.closing .portal-core { transform: translateY(-10px) scale(0.97); opacity: 0; }
+
+  .portal-loader { width: 46px; height: 46px; }
+  .portal-loader svg { width: 46px; height: 46px; overflow: visible; }
+  .slingshot-outer-beam {
+    stroke: var(--brand-amber);
+    stroke-dasharray: 18 61;
+    stroke-dashoffset: 79;
+    animation: outerSlingshot 1.9s var(--ease-slingshot) infinite;
+    filter: drop-shadow(0 0 6px rgba(232, 168, 85, 0.55));
+  }
+  @keyframes outerSlingshot {
+    0% { stroke-dashoffset: 79; stroke-dasharray: 10 69; }
+    50% { stroke-dasharray: 34 45; }
+    100% { stroke-dashoffset: 0; stroke-dasharray: 10 69; }
+  }
+  .slingshot-inner {
+    transform-box: view-box;
+    transform-origin: 16px 16px;
+    animation: innerSlingshot 1.9s var(--ease-slingshot) infinite;
+  }
+  @keyframes innerSlingshot { to { transform: rotate(-360deg); } }
+  .slingshot-core {
+    transform-box: view-box;
+    transform-origin: 16px 16px;
+    animation: corePulse 1.9s ease-in-out infinite;
+  }
+  @keyframes corePulse {
+    0%, 100% { transform: scale(0.88); }
+    50% { transform: scale(1.16); }
+  }
+
+  .portal-title {
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .portal-track {
+    width: 120px;
+    height: 1.5px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .portal-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand-amber), var(--brand-amber-bright));
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  /* ══════════════════════════════════════════════ */
+  /* VIEWS (HOME & DETAIL)                          */
+  /* ══════════════════════════════════════════════ */
+  .view {
+    display: none;
+    padding-top: 96px;
+    padding-bottom: 84px;
+    opacity: 0;
+    transform: translateY(12px) scale(0.994);
+    transition: opacity 380ms var(--ease-impact), transform 420ms var(--ease-impact);
+  }
+  .view.active { display: block; }
+  .view.shown { opacity: 1; transform: translateY(0) scale(1); }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 36px; }
+  .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--brand-amber); margin-bottom: 8px; }
+  h1 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 10px; }
+  .lead { font-size: 15px; color: var(--text-secondary); max-width: 680px; margin-bottom: 32px; }
+
+  .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .project-card {
+    position: relative;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 200ms ease, transform 240ms var(--ease-impact), background 200ms ease;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px; height: 1px;
+    background: var(--gradient-rim);
+    opacity: 0.45;
+  }
+  .project-card:hover { border-color: var(--border-amber); background: #141418; transform: translateY(-2px); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; }
+  .card-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; color: var(--brand-amber); }
+  .card-title { font-size: 19px; font-weight: 600; }
+  .card-desc { font-size: 13.5px; color: var(--text-secondary); }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    margin-bottom: 24px;
+    transition: border-color 180ms ease;
+  }
+  .back-btn:hover { border-color: var(--border-amber); color: var(--brand-amber); }
+
+  .detail-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 24px;
+    max-width: 680px;
+  }
+  .detail-cmd {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--bg-well);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  @media (max-width: 860px) {
+    .nav { padding: 0 18px; }
+    .container { padding: 0 18px; }
+    .bento-grid { grid-template-columns: 1fr; }
+    .speed-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <button class="brand-btn" id="brand-home-btn" title="返回首页">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+          <g class="nav-orbit">
+            <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+          </g>
+          <circle class="nav-core" cx="16" cy="16" r="3.4" fill="#E8A855"/>
+        </svg>
+        <span>Jove Rina</span>
+      </button>
+      <span class="nav-crumb" id="nav-crumb"><span class="sep">/</span><span id="crumb-name">Rina Hermes ACP</span></span>
+    </div>
+
+    <div class="speed-bar">
+      <button class="mode-btn active" data-speed="720">标准 (720ms)</button>
+      <button class="mode-btn" data-speed="1600">慢看 (1.6s)</button>
+      <button class="mode-btn" id="toggle-reduced-btn">Reduced: OFF</button>
+    </div>
+  </div>
+</header>
+
+<!-- MINIMAL TRANSITION PORTAL -->
+<div class="portal-veil" id="portal-veil" aria-live="polite" aria-hidden="true">
+  <div class="portal-core">
+    <div class="portal-loader">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="12.5" stroke="rgba(244,244,246,0.14)" stroke-width="1.6"/>
+        <path class="slingshot-outer-beam" d="M16 3.5 A12.5 12.5 0 1 1 15.999 3.5" stroke-width="2.1" stroke-linecap="round"/>
+        <g class="slingshot-inner">
+          <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.75" stroke-linecap="round"/>
+          <circle cx="9.6" cy="11.2" r="1.8" fill="#E8A855"/>
+        </g>
+        <circle class="slingshot-core" cx="16" cy="16" r="3.4" fill="#E8A855"/>
+      </svg>
+    </div>
+    <div class="portal-title" id="portal-title">Rina Hermes ACP</div>
+    <div class="portal-track"><div class="portal-fill" id="portal-fill"></div></div>
+  </div>
+</div>
+
+<!-- HOME VIEW -->
+<main class="view active shown" id="view-home">
+  <div class="container">
+    <div class="kicker">MILESTONE 2 · MINIMAL PAGE TRANSITION</div>
+    <h1>极简页面转场</h1>
+    <p class="lead">去掉所有冗余副文本与装饰线条，转场画面只保留 3 个核心焦点：<strong>Solaris Orbit 星环加载 + 目标页面名称 + 极细琥珀进度丝</strong>。点击任意卡片体验。</p>
+
+    <div class="bento-grid">
+      <button class="project-card" data-project="rina-hermes-acp">
+        <div class="card-top"><span class="card-kicker">IDE PLUGIN · v0.3.2</span><span style="color:var(--brand-amber)">↗</span></div>
+        <div class="card-title">Rina Hermes ACP</div>
+        <p class="card-desc">在 VS Code / Cursor 侧边栏直接与 Hermes Agent 协作。</p>
+      </button>
+
+      <button class="project-card" data-project="rinova-playground">
+        <div class="card-top"><span class="card-kicker">RINOVA TOOLCHAIN · npm 0.1.5</span><span style="color:var(--brand-amber)">↗</span></div>
+        <div class="card-title">Rinova Playground</div>
+        <p class="card-desc">面向 Vue 3 的「文件即场景」组件演示框架。</p>
+      </button>
+
+      <button class="project-card" data-project="rinova-devtools">
+        <div class="card-top"><span class="card-kicker">FRONTEND DEBUG · v0.1.0</span><span style="color:var(--brand-amber)">↗</span></div>
+        <div class="card-title">Rinova Devtools</div>
+        <p class="card-desc">框架无关前端调试面板，Shadow DOM 隔离。</p>
+      </button>
+
+      <button class="project-card" data-project="rinova-void">
+        <div class="card-top"><span class="card-kicker">DESKTOP TOOLBOX · v0.4.0</span><span style="color:var(--brand-amber)">↗</span></div>
+        <div class="card-title">Void Desktop</div>
+        <p class="card-desc">Tauri 2 + Vue 3 桌面工具箱，托盘常驻。</p>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- DETAIL VIEW -->
+<main class="view" id="view-detail">
+  <div class="container">
+    <button class="back-btn" id="detail-back-btn">← 返回首页</button>
+    <div class="kicker" id="detail-kicker">IDE PLUGIN · v0.3.2</div>
+    <h1 id="detail-title">Rina Hermes ACP</h1>
+    <p class="lead" id="detail-sub">在 VS Code / Cursor 侧边栏直接与 Hermes Agent 协作。</p>
+    <div class="detail-box">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--brand-amber)">QUICK START</div>
+      <div class="detail-cmd"><span style="color:var(--brand-amber)">$</span> <span id="detail-cmd">hermes acp --check</span></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const DATA = {
+    'rina-hermes-acp': { name: 'Rina Hermes ACP', kicker: 'IDE PLUGIN · v0.3.2', sub: '在 VS Code / Cursor 侧边栏直接与 Hermes Agent 协作。', cmd: 'hermes acp --check' },
+    'rinova-playground': { name: 'Rinova Playground', kicker: 'RINOVA TOOLCHAIN · npm 0.1.5', sub: '面向 Vue 3 的「文件即场景」组件演示框架。', cmd: 'pnpm add -D @rinova/playground' },
+    'rinova-devtools': { name: 'Rinova Devtools', kicker: 'FRONTEND DEBUG · v0.1.0', sub: '框架无关前端调试面板，Shadow DOM 隔离。', cmd: 'pnpm add @rinova/devtools' },
+    'rinova-void': { name: 'Void Desktop', kicker: 'DESKTOP TOOLBOX · v0.4.0', sub: 'Tauri 2 + Vue 3 桌面工具箱，托盘常驻。', cmd: 'brew install --cask rinova-void' }
+  };
+
+  let currentView = 'home';
+  let transitionDuration = 720;
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+
+  const viewHome = document.getElementById('view-home');
+  const viewDetail = document.getElementById('view-detail');
+  const navCrumb = document.getElementById('nav-crumb');
+  const crumbName = document.getElementById('crumb-name');
+  const portal = document.getElementById('portal-veil');
+  const pTitle = document.getElementById('portal-title');
+  const pFill = document.getElementById('portal-fill');
+
+  function jumpTo(targetView, key) {
+    if (busy || (targetView === currentView && targetView === 'home')) return;
+
+    const target = targetView === 'detail' ? DATA[key] : { name: 'Jove Rina' };
+    const fromEl = currentView === 'home' ? viewHome : viewDetail;
+    const toEl = targetView === 'home' ? viewHome : viewDetail;
+
+    if (reducedMotion) {
+      applyTargetContent(targetView, target);
+      fromEl.classList.remove('active', 'shown');
+      toEl.classList.add('active', 'shown');
+      currentView = targetView;
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    busy = true;
+    pTitle.textContent = target.name;
+    pFill.style.transform = 'scaleX(0)';
+    portal.classList.remove('closing');
+    portal.classList.add('active');
+
+    const start = performance.now();
+    let swapped = false;
+
+    function tick(now) {
+      const p = Math.min(1, (now - start) / transitionDuration);
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      pFill.style.transform = `scaleX(${eased})`;
+
+      if (!swapped && p >= 0.48) {
+        swapped = true;
+        applyTargetContent(targetView, target);
+        fromEl.classList.remove('active', 'shown');
+        toEl.classList.add('active');
+        window.scrollTo(0, 0);
+      }
+
+      if (p < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        portal.classList.add('closing');
+        requestAnimationFrame(() => toEl.classList.add('shown'));
+        setTimeout(() => {
+          portal.classList.remove('active', 'closing');
+          currentView = targetView;
+          busy = false;
+        }, 270);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function applyTargetContent(view, target) {
+    if (view === 'detail') {
+      document.getElementById('detail-kicker').textContent = target.kicker;
+      document.getElementById('detail-title').textContent = target.name;
+      document.getElementById('detail-sub').textContent = target.sub;
+      document.getElementById('detail-cmd').textContent = target.cmd;
+      crumbName.textContent = target.name;
+      navCrumb.classList.add('visible');
+    } else {
+      navCrumb.classList.remove('visible');
+    }
+  }
+
+  document.querySelectorAll('.project-card[data-project]').forEach(btn => {
+    btn.addEventListener('click', () => jumpTo('detail', btn.dataset.project));
+  });
+  document.getElementById('detail-back-btn').addEventListener('click', () => jumpTo('home'));
+  document.getElementById('brand-home-btn').addEventListener('click', () => jumpTo('home'));
+
+  document.querySelectorAll('.mode-btn[data-speed]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      transitionDuration = Number(btn.dataset.speed);
+      document.querySelectorAll('.mode-btn[data-speed]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  const redBtn = document.getElementById('toggle-reduced-btn');
+  redBtn.addEventListener('click', () => {
+    reducedMotion = !reducedMotion;
+    document.body.classList.toggle('reduced-motion', reducedMotion);
+    redBtn.textContent = reducedMotion ? 'Reduced: ON' : 'Reduced: OFF';
+    redBtn.classList.toggle('active', reducedMotion);
+  });
+})();
+</script>
+</body>
+</html>

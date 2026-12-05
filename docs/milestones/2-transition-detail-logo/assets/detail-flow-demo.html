@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>里程碑 2 · 详情页双模态极简版 Demo</title>
+<style>
+  :root {
+    --bg-canvas: #09090b;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181d;
+    --bg-well: #08080b;
+    --bg-amber-tint: #15120e;
+    --bg-amber-badge: #241c11;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-amber: rgba(232, 168, 85, 0.52);
+    --border-amber-muted: #3d2e1a;
+
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    --brand-amber: #e8a855;
+    --brand-amber-bright: #f7d49c;
+    --signal-teal: #5eead4;
+
+    --gradient-rim: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.55) 50%, transparent 100%);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ease-impact: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+  .page { max-width: 1200px; margin: 0 auto; padding: 40px 24px 84px; }
+  .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--brand-amber); margin-bottom: 8px; }
+  h1 { font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .lead { font-size: 14px; color: var(--text-secondary); max-width: 740px; margin-bottom: 22px; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .proj-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .proj-bar::-webkit-scrollbar { display: none; }
+  .proj-tab, .vp-btn {
+    height: 32px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: all 180ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .proj-tab:hover, .vp-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .proj-tab.active, .vp-btn.active {
+    background: var(--bg-amber-badge);
+    border-color: var(--border-amber);
+    color: var(--brand-amber);
+  }
+  .vp-bar { display: inline-flex; align-items: center; gap: 6px; }
+
+  .preview-frame {
+    width: 100%;
+    margin: 0 auto;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.01);
+    transition: max-width 420ms var(--ease-impact), padding 300ms ease;
+  }
+  .preview-frame[data-vp="desktop"] { max-width: 1152px; }
+  .preview-frame[data-vp="tablet"]  { max-width: 760px; padding: 20px; }
+  .preview-frame[data-vp="mobile"]  { max-width: 390px; padding: 14px; border-color: var(--border-amber-muted); }
+
+  .detail-hero-sim {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: center;
+  }
+  .preview-frame[data-vp="tablet"] .detail-hero-sim,
+  .preview-frame[data-vp="mobile"] .detail-hero-sim {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .sim-left h2 {
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin-bottom: 12px;
+  }
+  .sim-left p { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 20px; }
+  .sim-cmd {
+    background: var(--bg-well);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-primary);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .sim-cmd span { color: var(--brand-amber); margin-right: 8px; }
+
+  /* ══════════════════════════════════════════════ */
+  /* MINIMAL ADAPTIVE STAGE CARD                    */
+  /* ══════════════════════════════════════════════ */
+  .stage-card {
+    position: relative;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .stage-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px; height: 1px;
+    background: var(--gradient-rim);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .stage-head {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* Mode A: Minimal 3-Step Pipeline */
+  .pipe-bus {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+
+  /* Mode B: Minimal 3-Module Grid (No Wires, No Arrows) */
+  .stage-card[data-mode="modules"] .pipe-bus {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stage-card[data-mode="modules"] .pipe-link,
+  .stage-card[data-mode="modules"] .pipe-node::before,
+  .stage-card[data-mode="modules"] .pipe-node::after {
+    display: none !important;
+  }
+
+  /* Minimal 2-Line Node Card */
+  .pipe-node {
+    position: relative;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    padding: 13px 14px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    transition: border-color 200ms ease, background 200ms ease, transform 220ms var(--ease-impact);
+  }
+  .pipe-node:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .pipe-node.active { background: var(--bg-amber-tint); border-color: var(--border-amber); }
+
+  /* Port Terminals (Pipeline Mode Only) */
+  .pipe-node::before,
+  .pipe-node::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border-strong);
+    transform: translateY(-50%);
+    transition: border-color 200ms ease, background 200ms ease;
+    z-index: 2;
+  }
+  .pipe-node::before { left: -3.5px; }
+  .pipe-node::after { right: -3.5px; }
+  .pipe-node:first-child::before,
+  .pipe-node:last-child::after { display: none; }
+  .pipe-node.active::before,
+  .pipe-node.active::after {
+    background: var(--brand-amber);
+    border-color: var(--brand-amber-bright);
+  }
+
+  .node-idx {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  .pipe-node.active .node-idx { color: var(--brand-amber); }
+  .node-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Wire + Signal Pulse */
+  .pipe-link { position: relative; display: flex; align-items: center; }
+  .pipe-wire {
+    width: 100%; height: 1.5px;
+    background: rgba(255, 255, 255, 0.12);
+    position: relative; overflow: hidden;
+    transition: background 220ms ease;
+  }
+  .pipe-link.lit .pipe-wire { background: rgba(232, 168, 85, 0.42); }
+  .pipe-pulse {
+    position: absolute; top: -1px; left: -12px;
+    width: 12px; height: 3.5px; border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--brand-amber-bright));
+    opacity: 0;
+  }
+  .pipe-link.lit .pipe-pulse { opacity: 1; animation: wirePulseX 1.5s var(--ease-impact) infinite; }
+  @keyframes wirePulseX {
+    0% { transform: translateX(0); opacity: 0; }
+    25% { opacity: 1; }
+    100% { transform: translateX(42px); opacity: 0; }
+  }
+
+  /* Clean Minimal Inspector */
+  .inspector {
+    background: var(--bg-well);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .inspector-bar {
+    height: 34px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--brand-amber);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .inspector-body {
+    padding: 14px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    min-height: 92px;
+    overflow-x: auto;
+    transition: opacity 160ms ease, transform 200ms var(--ease-impact);
+  }
+  .inspector-body.swap { opacity: 0; transform: translateY(3px); }
+  .code-line { white-space: nowrap; }
+  .code-hi { color: var(--brand-amber); }
+  .code-teal { color: var(--signal-teal); }
+  .code-white { color: var(--text-primary); }
+
+  .inspector-foot {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  /* Mobile Adaptation */
+  .preview-frame[data-vp="mobile"] .stage-card { padding: 14px; }
+  .preview-frame[data-vp="mobile"] .pipe-bus,
+  .preview-frame[data-vp="mobile"] .stage-card[data-mode="modules"] .pipe-bus {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .preview-frame[data-vp="mobile"] .pipe-node::before { left: 50%; top: -3.5px; transform: translateX(-50%); }
+  .preview-frame[data-vp="mobile"] .pipe-node::after { left: 50%; right: auto; top: auto; bottom: -3.5px; transform: translateX(-50%); }
+  .preview-frame[data-vp="mobile"] .pipe-link { height: 18px; width: 100%; margin: -8px 0; }
+  .preview-frame[data-vp="mobile"] .pipe-wire { width: 1.5px; height: 100%; margin: 0 auto; }
+  .preview-frame[data-vp="mobile"] .pipe-pulse { left: -1px; top: -10px; width: 3.5px; height: 10px; background: linear-gradient(180deg, transparent, var(--brand-amber-bright)); }
+  .preview-frame[data-vp="mobile"] .pipe-link.lit .pipe-pulse { animation: wirePulseY 1.5s var(--ease-impact) infinite; }
+
+  @keyframes wirePulseY {
+    0% { transform: translateY(0); opacity: 0; }
+    25% { opacity: 1; }
+    100% { transform: translateY(28px); opacity: 0; }
+  }
+
+  @media (max-width: 1060px) {
+    .detail-hero-sim { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 680px) {
+    .page { padding: 28px 14px 64px; }
+    .vp-bar { display: none; }
+    .preview-frame { padding: 0; border: none; background: transparent; }
+    .stage-card { padding: 14px; }
+    .pipe-bus, .stage-card[data-mode="modules"] .pipe-bus { grid-template-columns: 1fr; gap: 8px; }
+    .pipe-node::before { left: 50%; top: -3.5px; transform: translateX(-50%); }
+    .pipe-node::after { left: 50%; right: auto; top: auto; bottom: -3.5px; transform: translateX(-50%); }
+    .pipe-link { height: 18px; width: 100%; margin: -8px 0; }
+    .pipe-wire { width: 1.5px; height: 100%; margin: 0 auto; }
+    .pipe-pulse { left: -1px; top: -10px; width: 3.5px; height: 10px; background: linear-gradient(180deg, transparent, var(--brand-amber-bright)); }
+    .pipe-link.lit .pipe-pulse { animation: wirePulseY 1.5s var(--ease-impact) infinite; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="kicker">MILESTONE 2 · MINIMAL DUAL-MODE STAGE (M2-2)</div>
+  <h1>极简双模态详情检视台</h1>
+  <p class="lead">剥离一切冗余标签：每个节点只保留「编号 + 标题」，检视台只保留「对象名 + 3 行核心片段 + 1 句说明」，在有流程与无流程两种形态下都保持干净耐看。</p>
+
+  <div class="toolbar">
+    <div class="proj-bar" id="proj-bar">
+      <button class="proj-tab active" data-proj="playground">Rinova Playground（有流程）</button>
+      <button class="proj-tab" data-proj="acp">Rina Hermes ACP（有流程）</button>
+      <button class="proj-tab" data-proj="void">Void Desktop（无流程）</button>
+      <button class="proj-tab" data-proj="devtools">Rinova Devtools（无流程）</button>
+    </div>
+
+    <div class="vp-bar">
+      <button class="vp-btn active" data-vp="desktop">Desktop</button>
+      <button class="vp-btn" data-vp="tablet">Tablet</button>
+      <button class="vp-btn" data-vp="mobile">Mobile</button>
+    </div>
+  </div>
+
+  <div class="preview-frame" id="preview-frame" data-vp="desktop">
+    <section class="detail-hero-sim">
+      <div class="sim-left">
+        <div class="kicker" id="proj-kicker">RINOVA TOOLCHAIN · npm 0.1.5</div>
+        <h2 id="proj-name">Rinova Playground</h2>
+        <p id="proj-desc">面向 Vue 3 的「文件即场景」组件演示框架：放一个 .vue 自动生成侧栏、源码与 API 契约。</p>
+        <div class="sim-cmd"><span>$</span><code id="proj-cmd">pnpm add -D @rinova/playground</code></div>
+      </div>
+
+      <div class="stage-card" id="stage-card" data-mode="pipeline">
+        <div class="stage-head" id="stage-head">PIPELINE</div>
+
+        <div class="pipe-bus">
+          <button class="pipe-node" data-stage="0">
+            <div class="node-idx" id="n0-idx">01</div>
+            <div class="node-title" id="n0-title">*.demo.vue</div>
+          </button>
+
+          <div class="pipe-link lit" id="link-0"><div class="pipe-wire"><div class="pipe-pulse"></div></div></div>
+
+          <button class="pipe-node active" data-stage="1">
+            <div class="node-idx" id="n1-idx">02</div>
+            <div class="node-title" id="n1-title">契约解析</div>
+          </button>
+
+          <div class="pipe-link lit" id="link-1"><div class="pipe-wire"><div class="pipe-pulse"></div></div></div>
+
+          <button class="pipe-node" data-stage="2">
+            <div class="node-idx" id="n2-idx">03</div>
+            <div class="node-title" id="n2-title">AI 清单 &amp; 舞台</div>
+          </button>
+        </div>
+
+        <div class="inspector">
+          <div class="inspector-bar" id="ins-file">contract.manifest.json</div>
+          <div class="inspector-body" id="ins-body"></div>
+          <div class="inspector-foot" id="ins-summary">自动抽取 TypeScript Props / Events / Slots，零手写文档漂移。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  const PROJECTS = {
+    playground: {
+      mode: 'pipeline',
+      head: 'PIPELINE',
+      kicker: 'RINOVA TOOLCHAIN · npm 0.1.5',
+      name: 'Rinova Playground',
+      desc: '面向 Vue 3 的「文件即场景」组件演示框架：放一个 .vue 自动生成侧栏、源码与 API 契约。',
+      cmd: 'pnpm add -D @rinova/playground',
+      stages: [
+        {
+          idx: '01', title: '*.demo.vue',
+          file: 'DataTable.demo.vue',
+          summary: '放入 .demo.vue 单文件组件，自动扫描并挂载为交互场景。',
+          lines: [
+            '<span class="code-hi">&lt;script setup lang="ts"&gt;</span>',
+            'const props = defineProps&lt;{ loading?: boolean }&gt;()',
+            '<span class="code-teal">// 热更新即时同步 · 零路由配置</span>'
+          ]
+        },
+        {
+          idx: '02', title: '契约解析',
+          file: 'contract.manifest.json',
+          summary: '自动抽取 TypeScript Props / Events / Slots，零手写文档漂移。',
+          lines: [
+            '{ <span class="code-hi">"component"</span>: <span class="code-white">"DataTable"</span>,',
+            '  <span class="code-hi">"props"</span>: [{ <span class="code-white">"name": "columns"</span>, <span class="code-teal">"required": true</span> }],',
+            '  <span class="code-hi">"events"</span>: [<span class="code-white">"select"</span>, <span class="code-white">"sortChange"</span>] }'
+          ]
+        },
+        {
+          idx: '03', title: 'AI 清单 & 舞台',
+          file: 'dist/llms.txt',
+          summary: '同时输出多视口交互舞台与 Agent 可读的 llms.txt 清单。',
+          lines: [
+            '<span class="code-hi"># Rinova Playground · AI Manifest</span>',
+            'Scene: /demos/data-table (Desktop / Mobile)',
+            '<span class="code-teal">✓ Ready for MCP / Agent Inspection</span>'
+          ]
+        }
+      ]
+    },
+    acp: {
+      mode: 'pipeline',
+      head: 'PIPELINE',
+      kicker: 'IDE PLUGIN · VS CODE / CURSOR · v0.3.2',
+      name: 'Rina Hermes ACP',
+      desc: '在 VS Code / Cursor 侧边栏直接与 Hermes Agent 协作：流式回复、权限审批与 MCP 转发。',
+      cmd: 'hermes acp --check',
+      stages: [
+        {
+          idx: '01', title: 'IDE 侧边栏',
+          file: 'acp://session/prompt',
+          summary: '捕获编辑器当前文件与选区上下文，流式发起 Agent 对话。',
+          lines: [
+            '<span class="code-hi">POST</span> acp://session/prompt',
+            'context: { file: <span class="code-white">"src/main.ts"</span>, selection: "L12-L40" }',
+            '<span class="code-teal">stream: true · multi-session isolated</span>'
+          ]
+        },
+        {
+          idx: '02', title: 'L0–L5 网关',
+          file: 'hermes-acp.gateway',
+          summary: '运行环境 L0–L5 自愈探测，敏感写入操作经人工审批后放行。',
+          lines: [
+            '[L0-L5] runtime: <span class="code-teal">hermes verified ✓</span>',
+            '[GATE] tool: <span class="code-hi">write_file</span> -> awaiting approval',
+            'mcp_forward: <span class="code-white">stdio / sse enabled</span>'
+          ]
+        },
+        {
+          idx: '03', title: '精准落盘',
+          file: 'workspace.applyEdit()',
+          summary: '流式 Diff 预览后一键写入工程代码，杜绝跨会话串流。',
+          lines: [
+            '<span class="code-teal">+ export function mountPanel() {</span>',
+            '<span class="code-teal">+   return createShadowHost("rinova");</span>',
+            '<span class="code-hi">✓ Applied cleanly · 0 stream bleed</span>'
+          ]
+        }
+      ]
+    },
+    void: {
+      mode: 'modules',
+      head: 'MODULES',
+      kicker: 'DESKTOP TOOLBOX · TAURI 2 · v0.4.0',
+      name: 'Void Desktop',
+      desc: 'Tauri 2 + Vue 3 桌面工具箱：托盘常驻订阅服务、系统取色器与多图裁剪编辑器。',
+      cmd: 'brew install --cask rinova-void',
+      stages: [
+        {
+          idx: '01', title: '订阅托盘服务',
+          file: 'tray://subscription-daemon',
+          summary: '系统托盘常驻后台服务，多订阅规则切换与定时同步。',
+          lines: [
+            'status: <span class="code-teal">tray daemon running ✓</span>',
+            'profiles: <span class="code-white">3 active · auto-sync 6h</span>',
+            'footprint: <span class="code-hi">~18 MB (Rust / Tauri 2)</span>'
+          ]
+        },
+        {
+          idx: '02', title: '系统取色器',
+          file: 'tool://screen-eyedropper',
+          summary: '屏幕像素级放大镜取色，自动复制 HEX / RGB 色值。',
+          lines: [
+            'picked: <span class="code-hi">#E8A855</span> · <span class="code-white">rgb(232, 168, 85)</span>',
+            'contrast: <span class="code-teal">9.8:1 (WCAG AAA) ✓</span>',
+            'clipboard: <span class="code-white">copied automatically</span>'
+          ]
+        },
+        {
+          idx: '03', title: '多图裁剪导出',
+          file: 'tool://image-batch-studio',
+          summary: '支持多图裁剪与工程保存，一键导出单图、缩略图与多尺寸 ICO。',
+          lines: [
+            'project: <span class="code-white">brand-icons.voidproj</span>',
+            'formats: <span class="code-hi">PNG · Thumbnail · .ICO (16-256px)</span>',
+            'batch: <span class="code-teal">4/4 exported cleanly ✓</span>'
+          ]
+        }
+      ]
+    },
+    devtools: {
+      mode: 'modules',
+      head: 'MODULES',
+      kicker: 'FRONTEND DEBUG · 30.5KB GZIP · v0.1.0',
+      name: 'Rinova Devtools',
+      desc: '框架无关前端调试面板：Shadow DOM 隔离，网络重放、存储与日志插件独立按需开启。',
+      cmd: 'pnpm add @rinova/devtools',
+      stages: [
+        {
+          idx: '01', title: '网络重放',
+          file: 'panel://network-replay',
+          summary: '捕获 Fetch / XHR 请求，支持就地改参重发与耗时对比。',
+          lines: [
+            '<span class="code-hi">REPLAY</span> POST /api/chat -> <span class="code-teal">200 OK (42ms)</span>',
+            'diff: <span class="code-white">stream: false -> true</span>',
+            'sandbox: <span class="code-white">ShadowRoot isolated ✓</span>'
+          ]
+        },
+        {
+          idx: '02', title: '存储检视',
+          file: 'panel://storage-inspector',
+          summary: '实时查看与编辑 localStorage、sessionStorage 与 Cookie。',
+          lines: [
+            'localStorage[<span class="code-hi">"jr_lang"</span>] = <span class="code-white">"zh"</span>',
+            'sessionStorage[<span class="code-hi">"jr_intro"</span>] = <span class="code-teal">"1"</span>',
+            'watch: <span class="code-teal">2 keys synced ✓</span>'
+          ]
+        },
+        {
+          idx: '03', title: '插件总线',
+          file: 'panel://plugin-registry',
+          summary: '零框架耦合插件 API，一行接入任意 Web 应用扩展面板。',
+          lines: [
+            '<span class="code-hi">registerPlugin</span>({ id: <span class="code-white">"perf"</span>, mount })',
+            'size: <span class="code-teal">30.5KB gzipped</span>',
+            'qa: <span class="code-white">117 + 5 tests green ✓</span>'
+          ]
+        }
+      ]
+    }
+  };
+
+  let curProj = 'playground';
+  const stageCard = document.getElementById('stage-card');
+  const nodes = document.querySelectorAll('.pipe-node');
+  const link0 = document.getElementById('link-0');
+  const link1 = document.getElementById('link-1');
+  const insBody = document.getElementById('ins-body');
+  const previewFrame = document.getElementById('preview-frame');
+
+  function renderProject(key) {
+    curProj = key;
+    const p = PROJECTS[key];
+    stageCard.dataset.mode = p.mode;
+    document.getElementById('stage-head').textContent = p.head;
+    document.getElementById('proj-kicker').textContent = p.kicker;
+    document.getElementById('proj-name').textContent = p.name;
+    document.getElementById('proj-desc').textContent = p.desc;
+    document.getElementById('proj-cmd').textContent = p.cmd;
+
+    p.stages.forEach((st, i) => {
+      document.getElementById(`n${i}-idx`).textContent = st.idx;
+      document.getElementById(`n${i}-title`).textContent = st.title;
+    });
+    selectStage(p.mode === 'pipeline' ? 1 : 0, true);
+  }
+
+  function selectStage(idx, instant = false) {
+    const p = PROJECTS[curProj];
+    nodes.forEach((n, i) => n.classList.toggle('active', i === idx));
+    link0.classList.toggle('lit', idx >= 1);
+    link1.classList.toggle('lit', idx >= 2);
+
+    const st = p.stages[idx];
+    document.getElementById('ins-file').textContent = st.file;
+    document.getElementById('ins-summary').textContent = st.summary;
+
+    const applyBody = () => {
+      insBody.textContent = '';
+      st.lines.forEach(html => {
+        const row = document.createElement('div');
+        row.className = 'code-line';
+        row.innerHTML = html;
+        insBody.appendChild(row);
+      });
+    };
+
+    if (instant) { applyBody(); return; }
+    insBody.classList.add('swap');
+    setTimeout(() => {
+      applyBody();
+      insBody.classList.remove('swap');
+    }, 120);
+  }
+
+  nodes.forEach(n => {
+    const idx = Number(n.dataset.stage);
+    n.addEventListener('click', () => selectStage(idx));
+    n.addEventListener('mouseenter', () => selectStage(idx));
+  });
+
+  document.querySelectorAll('.proj-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.proj-tab').forEach(t => t.classList.toggle('active', t === tab));
+      renderProject(tab.dataset.proj);
+    });
+  });
+
+  document.querySelectorAll('.vp-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.vp-btn').forEach(b => b.classList.toggle('active', b === btn));
+      previewFrame.dataset.vp = btn.dataset.vp;
+    });
+  });
+
+  renderProject('playground');
+})();
+</script>
+</body>
+</html>

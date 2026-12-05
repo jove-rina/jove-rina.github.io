@@ -91,7 +91,7 @@ export function renderHome(
           ${data.heroPanel.items
             .map(
               (item, i) => `<li>
-            <a class="ledger-row" href="${esc(item.href)}">
+            <a class="ledger-row" href="${esc(item.href)}" data-transition-title="${esc(item.name)}">
               <span class="ledger-idx">${String(i + 1).padStart(2, '0')}</span>
               <span class="ledger-name">${esc(item.name)}</span>
               <span class="ledger-meta">${esc(item.meta)}</span>
@@ -124,7 +124,7 @@ export function renderHome(
       const span = row.tier === 'flagship' ? (place === 0 ? 'span-7' : 'span-5') : row.tier === 'featured' ? 'span-6' : 'span-4'
       const preview = row.tier === 'flagship' && row.item.schematic ? `<div class="schematic">${schematic(row.item.schematic)}</div>` : ''
       const iconSlot = row.tier === 'flagship' ? '' : `<span class="bento-icon">${icon(row.item.icon)}</span>`
-      return `<a class="bento-card specular-card tier-${row.tier} ${span} reveal" href="/projects/${esc(row.item.slug)}/" data-group="${esc(row.group)}">
+      return `<a class="bento-card specular-card tier-${row.tier} ${span} reveal" href="/projects/${esc(row.item.slug)}/" data-group="${esc(row.group)}" data-transition-title="${esc(row.item.name)}">
         ${preview}
         <div class="bento-body">
           <div class="bento-top">

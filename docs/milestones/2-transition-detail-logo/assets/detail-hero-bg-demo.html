@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>里程碑 2 · 详情页纯 CSS+SVG 星云余韵背景 Demo（零 Three.js）</title>
+<style>
+  :root {
+    --bg-canvas: #09090b;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181d;
+    --bg-well: #08080b;
+    --bg-overlay: rgba(9, 9, 11, 0.84);
+    --bg-amber-tint: #15120e;
+    --bg-amber-badge: #241c11;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-amber: rgba(232, 168, 85, 0.52);
+
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    --brand-amber: #e8a855;
+    --brand-amber-bright: #f7d49c;
+    --signal-teal: #5eead4;
+
+    --gradient-rim: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.58) 50%, transparent 100%);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ease-impact: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    z-index: 100;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0 32px;
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-group { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; }
+  .brand-group svg { width: 24px; height: 24px; }
+  .brand-group .sep { color: var(--text-muted); font-family: var(--font-mono); font-weight: 400; }
+
+  .compare-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mode-btn {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    transition: all 180ms ease;
+  }
+  .mode-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .mode-btn.active {
+    background: var(--bg-amber-badge);
+    border-color: var(--border-amber);
+    color: var(--brand-amber);
+  }
+
+  /* ══════════════════════════════════════════════ */
+  /* PURE CSS + SVG NEBULA ECHO (NO THREE.JS/CANVAS)*/
+  /* ══════════════════════════════════════════════ */
+  .detail-hero {
+    position: relative;
+    padding: 116px 32px 72px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 420ms ease;
+  }
+  body.mode-legacy .hero-backdrop { opacity: 0; }
+
+  /* Layer 1: Pure CSS Layered Nebula Glow + Horizon Fade */
+  .css-nebula-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(48% 68% at 69% 28%, rgba(232, 168, 85, 0.19) 0%, rgba(138, 84, 34, 0.08) 44%, transparent 76%),
+      radial-gradient(36% 52% at 84% 16%, rgba(247, 212, 156, 0.07) 0%, transparent 70%),
+      radial-gradient(60% 40% at 50% 0%, rgba(255, 255, 255, 0.025) 0%, transparent 100%);
+    animation: nebulaBreath 12s ease-in-out infinite alternate;
+  }
+  @keyframes nebulaBreath {
+    0%   { opacity: 0.88; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.03); }
+  }
+
+  /* Layer 2: Pure SVG Orbital Arcs & Sparse Vector Stardust */
+  .orbital-arcs {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .arc-rotate {
+    transform-box: view-box;
+    transform-origin: 980px 150px;
+    animation: slowOrbit 90s linear infinite;
+  }
+  @keyframes slowOrbit { to { transform: rotate(360deg); } }
+
+  .svg-star-a { animation: starPulse 5.2s ease-in-out infinite; }
+  .svg-star-b { animation: starPulse 7.4s ease-in-out 1.8s infinite; }
+  @keyframes starPulse {
+    0%, 100% { opacity: 0.22; }
+    50% { opacity: 0.62; }
+  }
+
+  /* Layer 3: Text Legibility & Bottom Seam Fade */
+  .hero-legibility-mask {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(9, 9, 11, 0.88) 0%, rgba(9, 9, 11, 0.45) 45%, transparent 100%),
+      linear-gradient(180deg, rgba(9, 9, 11, 0.25) 0%, transparent 35%, #09090b 100%);
+  }
+
+  /* Foreground */
+  .container { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
+    gap: 40px;
+    align-items: center;
+  }
+
+  .back-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(21, 18, 14, 0.85);
+    border: 1px solid #3d2e1a;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--brand-amber);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin-bottom: 14px;
+  }
+  .lead { font-size: 15.5px; color: var(--text-secondary); max-width: 520px; margin-bottom: 26px; }
+
+  .install-box {
+    background: rgba(17, 17, 20, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 480px;
+  }
+  .install-bar {
+    height: 38px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+  .install-body {
+    padding: 14px 16px;
+    background: rgba(8, 8, 11, 0.86);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  /* Right Stage Card */
+  .stage-card {
+    position: relative;
+    background: rgba(17, 17, 20, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  .stage-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 24px; right: 24px; height: 1px;
+    background: var(--gradient-rim);
+    opacity: 0.6;
+  }
+  .stage-head {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .pipe-bus {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+  .pipe-node {
+    background: rgba(24, 24, 29, 0.88);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    padding: 13px 14px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pipe-node.active { background: var(--bg-amber-tint); border-color: var(--border-amber); }
+  .node-idx { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .pipe-node.active .node-idx { color: var(--brand-amber); }
+  .node-title { font-size: 13.5px; font-weight: 600; }
+
+  .pipe-link { display: flex; align-items: center; }
+  .pipe-wire { width: 100%; height: 1.5px; background: rgba(255, 255, 255, 0.12); }
+  .pipe-link.lit .pipe-wire { background: rgba(232, 168, 85, 0.42); }
+
+  .inspector {
+    background: rgba(8, 8, 11, 0.88);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .inspector-bar {
+    height: 34px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--brand-amber);
+  }
+  .inspector-body {
+    padding: 14px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+  .inspector-foot {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .lower-body {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 32px 84px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .explain-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .explain-card h3 { font-size: 15.5px; margin-bottom: 6px; }
+  .explain-card p { font-size: 13px; color: var(--text-secondary); }
+
+  body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  @media (max-width: 960px) {
+    .nav, .detail-hero, .lower-body { padding-left: 20px; padding-right: 20px; }
+    .detail-grid, .lower-body { grid-template-columns: 1fr; }
+    .pipe-bus { grid-template-columns: 1fr; gap: 8px; }
+    .pipe-link { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand-group">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+        <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+        <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+      </svg>
+      <span>Jove Rina</span>
+      <span class="sep">/</span>
+      <span>Rina Hermes ACP</span>
+    </div>
+
+    <div class="compare-bar">
+      <button class="mode-btn active" id="btn-echo">✦ 纯 CSS+SVG 星云余韵（推荐）</button>
+      <button class="mode-btn" id="btn-legacy">对比：旧版纯黑背景</button>
+      <button class="mode-btn" id="btn-reduced">Reduced: OFF</button>
+    </div>
+  </div>
+</header>
+
+<section class="detail-hero">
+  <!-- PURE CSS + SVG BACKDROP (ZERO THREE.JS / ZERO WEBGL / ZERO CANVAS) -->
+  <div class="hero-backdrop" aria-hidden="true">
+    <div class="css-nebula-glow"></div>
+
+    <svg class="orbital-arcs" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <radialGradient id="arcFade" cx="68%" cy="29%" r="58%">
+          <stop offset="0%" stop-color="#E8A855" stop-opacity="0.22"/>
+          <stop offset="55%" stop-color="#F4F4F6" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Orbital Telemetry Rings -->
+      <circle cx="980" cy="150" r="240" stroke="url(#arcFade)" stroke-width="1"/>
+      <circle cx="980" cy="150" r="390" stroke="url(#arcFade)" stroke-width="1" stroke-dasharray="6 10"/>
+      <g class="arc-rotate">
+        <path d="M 980 -190 A 340 340 0 0 1 1320 150" stroke="rgba(232,168,85,0.14)" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="1320" cy="150" r="2.5" fill="#E8A855" fill-opacity="0.5"/>
+      </g>
+
+      <!-- Sparse Static/CSS-Twinkle Vector Stardust -->
+      <g>
+        <circle class="svg-star-a" cx="620" cy="76" r="1.1" fill="#F4F4F6"/>
+        <circle class="svg-star-b" cx="745" cy="138" r="1.3" fill="#E8A855"/>
+        <circle class="svg-star-a" cx="842" cy="54" r="0.9" fill="#F4F4F6"/>
+        <circle class="svg-star-b" cx="910" cy="212" r="1.1" fill="#F4F4F6"/>
+        <circle class="svg-star-a" cx="1040" cy="72" r="1.4" fill="#E8A855"/>
+        <circle class="svg-star-b" cx="1165" cy="118" r="1.0" fill="#F4F4F6"/>
+        <circle class="svg-star-a" cx="1280" cy="64" r="1.2" fill="#F4F4F6"/>
+        <circle class="svg-star-b" cx="1352" cy="224" r="1.3" fill="#E8A855"/>
+        <circle class="svg-star-a" cx="790" cy="294" r="1.0" fill="#F4F4F6"/>
+        <circle class="svg-star-b" cx="1120" cy="316" r="1.1" fill="#F4F4F6"/>
+        <circle class="svg-star-a" cx="1248" cy="368" r="0.9" fill="#E8A855"/>
+        <circle class="svg-star-b" cx="540" cy="204" r="0.9" fill="#F4F4F6"/>
+      </g>
+    </svg>
+
+    <div class="hero-legibility-mask"></div>
+  </div>
+
+  <div class="container">
+    <div class="detail-grid">
+      <div>
+        <div class="back-chip">IDE PLUGIN · VS CODE / CURSOR · v0.3.2</div>
+        <h1>Rina Hermes ACP</h1>
+        <p class="lead">在 VS Code / Cursor 侧边栏直接与 Hermes Agent 协作：流式回复、代码块一键插入、权限审批与 MCP 转发。</p>
+        <div class="install-box">
+          <div class="install-bar"><span>QUICK START · CLI / EXTENSION</span><span style="color:var(--brand-amber)">Copy</span></div>
+          <div class="install-body"><span style="color:var(--brand-amber);margin-right:8px">$</span>hermes acp --check</div>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-head">PIPELINE</div>
+        <div class="pipe-bus">
+          <div class="pipe-node">
+            <div class="node-idx">01</div>
+            <div class="node-title">IDE 侧边栏</div>
+          </div>
+          <div class="pipe-link lit"><div class="pipe-wire"></div></div>
+          <div class="pipe-node active">
+            <div class="node-idx">02</div>
+            <div class="node-title">L0–L5 网关</div>
+          </div>
+          <div class="pipe-link"><div class="pipe-wire"></div></div>
+          <div class="pipe-node">
+            <div class="node-idx">03</div>
+            <div class="node-title">精准落盘</div>
+          </div>
+        </div>
+        <div class="inspector">
+          <div class="inspector-bar">hermes-acp.gateway</div>
+          <div class="inspector-body">
+            <div>[L0-L5] runtime: <span style="color:var(--signal-teal)">hermes verified ✓</span></div>
+            <div>[GATE] tool: <span style="color:var(--brand-amber)">write_file</span> -> awaiting approval</div>
+            <div>mcp_forward: <span style="color:var(--text-primary)">stdio / sse enabled</span></div>
+          </div>
+          <div class="inspector-foot">运行环境 L0–L5 自愈探测，敏感写入操作经人工审批后放行。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lower-body">
+  <div class="explain-card">
+    <h3>零 Three.js / 零 WebGL</h3>
+    <p>完全使用纯 CSS 多层 `radial-gradient` + 静态轻量 SVG 轨道线实现，不创建 WebGL 上下文，7 个详情页切换零 GPU 启动延迟。</p>
+  </div>
+  <div class="explain-card">
+    <h3>宇宙视觉一脉相承</h3>
+    <p>右上角的暖琥珀光晕、微星点与 `1px` 轨道弧线直接呼应首页星云与 `Solaris Orbit`，解决切入详情页时的黑屏割裂感。</p>
+  </div>
+  <div class="explain-card">
+    <h3>左暗右透，护航阅读</h3>
+    <p>左侧渐进遮罩保证标题与安装命令保持 `18:1` 高对比度；右侧微光透过毛玻璃检视台，既有景深又绝对克制。</p>
+  </div>
+</section>
+
+<script>
+(() => {
+  const btnEcho = document.getElementById('btn-echo');
+  const btnLegacy = document.getElementById('btn-legacy');
+  const btnRed = document.getElementById('btn-reduced');
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  btnEcho.addEventListener('click', () => {
+    document.body.classList.remove('mode-legacy');
+    btnEcho.classList.add('active');
+    btnLegacy.classList.remove('active');
+  });
+  btnLegacy.addEventListener('click', () => {
+    document.body.classList.add('mode-legacy');
+    btnLegacy.classList.add('active');
+    btnEcho.classList.remove('active');
+  });
+  btnRed.addEventListener('click', () => {
+    reducedMotion = !reducedMotion;
+    document.body.classList.toggle('reduced-motion', reducedMotion);
+    btnRed.textContent = reducedMotion ? 'Reduced: ON' : 'Reduced: OFF';
+    btnRed.classList.toggle('active', reducedMotion);
+  });
+})();
+</script>
+</body>
+</html>

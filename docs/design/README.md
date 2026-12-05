@@ -6,6 +6,6 @@
 | --- | --- | --- | --- |
 | `brand/` | [品牌](./brand/README.md) | [01-brand-system.svg](./brand/01-brand-system.svg) | 1440×980 |
 | `pages/` | [首页](./pages/home.md) | [02-home-desktop.svg](./pages/02-home-desktop.svg)、[04-home-mobile.svg](./pages/04-home-mobile.svg) | 1440×2400、390×1540 |
-| `pages/` | [项目页](./pages/project.md) | [03-project-detail-desktop.svg](./pages/03-project-detail-desktop.svg) | 1440×1780 |
+| `pages/` | [项目页](./pages/project.md) | 现行规则在 `project.md`，概览原型在 `docs/demos/detail-overview/`。`03-project-detail-desktop.svg` 只留给里程碑 1 的归档链接 | — |
 
 交互原型在 `docs/demos/`。

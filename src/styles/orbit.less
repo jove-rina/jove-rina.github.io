@@ -20,26 +20,45 @@
   transform-origin: 16px 16px;
 }
 
+.nav-beam {
+  stroke: var(--brand-amber);
+  stroke-dasharray: 10 69;
+  stroke-dashoffset: 79;
+  filter: drop-shadow(0 0 5px rgba(232, 168, 85, 0.7));
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.nav-brand .solaris-outer {
+  transition: stroke 420ms var(--ease-impact);
+}
+
 .nav-brand .nav-orbit {
-  transition: transform 980ms var(--ease-impact);
+  transition: transform 680ms var(--ease-slingshot);
 }
 
-.nav-brand:hover .nav-orbit { transform: rotate(220deg); }
-
-.nav-brand .nav-core {
-  transition: transform 480ms var(--ease-logo-spring), filter 480ms ease;
+.nav-brand:is(:hover, :focus-visible) .solaris-outer {
+  stroke: rgba(244, 244, 246, 0.22);
 }
 
-.nav-brand:hover .nav-core {
-  transform: scale(1.2);
-  filter: drop-shadow(0 0 6px rgba(232, 168, 85, 0.85));
+.nav-brand:is(:hover, :focus-visible) .nav-beam {
+  opacity: 1;
+  animation: orbit-sling-outer 2.7s var(--ease-slingshot) infinite;
 }
 
-.nav-brand.catching .nav-orbit {
+.nav-brand:is(:hover, :focus-visible) .nav-orbit {
+  animation: orbit-sling-inner 2.7s var(--ease-slingshot) infinite;
+}
+
+.nav-brand:is(:hover, :focus-visible) .nav-core {
+  animation: orbit-core-gravity 2.7s ease-in-out infinite;
+}
+
+.nav-brand.catching:not(:hover):not(:focus-visible) .nav-orbit {
   animation: nav-catch-spin 1050ms var(--ease-impact) 1;
 }
 
-.nav-brand.catching .nav-core {
+.nav-brand.catching:not(:hover):not(:focus-visible) .nav-core {
   animation: nav-catch-core 900ms var(--ease-logo-spring) 1;
 }
 
@@ -255,6 +274,26 @@ html.js body:not(.text-play) .line-stellar,
 html.js body:not(.text-play) .hero-lead-wrap {
   opacity: 0;
 }
+
+body.text-instant .g-char,
+body.text-instant .s-char,
+body.text-instant .grow-seed,
+body.text-instant .hero-lead-wrap .hero-lead {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+  animation: none;
+}
+
+body.text-instant .hero-lead-wrap .hero-lead { letter-spacing: 0.03em; }
+
+body.text-instant .s-char { animation: star-ignite 4.6s ease-in-out infinite; }
+
+body.text-instant .glimmer-sweep,
+body.text-instant .star-ring { animation: none; opacity: 0; }
+
+body.text-instant .grow-seed { box-shadow: 0 0 12px rgba(232, 168, 85, 0.65); }
 
 .g-char,
 .s-char {
@@ -721,6 +760,9 @@ body.text-play .hero-lead-wrap .hero-lead {
   .slingshot-core,
   .gyro-plane-1,
   .gyro-plane-2,
+  .nav-beam,
+  .nav-brand:is(:hover, :focus-visible) .nav-orbit,
+  .nav-brand:is(:hover, :focus-visible) .nav-core,
   .radar-ping,
   .mini-orbit,
   .mini-beam,
@@ -729,7 +771,21 @@ body.text-play .hero-lead-wrap .hero-lead {
   }
 
   .slingshot-outer-beam,
-  .mini-beam {
+  .mini-beam,
+  .nav-beam {
     opacity: 0 !important;
+  }
+
+  .nav-brand:is(:hover, :focus-visible) .solaris-outer {
+    stroke: #f4f4f6 !important;
+  }
+
+  .nav-brand:is(:hover, :focus-visible) .nav-orbit {
+    transform: none !important;
+  }
+
+  .nav-brand:is(:hover, :focus-visible) .nav-core {
+    transform: scale(1.2) !important;
+    filter: drop-shadow(0 0 6px rgba(232, 168, 85, 0.85)) !important;
   }
 }
