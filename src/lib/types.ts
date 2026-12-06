@@ -81,6 +81,8 @@ export interface Cta {
 
 export interface Screenshot {
   src: string
+  /** 英文界面使用另一张图时填写；不填则中英文共用 src。 */
+  srcEn?: string
   alt: string
   caption?: L10n
   size?: 'wide' | 'half'
@@ -102,7 +104,7 @@ export type Section =
     }
   | { type: 'text'; id?: string; label: L10n; title: L10n; desc?: L10n; html: L10n }
   | { type: 'repo'; id?: string; label: L10n; name: string; href: string }
-  | { type: 'screenshots'; id?: string; label: L10n; title: L10n; desc?: L10n; items: Screenshot[] }
+  | { type: 'screenshots'; id?: string; label: L10n; title: L10n; desc?: L10n; viewports?: boolean; plainHead?: boolean; items: Screenshot[] }
 
 export interface ProjectPage {
   slug: string
@@ -140,7 +142,9 @@ export interface HomeProject {
   icon: IconName
   name: string
   desc: L10n
-  meta: string[]
+  meta: LocalText[]
+  /** 旗舰卡顶部大图；填写后优先于 schematic。 */
+  banner?: string
   tier?: ProjectTier
   schematic?: SchematicKind
 }
@@ -166,7 +170,7 @@ export interface HomeData {
     label: L10n
     count: string
     note: L10n
-    items: { name: string; meta: string; href: string; tone: Tone }[]
+    items: { name: string; meta: LocalText; href: string; tone: Tone }[]
   }
   marquee: string[]
   stack: string[]

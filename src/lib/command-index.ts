@@ -23,7 +23,7 @@ export function buildCommandIndex(projects: ProjectPage[], home: HomeData): Comm
         href: `/projects/${project.slug}/`,
         zh: card?.desc.zh || project.description.zh,
         en: card?.desc.en || project.description.en,
-        tags: [...(card?.meta ?? []), ...project.hero.badges.map((badge) => badge.text), ...project.slug.split('-')],
+        tags: [...(card?.meta ?? []).flatMap((meta) => (typeof meta === 'string' ? [meta] : [meta.zh, meta.en])), ...project.hero.badges.map((badge) => badge.text), ...project.slug.split('-')],
         copy: tab?.copy || project.hero.install.copy || project.repo,
       }
     })

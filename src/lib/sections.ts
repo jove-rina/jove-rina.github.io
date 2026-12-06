@@ -13,6 +13,7 @@ import type {
   Stage,
   Stat,
   Step,
+  Screenshot,
 } from './types'
 
 const COPY: Record<string, L10n> = {
@@ -373,6 +374,13 @@ function header(s: { label?: L10n; title: L10n; desc?: L10n }, loc: Loc, base: s
   })
 }
 
+function shotImg(shot: Screenshot, lazy = false): string {
+  const lazyAttr = lazy ? ' loading="lazy"' : ''
+  const zh = `<img src="${esc(shot.src)}" alt="${esc(shot.alt)}"${lazyAttr} />`
+  if (!shot.srcEn) return zh
+  return `<img class="shot-lang--zh" src="${esc(shot.src)}" alt="${esc(shot.alt)}"${lazyAttr} /><img class="shot-lang--en" src="${esc(shot.srcEn)}" alt="${esc(shot.alt)}"${lazyAttr} />`
+}
+
 export function renderSection(s: Section, loc: Loc, index: number): string {
   const base = s.id ?? `s${index}`
   switch (s.type) {
@@ -470,23 +478,31 @@ export function renderSection(s: Section, loc: Loc, index: number): string {
       const [primary, ...rest] = s.items
       if (!primary) return ''
       const caption = primary.caption
+      const showViewports = s.viewports !== false
+      const head = s.plainHead
+        ? `<div class="section-head is-plain"><div class="section-head-copy">${loc.el('h2', `${base}.title`, s.title)}</div></div>`
+        : header(s, loc, base, index)
       return `<section class="section" id="${base}">
   <div class="wrap">
-    ${header(s, loc, base, index)}
+    ${head}
     <figure class="stage specular-card reveal" data-stage>
-      <div class="stage-bar">
+      <div class="stage-bar${showViewports ? '' : ' is-plain'}">
         <span class="stage-file">${caption ? loc.span(`${base}.cap0`, caption) : esc(primary.alt)}</span>
-        <div class="viewport-switch" role="group" aria-label="Viewport">
+        ${
+          showViewports
+            ? `<div class="viewport-switch" role="group" aria-label="Viewport">
           <span class="vp-thumb" aria-hidden="true"></span>
           <button type="button" data-viewport-btn data-viewport="desktop" aria-pressed="true">${loc.span('stage.desktop', COPY['stage.desktop'])}</button>
           <button type="button" data-viewport-btn data-viewport="tablet" aria-pressed="false">${loc.span('stage.tablet', COPY['stage.tablet'])}</button>
           <button type="button" data-viewport-btn data-viewport="mobile" aria-pressed="false">${loc.span('stage.mobile', COPY['stage.mobile'])}</button>
         </div>
-        <span class="stage-status"><i class="pulse-dot"></i>${loc.span('stage.live', COPY['stage.live'])}</span>
+        <span class="stage-status"><i class="pulse-dot"></i>${loc.span('stage.live', COPY['stage.live'])}</span>`
+            : ''
+        }
       </div>
       <div class="stage-frame" data-stage-frame data-viewport="desktop">
         <div class="stage-loader">${solarisSlingshot()}<span class="stage-loader-label" ${loc.attr('stage.sync', COPY['stage.sync'])}>${COPY['stage.sync'].zh}</span></div>
-        <div class="stage-shot"><img src="${esc(primary.src)}" alt="${esc(primary.alt)}" /></div>
+        <div class="stage-shot">${shotImg(primary)}</div>
       </div>
     </figure>
     ${
@@ -494,7 +510,7 @@ export function renderSection(s: Section, loc: Loc, index: number): string {
         ? `<div class="shot-grid">${rest
             .map(
               (shot, i) => `<figure class="shot-card reveal">
-          <img src="${esc(shot.src)}" alt="${esc(shot.alt)}" loading="lazy" />
+          ${shotImg(shot, true)}
           ${shot.caption ? `<figcaption ${loc.attr(`${base}.cap${i + 1}`, shot.caption)}>${shot.caption.zh}</figcaption>` : ''}
         </figure>`,
             )

@@ -4,13 +4,13 @@ import { schematic } from './schematics'
 import { introCelestial } from './brand'
 import { renderCommandDock, renderFooter, renderHomeNav, renderMotionChrome, sectionHead, sharedDict } from './sections'
 import type { CommandEntry } from './command-index'
-import type { HomeData, HomeProject, ProjectTier } from './types'
+import type { HomeData, HomeProject, LocalText, ProjectTier } from './types'
 
 const RANK = [
+  'rinova-devtools',
   'rinova-playground',
   'rina-hermes-acp',
   'rinova-void',
-  'rinova-devtools',
   'hermes-windows-migration',
   'hermes-wechat-integration',
   'axure-utilities',
@@ -30,6 +30,10 @@ function tierOf(item: HomeProject, index: number): ProjectTier {
 
 function formatDate(date: string): string {
   return date.replace(/^(\d{4})-(\d{2})$/, '$1.$2')
+}
+
+function metaText(loc: Loc, key: string, value: LocalText): string {
+  return typeof value === 'string' ? esc(value) : loc.span(key, value)
 }
 
 export function renderHome(
@@ -94,7 +98,7 @@ export function renderHome(
             <a class="ledger-row" href="${esc(item.href)}" data-transition-title="${esc(item.name)}">
               <span class="ledger-idx">${String(i + 1).padStart(2, '0')}</span>
               <span class="ledger-name">${esc(item.name)}</span>
-              <span class="ledger-meta">${esc(item.meta)}</span>
+              <span class="ledger-meta">${metaText(loc, `hero.panel.meta${i}`, item.meta)}</span>
               ${icon('arrow-up-right', 'ico ico-xs ledger-arrow')}
             </a>
           </li>`,
@@ -122,14 +126,21 @@ export function renderHome(
       const place = seen[row.tier]
       seen[row.tier] += 1
       const span = row.tier === 'flagship' ? (place === 0 ? 'span-7' : 'span-5') : row.tier === 'featured' ? 'span-6' : 'span-4'
-      const preview = row.tier === 'flagship' && row.item.schematic ? `<div class="schematic">${schematic(row.item.schematic)}</div>` : ''
+      const preview =
+        row.tier === 'flagship'
+          ? row.item.banner
+            ? `<div class="schematic is-banner"><img class="schematic-banner" src="${esc(row.item.banner)}" alt="" loading="lazy" /></div>`
+            : row.item.schematic
+              ? `<div class="schematic">${schematic(row.item.schematic)}</div>`
+              : ''
+          : ''
       const iconSlot = row.tier === 'flagship' ? '' : `<span class="bento-icon">${icon(row.item.icon)}</span>`
       return `<a class="bento-card specular-card tier-${row.tier} ${span} reveal" href="/projects/${esc(row.item.slug)}/" data-group="${esc(row.group)}" data-transition-title="${esc(row.item.name)}">
         ${preview}
         <div class="bento-body">
           <div class="bento-top">
             ${iconSlot}
-            <span class="bento-kicker">${row.item.meta.map((meta) => esc(meta)).join(' · ')}</span>
+            <span class="bento-kicker">${row.item.meta.map((meta, mi) => metaText(loc, `projects.card.${row.item.slug}.meta${mi}`, meta)).join(' · ')}</span>
             ${icon('arrow-up-right', 'ico ico-xs bento-arrow')}
           </div>
           <h3>${esc(row.item.name)}</h3>

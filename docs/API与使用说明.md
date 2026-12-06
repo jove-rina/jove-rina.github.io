@@ -61,7 +61,7 @@ interface L10n {
 - `qa`：问答 / 表格。
 - `text`：自由 HTML 文本。
 - `repo`：仓库卡片。
-- `screenshots`：截图与图注。
+- `screenshots`：截图与图注。条目可选 `srcEn`；填写后中文界面用 `src`、英文界面用 `srcEn`，按 `html[lang]` 切换，`alt` 共用。区块可选 `viewports: false` 隐藏桌面 / 平板 / 手机切换与右侧状态，`plainHead: true` 只显示标题（不显示序号 / 眉标与右侧说明）。
 
 新增区块类型属于数据契约变更，必须同次更新本文、`CHANGELOG.md`、渲染器与类型检查。
 
@@ -79,8 +79,11 @@ interface L10n {
 | --- | --- |
 | `tier` | `flagship`、`featured` 或 `compact`。不填时按分组摊平后的位置：前 2 个旗舰、其后 2 个重点、其余精密卡 |
 | `schematic` | `playground`、`ide-acp`、`desktop` 或 `devtools`。只有旗舰卡会画出对应线框 |
+| `banner` | 旗舰卡顶部大图路径，填写后优先于 `schematic`；图片放在 `.schematic` 的 162px 槽位内 |
 
 `Stat` 可选 `sub` 与 `highlight`。`highlight: true` 时数字使用品牌琥珀色。
+
+`HomeProject.meta` 与 `heroPanel.items[].meta` 的条目可以是字符串或 `{ zh, en }`；用后者时随界面语言切换（如「未发布 / Unreleased」）。
 
 `HomeData.phrases` 与 `HomeData.marquee` 仍保留在类型和数据中，当前页面不渲染。`heroPanel.items[].tone` 同样保留，不决定颜色。
 
@@ -137,7 +140,7 @@ interface L10n {
 - `public/` 下文件会原样复制到 `dist/`。
 - 浏览器图标放在 `public/` 根目录：`favicon-32x32.png`（32×32）、`favicon-64x64.png`（64×64）、`apple-touch-icon.png`（180×180）。三张都是背景透明的 Solaris Orbit。首页和各项目页用站点根路径引用。
 - 项目截图建议放 `public/projects/<slug>/`。
-- 引用路径使用站点根路径，例如 `/projects/rinova-devtools/panel-dark.png`。
+- 引用路径使用站点根路径，例如 `/projects/rinova-devtools/panel-showcase.zh-CN.svg`。
 - 新增图片时应提供有意义的中英文 alt 或图注；装饰性内容不得替代关键信息。
 
 ## 6. 部署

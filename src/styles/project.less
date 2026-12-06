@@ -410,6 +410,8 @@
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.stage-bar.is-plain { grid-template-columns: 1fr; }
+
 .stage-file,
 .stage-status {
   color: var(--text-secondary);
@@ -476,6 +478,14 @@
 .shot-card figcaption,
 .stage-file { color: var(--text-muted); }
 .shot-card figcaption { margin-top: 8px; font-size: 12px; }
+
+/* 中英文各一张截图：按 html lang 切换 */
+.stage-shot .shot-lang--en,
+.shot-card .shot-lang--en { display: none; }
+html[lang='en'] .stage-shot .shot-lang--zh,
+html[lang='en'] .shot-card .shot-lang--zh { display: none; }
+html[lang='en'] .stage-shot .shot-lang--en,
+html[lang='en'] .shot-card .shot-lang--en { display: block; }
 
 .feature-grid {
   display: grid;

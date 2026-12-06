@@ -28,8 +28,8 @@ export const home: HomeData = {
     count: '04',
     note: { zh: '全部开源 · MIT / CC0 · 持续交付', en: 'All open source · MIT / CC0 · Shipping continuously' },
     items: [
-      { name: 'Rinova Playground', meta: 'npm 0.1.5', href: '/projects/rinova-playground/', tone: 'pink' },
-      { name: 'Rinova Devtools', meta: 'v0.1.0', href: '/projects/rinova-devtools/', tone: 'cyan' },
+      { name: 'Rinova Devtools', meta: 'v1.0.1', href: '/projects/rinova-devtools/', tone: 'cyan' },
+      { name: 'Rinova Playground', meta: { zh: '未发布', en: 'Unreleased' }, href: '/projects/rinova-playground/', tone: 'pink' },
       { name: 'Void', meta: 'v0.4.0', href: '/projects/rinova-void/', tone: 'green' },
       { name: 'Rina Hermes ACP', meta: 'v0.3.2', href: '/projects/rina-hermes-acp/', tone: 'orange' },
     ],
@@ -50,6 +50,19 @@ export const home: HomeData = {
         count: { zh: '3 个项目', en: '3 projects' },
         items: [
           {
+            slug: 'rinova-devtools',
+            icon: 'panel-left',
+            name: 'Rinova Devtools',
+            desc: {
+              zh: '框架无关的前端调试面板：配置、网络重放、存储、日志与快捷操作，内置双语与命令面板，一行接入任意 Web 应用。',
+              en: 'Framework-agnostic debugging panel: config, request replay, storage, logs and actions, with built-in i18n and a command palette — one line in any web app.',
+            },
+            meta: ['npm 1.0.1', 'Shadow DOM', { zh: '36 组件', en: '36 components' }],
+            banner: '/projects/rinova-devtools/home-banner.svg',
+            tier: 'flagship',
+            schematic: 'devtools',
+          },
+          {
             slug: 'rinova-playground',
             icon: 'blocks',
             name: 'Rinova Playground',
@@ -57,21 +70,9 @@ export const home: HomeData = {
               zh: '面向 Vue3 的「文件即场景」组件演示框架：放一个 .vue 就生成侧栏、源码、输入/输出与 API 文档。',
               en: 'Vue 3 component playground where one .vue file becomes a scene — sidebar, source, I/O and API docs included.',
             },
-            meta: ['Vue 3', 'Vite 8', 'npm 0.1.5'],
+            meta: ['Vue 3', 'Vite 8', { zh: '未发布', en: 'Unreleased' }],
             tier: 'flagship',
             schematic: 'playground',
-          },
-          {
-            slug: 'rinova-devtools',
-            icon: 'panel-left',
-            name: 'Rinova Devtools',
-            desc: {
-              zh: '框架无关的前端调试面板：配置、网络、存储、日志与插件扩展，一行接入任意 Web 应用。',
-              en: 'Framework-agnostic debugging panel: config, network, storage, logs and plugins — one line to mount in any web app.',
-            },
-            meta: ['Vanilla TS', 'Shadow DOM', 'v0.1.0'],
-            tier: 'featured',
-            schematic: 'devtools',
           },
           {
             slug: 'rinova-void',
@@ -165,21 +166,21 @@ export const home: HomeData = {
     },
     items: [
       {
-        date: '2026-11',
-        project: 'Rinova Devtools v0.1.0',
+        date: '2026-12',
+        project: 'Rinova Devtools 1.0.1',
         href: '/projects/rinova-devtools/',
         text: {
-          zh: '框架无关调试面板首发：Shadow DOM 隔离、网络重放、插件扩展；117 + 5 项测试通过，gzip 30.5KB。',
-          en: 'First release of the framework-agnostic panel: Shadow DOM isolation, request replay, plugins; 117 + 5 tests green, 30.5KB gzip.',
+          zh: '1.0.1 更新官方中英文配图与 README 徽标；1.0 首个稳定版带来中英双语、⌘K 命令面板、列表键盘导航、5 套主题与 5 个像素角色。',
+          en: '1.0.1 refreshes the official bilingual artwork and README badges; the first stable release brings bilingual UI, a ⌘K command palette, keyboard navigation, five themes and five pixel mascots.',
         },
       },
       {
         date: '2026-11',
-        project: 'Rinova Playground 0.3',
+        project: 'Rinova Playground',
         href: '/projects/rinova-playground/',
         text: {
-          zh: '新增 API 契约表（Props / Events / Slots / Exposes / Types）、Markdown 内容页与预览宽度切换；npm 稳定版 0.1.5。',
-          en: 'API contract tabs (Props / Events / Slots / Exposes / Types), Markdown pages and preview widths; npm stable is 0.1.5.',
+          zh: '尚未发布：新增 API 契约表（Props / Events / Slots / Exposes / Types）、Markdown 内容页与预览宽度切换。',
+          en: 'Unreleased: API contract tabs (Props / Events / Slots / Exposes / Types), Markdown pages and preview width switching.',
         },
       },
       {

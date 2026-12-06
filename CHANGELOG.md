@@ -4,8 +4,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- 截图条目支持可选的 `srcEn`：中文界面用 `src`，英文界面用 `srcEn`，按 `html[lang]` 切换，`alt` 共用。Devtools 项目页因此直接使用产品仓库 `docs/assets` 里的中英文官方图。
+- `screenshots` 区块支持 `viewports: false`（隐藏桌面 / 平板 / 手机切换与右侧状态）和 `plainHead: true`（只显示标题，不显示序号 / 眉标与右侧说明）。
+- 首页 `HomeProject.meta` 与 `heroPanel.items[].meta` 支持 `{ zh, en }`，Playground 的未发布标记随语言显示「未发布 / Unreleased」，Devtools 的「36 组件」也改为双语。
+- 首页旗舰卡支持可选的 `banner` 大图，优先于 `schematic`；Devtools 卡片改用 `public/projects/rinova-devtools/home-banner.svg`（640×162）。
+
 ### Changed
 
+- Devtools 项目页与首页卡更新到 1.0.1：版本、npm 安装命令、36 个内置组件、中英双语、⌘K 命令面板、列表键盘导航、5 套主题与 5 个像素角色等特性同步到页面；架构标题改为「Vue / React 组件」；界面图改用官方中英文 SVG，并直接显示、不再带桌面 / 平板 / 手机切换。核心包体积改为 1.0 实测的 124KB（minified gzip），旧的 30.5KB / 小于 35KB 口径已不适用于当前版本。
+- 首页「Rinova 工具链」把 Devtools 放在第一位并升为旗舰卡；Rinova Playground 退到第二位，版本标记改为「未发布」，最近更新文案同步为尚未发布。
 - 浏览器图标改为背景透明的 Solaris Orbit PNG（32、64、180），不再使用带深黑圆角底的内联 SVG。
 - 从项目页返回首页时不再播放三幕入场，直接显示落位后的首屏。直接打开或刷新首页仍会播放。
 - 首页「关于」标题右侧的介绍保持单行。联系方式去掉「反馈 Issue」。
