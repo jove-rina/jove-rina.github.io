@@ -8,6 +8,15 @@ const ROOT = import.meta.dirname
 /** Cloudflare Web Analytics：手动模式的 beacon，仅构建期注入。 */
 const BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js'
 const TRACKED_HOST = 'app.jove-rina.top'
+/**
+ * token 会随页面源码公开，这是官方设计；仓库变量 `CF_BEACON_TOKEN` 有值时优先，
+ * 便于轮换而不用改代码。默认值是 `app.jove-rina.top` 这个站点的 token。
+ */
+const DEFAULT_BEACON_TOKEN = 'b93c31d8e1204ad4b12fd4ca265010ee'
+
+function beaconToken(): string {
+  return (process.env.CF_BEACON_TOKEN ?? '').trim() || DEFAULT_BEACON_TOKEN
+}
 
 function beaconSnippet(token: string): string {
   // JSON.stringify 两次：外层是内联脚本里的 JS 字符串字面量，内容才是 data-cf-beacon 需要的 JSON。
@@ -25,7 +34,7 @@ function beaconSnippet(token: string): string {
 }
 
 function analyticsPlugin(): Plugin {
-  const token = (process.env.CF_BEACON_TOKEN ?? '').trim()
+  const token = beaconToken()
   return {
     name: 'jove-rina-analytics',
     apply: 'build',

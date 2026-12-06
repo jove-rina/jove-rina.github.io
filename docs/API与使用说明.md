@@ -151,17 +151,17 @@ interface L10n {
 
 ### 6.1 访问统计（Cloudflare Web Analytics）
 
-- 统计走 Cloudflare 的手动模式：`vite.config.ts` 的 `analyticsPlugin()` 在构建期读取环境变量 `CF_BEACON_TOKEN`，有值才往每个 HTML 入口的 `</body>` 前注入 beacon 脚本；无值时不注入，构建照常通过。
-- CI 的在位来源是仓库变量：`Settings → Secrets and variables → Actions → Variables → CF_BEACON_TOKEN`。
+- 统计走 Cloudflare 的手动模式：`vite.config.ts` 的 `analyticsPlugin()` 在构建期往每个 HTML 入口的 `</body>` 前注入 beacon 脚本。
+- token 来源有两级：环境变量 `CF_BEACON_TOKEN` 非空时优先（CI 的值来自仓库变量 `Settings → Secrets and variables → Actions → Variables → CF_BEACON_TOKEN`），否则用 `vite.config.ts` 里的 `DEFAULT_BEACON_TOKEN`。
 - 运行时白名单：内联脚本只在 `location.hostname === 'app.jove-rina.top'` 时才加载 `beacon.min.js`。本地用 `python3 -m http.server -d dist` 打开不会上报，可以放心验收。
 - 本地验证注入是否生效：
 
   ```bash
-  CF_BEACON_TOKEN=test123 node node_modules/vite/bin/vite.js build
-  grep -c cloudflareinsights dist/index.html   # 期望 1；不设变量时应为 0
+  node node_modules/vite/bin/vite.js build
+  grep -c cloudflareinsights dist/index.html   # 期望 1
   ```
 
-- 轮换 token：在 Cloudflare「Web Analytics → Manage site」重新复制 snippet 里的 `token`，改仓库变量后重跑部署即可，不需要改代码。
+- 轮换 token：在 Cloudflare「Web Analytics → Manage site」重新复制 snippet 里的 `token`，改 `DEFAULT_BEACON_TOKEN`，或建仓库变量 `CF_BEACON_TOKEN` 覆盖（后者不需要改代码）。
 - beacon token 会随 HTML 暴露在页面源码里，这是官方设计；它不授予任何账号权限，但他人可以伪造上报。
 
 ## 7. 变更同步要求

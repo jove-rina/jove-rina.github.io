@@ -6,7 +6,7 @@
 
 ### Added
 
-- 接入 Cloudflare Web Analytics（手动模式，无 Cookie）：`vite.config.ts` 新增 `analyticsPlugin()`，构建期读环境变量 `CF_BEACON_TOKEN` 后向 8 个 HTML 入口注入 beacon，运行时只允许 `app.jove-rina.top` 加载，本地预览与本地打开 `dist` 不上报。CI 从仓库变量 `CF_BEACON_TOKEN` 取值，不设则不注入、构建照常。
+- 接入 Cloudflare Web Analytics（手动模式，无 Cookie）：`vite.config.ts` 新增 `analyticsPlugin()`，构建期向 8 个 HTML 入口注入 beacon，运行时只允许 `app.jove-rina.top` 加载，本地预览与本地打开 `dist` 不上报。token 默认写在配置里（随页面公开，官方设计），可用环境变量或仓库变量 `CF_BEACON_TOKEN` 覆盖。
 - 截图条目支持可选的 `srcEn`：中文界面用 `src`，英文界面用 `srcEn`，按 `html[lang]` 切换，`alt` 共用。Devtools 项目页因此直接使用产品仓库 `docs/assets` 里的中英文官方图。
 - `screenshots` 区块支持 `viewports: false`（隐藏桌面 / 平板 / 手机切换与右侧状态）和 `plainHead: true`（只显示标题，不显示序号 / 眉标与右侧说明）。
 - 首页 `HomeProject.meta` 与 `heroPanel.items[].meta` 支持 `{ zh, en }`，Playground 的未发布标记随语言显示「未发布 / Unreleased」，Devtools 的「36 组件」也改为双语。
