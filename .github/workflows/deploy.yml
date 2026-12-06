@@ -29,6 +29,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+        env:
+          # 仓库变量 Settings → Secrets and variables → Actions → Variables：CF_BEACON_TOKEN
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

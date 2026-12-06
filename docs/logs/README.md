@@ -4,6 +4,7 @@
 
 | 日期 | 角色 | 主题 | 文件 |
 | --- | --- | --- | --- |
+| 2026-12-07 | 开发工程师 | 接入 Cloudflare Web Analytics（构建期注入 + hostname 白名单） | [developer/2026-12-07-Cloudflare-Web-Analytics接入.md](./developer/2026-12-07-Cloudflare-Web-Analytics接入.md) |
 | 2026-12-07 | 开发工程师 | 修正指令岛复制内容错行 | [developer/2026-12-07-指令岛复制内容修正.md](./developer/2026-12-07-指令岛复制内容修正.md) |
 | 2026-12-06 | 仓库所有者 | 网站统计接入调研与建议（待决策，未实施） | [owner/2026-12-06-统计接入调研与建议.md](./owner/2026-12-06-统计接入调研与建议.md) |
 | 2026-12-06 | 开发工程师 | Devtools 1.0 内容更新与中英文官方图 | [developer/2026-12-06-Devtools-1.0内容更新.md](./developer/2026-12-06-Devtools-1.0内容更新.md) |
