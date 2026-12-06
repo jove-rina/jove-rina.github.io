@@ -69,7 +69,7 @@ interface L10n {
 
 复制文本按这个顺序取值：当前 Tab 的 `copy`、安装块的 `copy`、去掉提示符后的可见命令。页面上若有装饰字符或注释，应提供 `copy`，确保用户拿到可执行命令。
 
-复制按钮使用 `data-state="idle | loading | success | error"`。点击后先进入 `loading`（至少约 480 毫秒，文案「同步中 / Syncing…」），成功后进入 `success`（「已复制 ✓ / Copied ✓」），约 1.8 秒回到 `idle`。失败时进入 `error`（「请按 ⌘C / Press ⌘C」），安装命令会被选中。指令岛使用同一状态和同一组文案；它的复制文本来自构建期索引，优先取该项目第一个 Tab 的 `copy`，否则取安装块 `copy`，再否则退回仓库地址。
+复制按钮使用 `data-state="idle | loading | success | error"`。点击后先进入 `loading`（至少约 480 毫秒，文案「同步中 / Syncing…」），成功后进入 `success`（「已复制 ✓ / Copied ✓」），约 1.8 秒回到 `idle`。失败时进入 `error`（「请按 ⌘C / Press ⌘C」），安装命令会被选中。指令岛使用同一状态和同一组文案；每行的复制文本在渲染时写入该行按钮的 `data-copy-text`，取自构建期索引里对应项目的 `copy`：优先取该项目第一个 Tab 的 `copy`，否则取安装块 `copy`，再否则退回仓库地址。列表会按查询词过滤并重排，因此不能按行号回查索引。
 
 ### 2.5 首页扩展字段
 

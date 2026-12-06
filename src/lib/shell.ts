@@ -23,6 +23,10 @@ function escapeHtml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
+function escapeAttr(value: string): string {
+  return escapeHtml(value).replace(/"/g, '&quot;').replace(/\r?\n/g, '&#10;')
+}
+
 function commandHtml(command: string): string {
   return command
     .split('\n')
@@ -285,9 +289,7 @@ function initCopy(): void {
     if (!button || button.dataset.state === 'loading') return
     const box = button.closest('[data-install]')
     const body = box?.querySelector<HTMLElement>('[data-install-body]')
-    const indexed = button.dataset.cmdIndex
-    const indexedCopy = indexed != null ? (readJson<CommandEntry[]>('command-index') ?? [])[Number(indexed)]?.copy : undefined
-    const text = indexedCopy || button.dataset.copyText || body?.innerText.replaceAll('$', '').trim() || ''
+    const text = button.dataset.copyText || body?.innerText.replaceAll('$', '').trim() || ''
     if (!text) return
     paint(button, 'loading')
     const started = performance.now()
@@ -402,7 +404,7 @@ function initCommand(): void {
         const blurb = lang === 'zh' ? entry.zh : entry.en
         return `<li role="option" id="cmd-opt-${index}" aria-selected="${index === active ? 'true' : 'false'}">
           <a href="${escapeHtml(entry.href)}" data-transition-title="${escapeHtml(entry.name).replace(/"/g, '&quot;')}">${escapeHtml(entry.name)}<small>${escapeHtml(blurb)}</small></a>
-          <button type="button" data-copy data-copy-icon="true" data-state="idle" data-cmd-index="${index}" aria-label="${escapeHtml(copyLabel)}">
+          <button type="button" data-copy data-copy-icon="true" data-state="idle" data-copy-text="${escapeAttr(entry.copy)}" aria-label="${escapeHtml(copyLabel)}">
             ${solarisMini()}
           </button>
         </li>`
