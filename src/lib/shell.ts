@@ -149,7 +149,7 @@ function initInstall(): void {
     const tabs = [...box.querySelectorAll<HTMLButtonElement>('[data-install-tab]')]
     const panels = [...box.querySelectorAll<HTMLElement>('[data-install-panel]')]
     const body = box.querySelector<HTMLElement>('[data-install-body]')
-    const copyButton = box.querySelector<HTMLButtonElement>('[data-copy]')
+    const copyButton = box.querySelector<HTMLButtonElement>('[data-copy]:not([data-install-tab])')
     const thumb = box.querySelector<HTMLElement>('.tab-thumb')
     if (tabs.length < 2) return
     let activeIndex = 0
@@ -282,13 +282,13 @@ function initCopy(): void {
     if (state === 'copied' || state === 'error') announce(text)
   }
   document.addEventListener('jove-lang', () => {
-    document.querySelectorAll<HTMLElement>('[data-copy]').forEach((button) => {
+    document.querySelectorAll<HTMLElement>('[data-copy]:not([data-install-tab])').forEach((button) => {
       if (button.dataset.state === 'idle') paint(button, 'idle')
     })
   })
-  document.querySelectorAll<HTMLElement>('[data-copy]').forEach((button) => paint(button, 'idle'))
+  document.querySelectorAll<HTMLElement>('[data-copy]:not([data-install-tab])').forEach((button) => paint(button, 'idle'))
   document.addEventListener('click', async (event) => {
-    const button = (event.target as Element | null)?.closest<HTMLElement>('[data-copy]')
+    const button = (event.target as Element | null)?.closest<HTMLElement>('[data-copy]:not([data-install-tab])')
     if (!button || button.dataset.state === 'loading') return
     const box = button.closest('[data-install]')
     const body = box?.querySelector<HTMLElement>('[data-install-body]')

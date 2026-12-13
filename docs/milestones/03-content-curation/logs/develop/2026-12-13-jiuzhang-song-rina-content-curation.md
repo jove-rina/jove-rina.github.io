@@ -33,3 +33,27 @@
 - `git status`：pnpm 未写入 `pnpm-lock.yaml` 差异。
 - 按设计稿在 1160 / 760 / 390 三个宽度走查了项目页、首页横幅卡与筛选视图，并验证了安装方式切换、复制文本与中英文切换；属开发自检，不作为验收结论。
 - 未执行自动化测试、人工验收与测试报告，交给测试角色。
+
+## 2026-12-13 13:54 修复首轮测试缺陷 D-01、D-02
+
+- 分支：main
+- 状态：待验证。测试首轮判不通过的 D-01、D-02 已修复，`pnpm typecheck` 与 `pnpm build` 通过；未执行测试，未 push。
+
+### 过程
+
+- D-01：安装器用 `[data-copy]` 取复制按钮时，先命中了同样带 `data-copy` 的安装 Tab，复制按钮的 `data-copy-text` 从不随面板更新；同时 `initCopy` 的点击委托把 Tab 也当成复制按钮，点 Tab 会顺带复制面板文本。两处选择器统一收窄为 `[data-copy]:not([data-install-tab])`，复制按钮恢复为 `.copy-btn`，Tab 只负责切换。
+- D-02：筛选态 `.bento.is-filtered .tier-banner` 的 `display: flex` 优先级高于 `.bento-card[hidden]`，横幅卡置 `hidden` 后仍显示。补 `.bento.is-filtered .tier-banner[hidden] { display: none; }`。
+- 未改动数据、契约与页面内容；Playground 的三段安装 Tab 与 Rinova Skills 的两种方式共用同一套修复。
+
+### 改动文件
+
+- `src/lib/shell.ts`
+- `src/styles/home.less`
+
+### 检查结果
+
+- `pnpm typecheck`：通过。
+- `pnpm build`：通过；产物仍为 9 个 HTML 入口。
+- `git status`：无 `pnpm-lock.yaml` 差异。
+- 未执行测试与回归，交给测试角色验证 TC-03、TC-12 及关联用例。
+
