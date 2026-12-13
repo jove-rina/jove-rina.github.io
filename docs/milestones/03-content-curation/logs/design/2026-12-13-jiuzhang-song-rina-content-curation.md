@@ -29,3 +29,21 @@
 - 安装方式 Tab 与复制按钮状态可用；视觉稿不依赖构建。
 - 未运行 `pnpm typecheck` 或 `pnpm build`，未执行任何测试：本步为设计文档与静态视觉稿，不含代码。
 - 工作区原有 `AGENTS.md` 与 `docs/agents/` 的未提交修改不属于本步，未暂存、未提交。
+
+## 2026-12-13 14:00 归档：设计基线同步
+
+- 分支：main
+- 状态：已完成。首页卡片顺序、横幅卡、安装提示词与 8 个项目回写根层设计资料。
+
+### 回写
+
+- `docs/design/pages/home.md`：改为 8 张卡（Devtools 7 + Playground 5、ACP 5 + Void 7、Skills 整行 12、其余各 4）；写明横幅卡结构与筛选视图降级；桌面与手机改用 2026-12 静帧，旧 SVG 标为早期静帧。
+- 新增 `docs/design/pages/05-home-desktop-2026-12.webp`、`06-home-mobile-2026-12.webp`，为中文界面、关闭底栏胶囊后的现行静帧；`docs/design/pages/README.md` 同步索引。
+- `docs/design/pages/project.md`：八个项目共用；安装方式支持命令行与 AI 提示词；正文加入五种组合区块；未声明许可显示「未声明」。
+- `docs/design/components/ProjectBentoCard.md`：新增 `banner` 档与筛选视图规则；`InstallBlock.md`：两种 `kind`、当前面板复制与 Tab 不触发复制；`CommandDock.md`、`demos/detail-overview/README.md` 改为 8 个项目。
+- `docs/设计规范.md`：现行基线日期更新到 2026-12-13；Token 与用色规则未变。
+
+### 检查结果
+
+- 静帧由无头 Chrome 在 1440 / 390 宽度、中文界面下截取，隐藏底部固定胶囊，压缩为 WebP（桌面 102KB、手机 85KB）。
+- 未运行构建或测试：设计资料同步不改变运行时代码。

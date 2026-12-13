@@ -57,3 +57,27 @@
 - `git status`：无 `pnpm-lock.yaml` 差异。
 - 未执行测试与回归，交给测试角色验证 TC-03、TC-12 及关联用例。
 
+
+## 2026-12-13 14:00 归档：许可字段与里程碑状态
+
+- 分支：main
+- 状态：已归档。许可口径落地，根层契约与里程碑索引同步，`pnpm typecheck` 与 `pnpm build` 通过。
+
+### 过程
+
+- `ProjectPage.hero.facts.license` 与 `footer.license` 从字符串扩展为 `LocalText`，概览与页脚共用 `renderLocal`，语言切换后「未声明 / Not declared」随界面切换；其他项目的字符串许可保持原样。
+- 首页指标副注、Hero 台账与核心能力按所有者口径改为 `MIT · CC0 · GPL-3.0`、多种开放许可；Void 概览与页脚标注未声明。
+- `docs/接口契约.md` 同步两项字段说明；`CHANGELOG.md` 增加许可口径与归档条目。
+- 里程碑 `README.md` 写明已完成、完成日期与测试结论；`docs/milestones/README.md` 标记 03 已归档、当前里程碑为「无」。
+
+### 改动文件
+
+- 代码：`src/data/home.ts`、`src/data/projects/rinova-void.ts`、`src/lib/types.ts`、`src/lib/sections.ts`。
+- 契约与记录：`docs/接口契约.md`、`CHANGELOG.md`、里程碑 `README.md`、`docs/milestones/README.md`、本日志。
+
+### 检查结果
+
+- `pnpm typecheck`：通过。
+- `pnpm build`：通过；9 个 HTML 入口，Void 页 36.82 kB（gzip 11.18 kB），首页 55.47 kB（gzip 13.31 kB）。
+- `git status`：无 `pnpm-lock.yaml` 差异。
+- 未执行测试与回归，交给测试角色做第 3 轮验证（已通过）。

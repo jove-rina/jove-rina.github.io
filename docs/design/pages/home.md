@@ -1,11 +1,12 @@
 # 首页
 
-- 桌面：[02-home-desktop.svg](./02-home-desktop.svg)，1440×2400
-- 手机：[04-home-mobile.svg](./04-home-mobile.svg)，390×1540
+- 桌面：[05-home-desktop-2026-12.webp](./05-home-desktop-2026-12.webp)，1440×2400，现行静帧
+- 手机：[06-home-mobile-2026-12.webp](./06-home-mobile-2026-12.webp)，390×1540 @2x，现行静帧
+- 早期静帧：[02-home-desktop.svg](./02-home-desktop.svg)、[04-home-mobile.svg](./04-home-mobile.svg)，卡片顺序与版本已过期，仅供参照
 
-![首页桌面端](./02-home-desktop.svg)
+![首页桌面端](./05-home-desktop-2026-12.webp)
 
-![首页移动端](./04-home-mobile.svg)
+![首页移动端](./06-home-mobile-2026-12.webp)
 
 打开 `/` 后，第一屏要能看清品牌，并进入项目、更新或联系。
 
@@ -15,7 +16,7 @@
 | --- | --- | --- | --- |
 | 1 | 顶栏 | 高 `64px`，内容宽 `1240px`。左侧标志和站名，中间四个锚点，右侧检索、语言和 GitHub | 高 `56px`。只留标志、站名和语言 |
 | 2 | 首屏 | 左侧三行主文案和两个按钮，右侧四条近期项目，底部四格数字 | 改成单列。数字变成 `2×2` |
-| 3 | 项目 | 四个筛选和大小不一的项目卡。前两张带线框 | 单列。前两张仍保留线框 |
+| 3 | 项目 | 四个筛选和大小不一的项目卡，共 8 张，其中一张整行横幅 | 单列。旗舰卡保留线框，横幅卡变成普通卡 |
 | 4 | 更新 | 日期、项目、说明排成行 | 改成上下堆叠 |
 | 5 | 关注点 | 四格连在同一个框里 | 改成四行 |
 | 6 | 关于与联系 | 左侧说明，右侧联系和技术标签 | 改成单列 |
@@ -33,13 +34,17 @@
 
 ## 项目卡
 
-筛选是「全部」「Rinova」「Hermes 技能」「IDE 与扩展」。筛选只换掉能看见的卡片和旁边的一句说明，地址不变。「IDE 与扩展」同时包含 IDE 插件和扩展。
+筛选是「全部」「Rinova」「Hermes 技能」「IDE 与扩展」。筛选只换掉能看见的卡片和旁边的一句说明，地址不变。「IDE 与扩展」同时包含 IDE 插件和扩展。筛选按钮数量固定为 4 个，不因新增项目增加。
 
-从左到右、从上到下：
+12 列栅格，从左到右、从上到下：
 
-1. Rinova Playground，占较宽的一格，带工作台线框
-2. Rina Hermes ACP，占较窄的一格，带侧栏线框
-3. Void 与 Rinova Devtools，两格等宽
-4. Windows Migration、WeChat Integration、Axure Utilities，三格等宽
+1. Rinova Devtools，`7` 列，带工作台线框
+2. Rinova Playground，`5` 列，带场景线框
+3. Rina Hermes ACP，`5` 列，带侧栏线框
+4. Void，`7` 列
+5. Rinova Skills，整行 `12` 列横幅：左侧眉标、标题、简介和标签胶囊，右侧 `AGENTS.MD / PROTOCOL` 协议索引（角色、文档、里程碑三项与底座说明）
+6. Windows Migration、WeChat Integration、Axure Utilities，各 `4` 列
+
+横幅卡是上线期的强调：暖琥珀顶边、浅底与 `NEW` 眉标可以随项目稳定后收掉，结构不变。筛选视图改成两列普通卡，横幅卡显示图标、隐藏协议索引；平板（`768–1023px`）横幅卡占满两列，移动端单列。
 
 星云只铺在首屏背后。列表行、项目卡和联系项都可以点。

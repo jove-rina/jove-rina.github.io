@@ -21,12 +21,12 @@ export const home: HomeData = {
     { num: '08', label: { zh: '开源项目', en: 'Open Source Projects' }, sub: { zh: '全部可克隆', en: 'Ready to clone' }, highlight: true },
     { num: '04', label: { zh: '工具链', en: 'Toolchain' }, sub: { zh: 'Rinova · 4 个项目', en: 'Rinova · 4 projects' } },
     { num: '02', label: { zh: 'Hermes 技能', en: 'Hermes Skills' }, sub: { zh: '技能包', en: 'Skill packs' } },
-    { num: 'MIT', label: { zh: '开放许可', en: 'Open License' }, sub: { zh: 'MIT / CC0', en: 'MIT / CC0' } },
+    { num: 'MIT', label: { zh: '开放许可', en: 'Open License' }, sub: { zh: 'MIT · CC0 · GPL-3.0', en: 'MIT · CC0 · GPL-3.0' } },
   ],
   heroPanel: {
     label: { zh: '实时 · 公开构建', en: 'Live · Building in public' },
     count: '04',
-    note: { zh: '全部开源 · MIT / CC0 · 持续交付', en: 'All open source · MIT / CC0 · Shipping continuously' },
+    note: { zh: '全部开源 · 多种开放许可 · 持续交付', en: 'All open source · Multiple open licenses · Shipping continuously' },
     items: [
       { name: 'Rinova Devtools', meta: 'v1.0.1', href: '/projects/rinova-devtools/', tone: 'cyan' },
       { name: 'Rinova Playground', meta: 'npm 0.8.2', href: '/projects/rinova-playground/', tone: 'pink' },
@@ -259,8 +259,8 @@ export const home: HomeData = {
         icon: 'globe',
         title: { zh: '开源社区', en: 'Open Source' },
         desc: {
-          zh: 'MIT / CC0 等开放许可，自由使用、修改与分享。',
-          en: 'MIT / CC0 and other open licenses — use, modify and share freely.',
+          zh: 'MIT / CC0 / GPL 等开放许可，自由使用、修改与分享。',
+          en: 'MIT / CC0 / GPL and other open licenses — use, modify and share freely.',
         },
       },
     ],

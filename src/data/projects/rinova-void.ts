@@ -26,7 +26,7 @@ export const page: ProjectPage = {
       version: 'v0.4.0',
       platform: 'macOS · Windows',
       stack: 'Tauri 2 · Vue 3',
-      license: '—',
+      license: { zh: '未声明', en: 'Not declared' },
     },
     secondary: {
       label: { zh: 'Releases ↗', en: 'Releases ↗' },
@@ -191,4 +191,5 @@ export const page: ProjectPage = {
       },
     },
   ],
+  footer: { license: { zh: '未声明', en: 'Not declared' } },
 }

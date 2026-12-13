@@ -17,6 +17,7 @@
 
 ### Changed
 
+- 首页许可口径按实际列出：指标副注改为 `MIT · CC0 · GPL-3.0`，Hero 台账改为「全部开源 · 多种开放许可」，核心能力写明 MIT / CC0 / GPL；Void 项目页与页脚的许可改为「未声明 / Not declared」。项目页 LICENSE 与页脚 `license` 字段因此支持中英文。
 - Rinova Playground 版本由 `npm 0.1.5` / 「未发布」统一为 `npm 0.8.2`：项目页徽标与版本栏、首页卡片、Hero 台账和最近更新同步修正。
 - Devtools 项目页与首页卡更新到 1.0.1：版本、npm 安装命令、36 个内置组件、中英双语、⌘K 命令面板、列表键盘导航、5 套主题与 5 个像素角色等特性同步到页面；架构标题改为「Vue / React 组件」；界面图改用官方中英文 SVG，并直接显示、不再带桌面 / 平板 / 手机切换。核心包体积改为 1.0 实测的 124KB（minified gzip），旧的 30.5KB / 小于 35KB 口径已不适用于当前版本。
 - 首页「Rinova 工具链」把 Devtools 放在第一位并升为旗舰卡；Rinova Playground 退到第二位，版本标记改为「未发布」，最近更新文案同步为尚未发布。
@@ -40,6 +41,7 @@
 
 ### Documentation
 
+- 归档里程碑 `03-content-curation`：根层需求与文档中心改为 8 个项目并同步首页卡片顺序、安装方式与正文区块；`docs/design/pages/home.md`、`project.md` 与组件规则同步横幅卡、安装提示词和 8 个项目，首页换用 2026-12 静帧；`docs/milestones/README.md` 标记为已归档。
 - 新增里程碑 `03-content-curation`：需求文档、现有内容盘点、Rinova Skills 内容草案、设计规范与视觉稿、开发任务。
 - 归档里程碑 2，并把页面转场、项目页概览、正文检视台、顶栏悬停和透明图标回写到根目录基线。
 - 初始化 milestone role workflow：新增 `AGENTS.md`、`docs/` 基线文档、角色日志与里程碑索引。

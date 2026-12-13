@@ -179,7 +179,7 @@ export interface ProjectPage {
       version: string
       platform: LocalText
       stack: LocalText
-      license: string
+      license: LocalText
       measure?: { num: string; label: L10n; sub?: L10n }
     }
     secondary?: { label: L10n; href: string }
@@ -188,7 +188,7 @@ export interface ProjectPage {
   sections: Section[]
   /** 正文区可选检视台。恰好 3 个节点才渲染，不进入顶部概览。 */
   stage?: Stage
-  footer?: { license?: string; repo?: string }
+  footer?: { license?: LocalText; repo?: string }
 }
 
 export type ProjectTier = 'flagship' | 'featured' | 'compact' | 'banner'

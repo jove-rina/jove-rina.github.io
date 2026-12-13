@@ -140,14 +140,14 @@ ${PORTAL_BOOT}
 <div class="transition-scanline" data-scanline aria-hidden="true"></div>`
 }
 
-export function renderFooter(loc: Loc, opts: { repo: string; license?: string }): string {
+export function renderFooter(loc: Loc, opts: { repo: string; license?: LocalText }): string {
   const repoLabel = opts.repo.replace('https://github.com/', '')
   return `<footer class="footer">
   <div class="footer-inner wrap">
     <a class="footer-brand" href="/" data-transition-title="Jove Rina">${solaris(20)}<span>Jove Rina</span></a>
     <p class="footer-meta">
       <span ${loc.attr('footer.made', COPY['footer.made'])}>${COPY['footer.made'].zh}</span>
-      ${opts.license ? `<span>${esc(opts.license)}</span>` : ''}
+      ${opts.license ? renderLocal(loc, 'footer.license', opts.license) : ''}
       <a href="${esc(opts.repo)}" target="_blank" rel="noopener">${esc(repoLabel)}</a>
     </p>
   </div>
@@ -374,7 +374,7 @@ export function renderDetailHero(loc: Loc, page: ProjectPage): string {
           <div><dt class="vb-kv-k">VERSION</dt><dd class="vb-kv-v amber">${esc(facts.version)}</dd></div>
           <div><dt class="vb-kv-k">PLATFORM</dt>${factValue(loc, 'hero.platform', facts.platform, 'vb-kv-v')}</div>
           <div><dt class="vb-kv-k">STACK</dt>${factValue(loc, 'hero.stack', facts.stack, 'vb-kv-v')}</div>
-          <div><dt class="vb-kv-k">LICENSE</dt><dd class="vb-kv-v">${esc(facts.license)}</dd></div>
+          <div><dt class="vb-kv-k">LICENSE</dt>${factValue(loc, 'hero.license', facts.license, 'vb-kv-v')}</div>
           ${facts.measure ? `<div class="vb-measure"><div class="vb-kv-v amber">${esc(facts.measure.num)}</div>${loc.el('div', 'hero.measure', facts.measure.label, 'vb-measure-label')}${facts.measure.sub ? loc.el('div', 'hero.measure.sub', facts.measure.sub, 'vb-measure-sub') : ''}</div>` : ''}
         </dl>
         ${anchors ? `<nav class="vb-anchors" aria-label="JUMP"><span class="vb-jump">JUMP</span>${anchors}</nav>` : ''}
