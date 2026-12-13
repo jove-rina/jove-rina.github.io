@@ -1,4 +1,4 @@
-<!-- collab:generated 3.0.0 sha=ff629902ce3f BEGIN：本块由 collab 生成。要改规则，请改下方「协作配置」后让 AI 用 collab 重新生成，不要手改本块。collab：https://github.com/rina-coding/rinova-skills -->
+<!-- collab:generated 3.0.1 sha=ff629902ce3f BEGIN：本块由 collab 生成。要改规则，请改下方「协作配置」后让 AI 用 collab 重新生成，不要手改本块。collab：https://github.com/jove-rina/rinova-skills -->
 # AGENTS.md
 
 Jove Rina 品牌站：纯静态多页品牌站，推送到 main 后由 GitHub Actions 发布到 GitHub Pages。技术栈：Vite 8 + TypeScript + Less，无前端框架，lucide 图标构建期内联 SVG；pnpm 12.3.4，Node >=22.12。
@@ -55,13 +55,13 @@ Jove Rina 品牌站：纯静态多页品牌站，推送到 main 后由 GitHub Ac
 - [ ] 已核对提交范围，或说明未提交原因。没有 push。
 <!-- collab:generated END -->
 
-<!-- collab:config BEGIN config_sha=254e615216b1 source_sha=8b253be8f09b：协作配置，collab 据此生成上方规则。 -->
+<!-- collab:config BEGIN config_sha=1c115b99dda2 source_sha=fef9560dde6f：协作配置，collab 据此生成上方规则。 -->
 ## 协作配置
 
 改下面的值后，让 AI 用 collab 重新生成。留空表示「无」。重新生成时本块按模板重写，自己的说明请写进「项目补充」。
 
 ```yaml
-version: 3.0.0
+version: 3.0.1
 
 # coding_rules 填路径
 project.name: Jove Rina 品牌站
