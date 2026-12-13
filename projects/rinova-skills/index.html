@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+document.documentElement.classList.add('js');
+try {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var entry = performance.getEntriesByType('navigation')[0];
+  var back = !!(entry && entry.type === 'back_forward');
+  if (reduce || back) {
+    sessionStorage.removeItem('jr_transition_target');
+    sessionStorage.removeItem('jr_transition_at');
+  } else {
+    var title = sessionStorage.getItem('jr_transition_target');
+    var at = Number(sessionStorage.getItem('jr_transition_at') || 0);
+    if (title && at && Date.now() - at < 30000) {
+      document.documentElement.classList.add('portal-arriving');
+      document.documentElement.setAttribute('data-portal-title', title);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (!location.hash) scrollTo(0, 0);
+    }
+  }
+} catch (e) {}
+</script>
+<title><!--TITLE--></title>
+<meta name="description" content="<!--DESC-->" />
+<meta property="og:title" content="<!--TITLE-->" />
+<meta property="og:description" content="<!--DESC-->" />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon-64x64.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="/src/styles/main.less?direct" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body data-page="project">
+<!--APP-->
+<script type="module" src="/src/entries/project.ts"></script>
+</body>
+</html>

@@ -6,6 +6,9 @@
 
 ### Added
 
+- 新增 Rinova Skills 项目页（`/projects/rinova-skills/`，第 8 个项目）：以 Agent Skills 集合为主语、collab 为首个技能；安装区块支持「AI 提示词 / 手动安装」两种真实方式与复制，正文包含集合、技能、预设、升级、环境五个区块；注册到项目列表，进入上一 / 下一项目导航与指令岛。
+- 首页新增整行 12 列横幅卡变体：`HomeProject.tier` 增加 `banner`，并支持 `span`、`kicker` 与 `map` 协议索引；Rinova Skills 排在 Void 之后，Void 桌面跨度由 6 列改为 7 列。指标带更新为 08 / 04 / 02，Rinova 分组计数改为 4 个项目，最近更新新增首条并支持 `new` 标记。
+- 项目页新增 `protocol`、`skill`、`presets`、`commands`、`env` 五种正文区块，支持可选右侧 `aside`；`InstallTab` 支持双语 `label`、`kind: 'shell' | 'prompt'` 与 `hint`，安装切换改为预渲染面板，语言切换后重新定位选中指示块。
 - 接入 Cloudflare Web Analytics（手动模式，无 Cookie）：`vite.config.ts` 新增 `analyticsPlugin()`，构建期向 8 个 HTML 入口注入 beacon，运行时只允许 `app.jove-rina.top` 加载，本地预览与本地打开 `dist` 不上报。token 默认写在配置里（随页面公开，官方设计），可用环境变量或仓库变量 `CF_BEACON_TOKEN` 覆盖。
 - 截图条目支持可选的 `srcEn`：中文界面用 `src`，英文界面用 `srcEn`，按 `html[lang]` 切换，`alt` 共用。Devtools 项目页因此直接使用产品仓库 `docs/assets` 里的中英文官方图。
 - `screenshots` 区块支持 `viewports: false`（隐藏桌面 / 平板 / 手机切换与右侧状态）和 `plainHead: true`（只显示标题，不显示序号 / 眉标与右侧说明）。
@@ -14,6 +17,7 @@
 
 ### Changed
 
+- Rinova Playground 版本由 `npm 0.1.5` / 「未发布」统一为 `npm 0.8.2`：项目页徽标与版本栏、首页卡片、Hero 台账和最近更新同步修正。
 - Devtools 项目页与首页卡更新到 1.0.1：版本、npm 安装命令、36 个内置组件、中英双语、⌘K 命令面板、列表键盘导航、5 套主题与 5 个像素角色等特性同步到页面；架构标题改为「Vue / React 组件」；界面图改用官方中英文 SVG，并直接显示、不再带桌面 / 平板 / 手机切换。核心包体积改为 1.0 实测的 124KB（minified gzip），旧的 30.5KB / 小于 35KB 口径已不适用于当前版本。
 - 首页「Rinova 工具链」把 Devtools 放在第一位并升为旗舰卡；Rinova Playground 退到第二位，版本标记改为「未发布」，最近更新文案同步为尚未发布。
 - 浏览器图标改为背景透明的 Solaris Orbit PNG（32、64、180），不再使用带深黑圆角底的内联 SVG。
@@ -36,6 +40,7 @@
 
 ### Documentation
 
+- 新增里程碑 `03-content-curation`：需求文档、现有内容盘点、Rinova Skills 内容草案、设计规范与视觉稿、开发任务。
 - 归档里程碑 2，并把页面转场、项目页概览、正文检视台、顶栏悬停和透明图标回写到根目录基线。
 - 初始化 milestone role workflow：新增 `AGENTS.md`、`docs/` 基线文档、角色日志与里程碑索引。
 - 新增 `docs/API与使用说明.md`，集中说明项目数据契约、新增项目页步骤、i18n 与部署方式。

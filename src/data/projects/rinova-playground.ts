@@ -17,13 +17,13 @@ export const page: ProjectPage = {
       en: 'A file-as-scene component playground for Vue 3 — you drop a .vue file, it handles the rest.',
     },
     badges: [
-      { icon: 'package', text: 'npm 0.1.5' },
+      { icon: 'package', text: 'npm 0.8.2' },
       { icon: 'code', text: 'Vue 3', tone: 'green' },
       { icon: 'cpu', text: 'MCP', tone: 'cyan' },
       { icon: 'shield-check', text: 'MIT', tone: 'pink' },
     ],
     facts: {
-      version: 'npm 0.1.5',
+      version: 'npm 0.8.2',
       platform: 'Vue 3',
       stack: 'MCP',
       license: 'MIT',

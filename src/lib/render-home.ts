@@ -11,6 +11,7 @@ const RANK = [
   'rinova-playground',
   'rina-hermes-acp',
   'rinova-void',
+  'rinova-skills',
   'hermes-windows-migration',
   'hermes-wechat-integration',
   'axure-utilities',
@@ -34,6 +35,10 @@ function formatDate(date: string): string {
 
 function metaText(loc: Loc, key: string, value: LocalText): string {
   return typeof value === 'string' ? esc(value) : loc.span(key, value)
+}
+
+function chipText(loc: Loc, key: string, value: LocalText): string {
+  return typeof value === 'string' ? `<span class="chip">${esc(value)}</span>` : loc.span(key, value, 'chip')
 }
 
 export function renderHome(
@@ -120,12 +125,59 @@ export function renderHome(
       const br = RANK.indexOf(b.item.slug)
       return (ar === -1 ? 99 : ar) - (br === -1 ? 99 : br)
     })
-  const seen: Record<ProjectTier, number> = { flagship: 0, featured: 0, compact: 0 }
+  const seen: Record<ProjectTier, number> = { flagship: 0, featured: 0, compact: 0, banner: 0 }
   const cards = ranked
     .map((row) => {
       const place = seen[row.tier]
       seen[row.tier] += 1
-      const span = row.tier === 'flagship' ? (place === 0 ? 'span-7' : 'span-5') : row.tier === 'featured' ? 'span-6' : 'span-4'
+      const span =
+        row.item.span != null
+          ? `span-${row.item.span}`
+          : row.tier === 'banner'
+            ? 'span-12'
+            : row.tier === 'flagship'
+              ? place === 0
+                ? 'span-7'
+                : 'span-5'
+              : row.tier === 'featured'
+                ? 'span-6'
+                : 'span-4'
+      const kicker = row.item.kicker
+        ? metaText(loc, `projects.card.${row.item.slug}.kicker`, row.item.kicker)
+        : row.item.meta.map((meta, mi) => metaText(loc, `projects.card.${row.item.slug}.meta${mi}`, meta)).join(' · ')
+      if (row.tier === 'banner') {
+        const map = row.item.map
+        return `<a class="bento-card specular-card tier-banner ${span} reveal" href="/projects/${esc(row.item.slug)}/" data-group="${esc(row.group)}" data-transition-title="${esc(row.item.name)}">
+        <div class="banner-main">
+          <div>
+            <div class="bento-top">
+              <span class="bento-icon banner-icon">${icon(row.item.icon)}</span>
+              <span class="bento-kicker">${kicker}</span>
+              ${icon('arrow-up-right', 'ico ico-xs bento-arrow')}
+            </div>
+            <h3>${esc(row.item.name)}</h3>
+            ${loc.el('p', `projects.card.${row.item.slug}`, row.item.desc)}
+            <div class="banner-meta">${row.item.meta.map((meta, mi) => chipText(loc, `projects.card.${row.item.slug}.chip${mi}`, meta)).join('')}</div>
+          </div>
+        </div>
+        ${
+          map
+            ? `<div class="project-map" aria-hidden="true">
+          <div class="map-caption">${esc(map.caption)}</div>
+          <div class="map-list">${map.items
+            .map(
+              (item, mi) => `<div class="map-item">
+            <span class="map-idx">${esc(item.index)}</span>
+            <div>${loc.span(`projects.card.${row.item.slug}.map${mi}`, item.title, 'map-title')}<small>${esc(item.sub)}</small></div>
+          </div>`,
+            )
+            .join('')}</div>
+          <div class="map-base">${esc(map.base)}</div>
+        </div>`
+            : ''
+        }
+      </a>`
+      }
       const preview =
         row.tier === 'flagship'
           ? row.item.banner
@@ -140,7 +192,7 @@ export function renderHome(
         <div class="bento-body">
           <div class="bento-top">
             ${iconSlot}
-            <span class="bento-kicker">${row.item.meta.map((meta, mi) => metaText(loc, `projects.card.${row.item.slug}.meta${mi}`, meta)).join(' · ')}</span>
+            <span class="bento-kicker">${kicker}</span>
             ${icon('arrow-up-right', 'ico ico-xs bento-arrow')}
           </div>
           <h3>${esc(row.item.name)}</h3>
@@ -208,7 +260,7 @@ export function renderHome(
         .map(
           (item, i) => `<a class="update-row reveal" href="${esc(item.href)}">
         <span class="update-date">${esc(formatDate(item.date))}</span>
-        <span class="update-project">${esc(item.project)}</span>
+        <span class="update-project${item.new ? ' is-new' : ''}">${esc(item.project)}</span>
         ${loc.el('span', `updates.item${i}`, item.text, 'update-text')}
         ${icon('arrow-up-right', 'ico ico-xs update-arrow')}
       </a>`,

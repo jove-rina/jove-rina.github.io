@@ -49,14 +49,18 @@ export interface Stat {
   highlight?: boolean
 }
 
+export type LocalText = string | L10n
+
 export interface InstallTab {
   id: string
-  label: string
+  label: LocalText
   command: string
   copy: string
+  /** `shell` 按命令行显示 `$`；`prompt` 按自然语言提示词换行显示，不加提示符。 */
+  kind?: 'shell' | 'prompt'
+  /** 当前安装方式下方的说明，随语言切换。 */
+  hint?: L10n
 }
-
-export type LocalText = string | L10n
 
 export type StageMode = 'pipeline' | 'modules'
 
@@ -77,6 +81,45 @@ export interface Cta {
   href: string
   kind: 'primary' | 'secondary'
   icon?: IconName
+}
+
+export interface ProtocolCard {
+  title: L10n
+  desc: L10n
+}
+
+export interface SkillFlowStep {
+  title: L10n
+  desc: L10n
+}
+
+export interface SkillCard {
+  name: string
+  version: string
+  license: string
+  desc: L10n
+  meta: LocalText[]
+  note?: L10n
+  flowLabel: L10n
+  flow: SkillFlowStep[]
+}
+
+export interface PresetCard {
+  name: string
+  roles: L10n[]
+  desc: L10n
+  foot: string
+}
+
+export interface CommandBox {
+  title: L10n
+  tag: string
+  code: string
+}
+
+export interface EnvRow {
+  key: L10n
+  value: L10n
 }
 
 export interface Screenshot {
@@ -105,6 +148,20 @@ export type Section =
   | { type: 'text'; id?: string; label: L10n; title: L10n; desc?: L10n; html: L10n }
   | { type: 'repo'; id?: string; label: L10n; name: string; href: string }
   | { type: 'screenshots'; id?: string; label: L10n; title: L10n; desc?: L10n; viewports?: boolean; plainHead?: boolean; items: Screenshot[] }
+  | {
+      type: 'protocol'
+      id?: string
+      label: L10n
+      title: L10n
+      desc?: L10n
+      aside?: string
+      cards: ProtocolCard[]
+      quote?: L10n
+    }
+  | { type: 'skill'; id?: string; label: L10n; title: L10n; desc?: L10n; aside?: string; skill: SkillCard }
+  | { type: 'presets'; id?: string; label: L10n; title: L10n; desc?: L10n; aside?: string; cards: PresetCard[] }
+  | { type: 'commands'; id?: string; label: L10n; title: L10n; desc?: L10n; aside?: string; boxes: CommandBox[]; note?: L10n }
+  | { type: 'env'; id?: string; label: L10n; title: L10n; desc?: L10n; aside?: string; rows: EnvRow[]; note?: L10n }
 
 export interface ProjectPage {
   slug: string
@@ -134,8 +191,9 @@ export interface ProjectPage {
   footer?: { license?: string; repo?: string }
 }
 
-export type ProjectTier = 'flagship' | 'featured' | 'compact'
+export type ProjectTier = 'flagship' | 'featured' | 'compact' | 'banner'
 export type SchematicKind = 'playground' | 'ide-acp' | 'desktop' | 'devtools'
+export type HomeSpan = 4 | 5 | 6 | 7 | 12
 
 export interface HomeProject {
   slug: string
@@ -147,6 +205,16 @@ export interface HomeProject {
   banner?: string
   tier?: ProjectTier
   schematic?: SchematicKind
+  /** 覆盖档位默认的桌面跨度。 */
+  span?: HomeSpan
+  /** 卡片眉标；不填时用 meta 拼接。 */
+  kicker?: LocalText
+  /** 横幅卡右侧的协议索引，只有 `banner` 档渲染。 */
+  map?: {
+    caption: string
+    items: { index: string; title: L10n; sub: string }[]
+    base: string
+  }
 }
 
 export interface HomeGroup {
@@ -184,7 +252,7 @@ export interface HomeData {
     label: L10n
     title: L10n
     desc: L10n
-    items: { date: string; project: string; text: L10n; href: string }[]
+    items: { date: string; project: string; text: L10n; href: string; new?: boolean }[]
   }
   focus: {
     label: L10n

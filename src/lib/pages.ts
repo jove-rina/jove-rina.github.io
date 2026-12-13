@@ -6,6 +6,7 @@ import { page as axureUtilities } from '../data/projects/axure-utilities'
 import { page as rinovaPlayground } from '../data/projects/rinova-playground'
 import { page as rinovaDevtools } from '../data/projects/rinova-devtools'
 import { page as rinovaVoid } from '../data/projects/rinova-void'
+import { page as rinovaSkills } from '../data/projects/rinova-skills'
 import { buildCommandIndex } from './command-index'
 import { renderHome } from './render-home'
 import { renderProject } from './render-project'
@@ -19,6 +20,7 @@ const projects: ProjectPage[] = [
   rinovaPlayground,
   rinovaDevtools,
   rinovaVoid,
+  rinovaSkills,
 ]
 
 const commands = buildCommandIndex(projects, home)

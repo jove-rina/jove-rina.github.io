@@ -27,14 +27,6 @@ function escapeAttr(value: string): string {
   return escapeHtml(value).replace(/"/g, '&quot;').replace(/\r?\n/g, '&#10;')
 }
 
-function commandHtml(command: string): string {
-  return command
-    .split('\n')
-    .filter((line) => line.trim())
-    .map((line) => `<div class="install-line"><span class="prompt">$</span> <span class="install-command">${escapeHtml(line)}</span></div>`)
-    .join('')
-}
-
 function copyIdle(): string {
   return getLang() === 'zh' ? '复制' : 'Copy'
 }
@@ -155,20 +147,31 @@ function initFilters(): void {
 function initInstall(): void {
   document.querySelectorAll<HTMLElement>('[data-install]').forEach((box) => {
     const tabs = [...box.querySelectorAll<HTMLButtonElement>('[data-install-tab]')]
+    const panels = [...box.querySelectorAll<HTMLElement>('[data-install-panel]')]
     const body = box.querySelector<HTMLElement>('[data-install-body]')
     const copyButton = box.querySelector<HTMLButtonElement>('[data-copy]')
     const thumb = box.querySelector<HTMLElement>('.tab-thumb')
     if (tabs.length < 2) return
+    let activeIndex = 0
     const move = (index: number) => {
-      if (!thumb) return
-      thumb.style.transform = `translateX(${index * 60}px)`
+      const tab = tabs[index]
+      if (!thumb || !tab) return
+      thumb.style.width = `${tab.offsetWidth}px`
+      thumb.style.transform = `translateX(${tab.offsetLeft}px)`
     }
-    move(0)
+    const place = () => move(activeIndex)
+    place()
+    if (document.fonts?.ready) document.fonts.ready.then(place).catch(() => {})
+    window.addEventListener('resize', place)
+    document.addEventListener('jove-lang', place)
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => {
+        activeIndex = index
         tabs.forEach((item) => item.setAttribute('aria-selected', item === tab ? 'true' : 'false'))
         const next = () => {
-          if (body) body.innerHTML = commandHtml(tab.dataset.command || '')
+          panels.forEach((panel, panelIndex) => {
+            panel.hidden = panelIndex !== index
+          })
           if (copyButton) {
             copyButton.dataset.copyText = tab.dataset.copy || tab.dataset.command || ''
             copyButton.dataset.state = 'idle'

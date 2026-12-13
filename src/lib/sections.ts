@@ -6,6 +6,7 @@ import type {
   Cta,
   InstallBlock,
   InstallPart,
+  InstallTab,
   L10n,
   LocalText,
   ProjectPage,
@@ -185,6 +186,11 @@ function renderLocal(loc: Loc, key: string, value: LocalText, cls?: string): str
   return loc.span(key, value, cls)
 }
 
+function chipLocal(loc: Loc, key: string, value: LocalText): string {
+  if (typeof value === 'string') return `<span class="chip">${esc(value)}</span>`
+  return loc.span(key, value, 'chip')
+}
+
 function installMark(install: ProjectPage['hero']['install']): string {
   if (install.mark) return install.mark
   const blob = [
@@ -208,6 +214,14 @@ function commandLines(command: string): string {
     .join('')
 }
 
+function shellLines(code: string): string {
+  return code
+    .split('\n')
+    .filter((line) => line.trim().length > 0)
+    .map((line) => `<span class="cmd-line"><span class="prompt">$</span>${esc(line)}</span>`)
+    .join('\n')
+}
+
 function attr(value: string): string {
   return esc(value).replace(/\r?\n/g, '&#10;')
 }
@@ -216,14 +230,16 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
   const tabs = install.tabs ?? []
   const active = tabs[0]
   const copyText = active?.copy || install.copy || ''
-  const body = active ? commandLines(active.command) : install.blocks.map((block, i) => renderInstallBlock(block, loc, i)).join('')
+  const body = active
+    ? tabs.map((tab, i) => renderInstallPanel(loc, tab, i)).join('')
+    : install.blocks.map((block, i) => renderInstallBlock(block, loc, i)).join('')
   const tabsHtml = tabs.length
     ? `<div class="install-tabs" role="tablist" data-install-tabs>
         <span class="tab-thumb" aria-hidden="true"></span>
         ${tabs
           .map(
             (tab, i) =>
-              `<button type="button" class="install-tab" role="tab" data-install-tab data-command="${attr(tab.command)}" data-copy="${attr(tab.copy)}" aria-selected="${i === 0 ? 'true' : 'false'}">${esc(tab.label)}</button>`,
+              `<button type="button" class="install-tab" role="tab" data-install-tab data-kind="${tab.kind ?? 'shell'}" data-command="${attr(tab.command)}" data-copy="${attr(tab.copy)}" aria-selected="${i === 0 ? 'true' : 'false'}">${typeof tab.label === 'string' ? esc(tab.label) : loc.span(`install.tab${i}`, tab.label)}</button>`,
           )
           .join('')}
       </div>`
@@ -238,6 +254,20 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
     </div>
     <div class="vb-cmd-body install-body" data-install-body>${body}</div>
   </div>`
+}
+
+function renderInstallPanel(loc: Loc, tab: InstallTab, index: number): string {
+  const kind = tab.kind ?? 'shell'
+  const code =
+    kind === 'prompt'
+      ? tab.command
+          .split('\n')
+          .filter((line) => line.trim().length > 0)
+          .map((line) => `<span class="install-prompt-line">${esc(line)}</span>`)
+          .join('')
+      : commandLines(tab.command)
+  const hint = tab.hint ? loc.el('p', `install.tab${index}.hint`, tab.hint, 'install-hint') : ''
+  return `<div class="install-panel" data-install-panel="${index}"${index === 0 ? '' : ' hidden'}>${code}${hint}</div>`
 }
 
 function renderInstallBlock(block: InstallBlock, loc: Loc, index: number): string {
@@ -361,7 +391,7 @@ export function renderInspectSection(loc: Loc, page: ProjectPage): string {
   return `<section class="section" id="inspect"><div class="wrap">${stage}</div></section>`
 }
 
-function header(s: { label?: L10n; title: L10n; desc?: L10n }, loc: Loc, base: string, index: number): string {
+function header(s: { label?: L10n; title: L10n; desc?: L10n; aside?: string }, loc: Loc, base: string, index: number): string {
   if (!s.title) return ''
   return sectionHead(loc, {
     index: String(index + 1).padStart(2, '0'),
@@ -371,6 +401,7 @@ function header(s: { label?: L10n; title: L10n; desc?: L10n }, loc: Loc, base: s
     title: s.title,
     descKey: s.desc ? `${base}.desc` : undefined,
     desc: s.desc,
+    aside: s.aside ? `<div class="section-aside-note">${esc(s.aside)}</div>` : undefined,
   })
 }
 
@@ -453,6 +484,111 @@ export function renderSection(s: Section, loc: Loc, index: number): string {
         </tbody>
       </table>
     </div>
+  </div>
+</section>`
+    case 'protocol':
+      return `<section class="section" id="${base}">
+  <div class="wrap">
+    ${header(s, loc, base, index)}
+    <div class="protocol-grid">
+      ${s.cards
+        .map(
+          (card, i) => `<article class="protocol-card reveal">
+        <div class="protocol-num">${String(i + 1).padStart(2, '0')}</div>
+        ${loc.el('h3', `${base}.card${i + 1}.title`, card.title)}
+        ${loc.el('p', `${base}.card${i + 1}.desc`, card.desc)}
+      </article>`,
+        )
+        .join('')}
+    </div>
+    ${s.quote ? loc.el('blockquote', `${base}.quote`, s.quote, 'protocol-quote') : ''}
+  </div>
+</section>`
+    case 'skill':
+      return `<section class="section" id="${base}">
+  <div class="wrap">
+    ${header(s, loc, base, index)}
+    <article class="skill-card reveal">
+      <div class="skill-main">
+        <div class="skill-top">
+          <span class="skill-icon" aria-hidden="true">${icon('users')}</span>
+          <span class="skill-name">${esc(s.skill.name)}</span>
+          <span class="chip amber">${esc(s.skill.version)}</span>
+          <span class="chip">${esc(s.skill.license)}</span>
+        </div>
+        ${loc.el('p', `${base}.skill.desc`, s.skill.desc, 'skill-desc')}
+        <div class="skill-meta">${s.skill.meta.map((item, i) => chipLocal(loc, `${base}.skill.meta${i}`, item)).join('')}</div>
+        ${s.skill.note ? loc.el('p', `${base}.skill.note`, s.skill.note, 'skill-note') : ''}
+      </div>
+      <div class="skill-side">
+        <div class="side-label">${loc.span(`${base}.skill.flowLabel`, s.skill.flowLabel)}</div>
+        ${s.skill.flow
+          .map(
+            (step, i) => `<div class="flow-step">
+          <div class="flow-num">${String(i + 1).padStart(2, '0')}</div>
+          <div>
+            ${loc.el('h4', `${base}.skill.flow${i + 1}.title`, step.title)}
+            ${loc.el('p', `${base}.skill.flow${i + 1}.desc`, step.desc)}
+          </div>
+        </div>`,
+          )
+          .join('')}
+      </div>
+    </article>
+  </div>
+</section>`
+    case 'presets':
+      return `<section class="section" id="${base}">
+  <div class="wrap">
+    ${header(s, loc, base, index)}
+    <div class="preset-grid">
+      ${s.cards
+        .map(
+          (card, i) => `<article class="preset-card reveal">
+        <div class="preset-name">${esc(card.name)}</div>
+        <div class="role-chain">${card.roles
+          .map((role, j) => `${j ? '<span class="role-arrow" aria-hidden="true">→</span>' : ''}${loc.span(`${base}.card${i + 1}.role${j}`, role, 'role-chip')}`)
+          .join('')}</div>
+        ${loc.el('p', `${base}.card${i + 1}.desc`, card.desc)}
+        <div class="preset-foot">${esc(card.foot)}</div>
+      </article>`,
+        )
+        .join('')}
+    </div>
+  </div>
+</section>`
+    case 'commands':
+      return `<section class="section" id="${base}">
+  <div class="wrap">
+    ${header(s, loc, base, index)}
+    <div class="upgrade-grid">
+      ${s.boxes
+        .map(
+          (box, i) => `<div class="cmd-box reveal">
+        <div class="cmd-box-head"><span>${loc.span(`${base}.box${i + 1}.title`, box.title)}</span><span>${esc(box.tag)}</span></div>
+        <pre>${shellLines(box.code)}</pre>
+      </div>`,
+        )
+        .join('')}
+    </div>
+    ${s.note ? loc.el('p', `${base}.note`, s.note, 'upgrade-note') : ''}
+  </div>
+</section>`
+    case 'env':
+      return `<section class="section" id="${base}">
+  <div class="wrap">
+    ${header(s, loc, base, index)}
+    <div class="env-grid">
+      ${s.rows
+        .map(
+          (row, i) => `<div class="env-row reveal">
+        <div class="env-k">${loc.span(`${base}.row${i + 1}.key`, row.key)}</div>
+        ${loc.el('div', `${base}.row${i + 1}.value`, row.value, 'env-v')}
+      </div>`,
+        )
+        .join('')}
+    </div>
+    ${s.note ? loc.el('p', `${base}.note`, s.note, 'env-note') : ''}
   </div>
 </section>`
     case 'text':

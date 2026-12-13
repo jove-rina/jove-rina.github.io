@@ -18,8 +18,8 @@ export const home: HomeData = {
     { label: { zh: 'GitHub 组织', en: 'GitHub Org' }, href: 'https://github.com/jove-rina', kind: 'secondary' },
   ],
   stats: [
-    { num: '07', label: { zh: '开源项目', en: 'Open Source Projects' }, sub: { zh: '全部可克隆', en: 'Ready to clone' }, highlight: true },
-    { num: '03', label: { zh: '工具链', en: 'Toolchain' }, sub: { zh: 'Rinova', en: 'Rinova' } },
+    { num: '08', label: { zh: '开源项目', en: 'Open Source Projects' }, sub: { zh: '全部可克隆', en: 'Ready to clone' }, highlight: true },
+    { num: '04', label: { zh: '工具链', en: 'Toolchain' }, sub: { zh: 'Rinova · 4 个项目', en: 'Rinova · 4 projects' } },
     { num: '02', label: { zh: 'Hermes 技能', en: 'Hermes Skills' }, sub: { zh: '技能包', en: 'Skill packs' } },
     { num: 'MIT', label: { zh: '开放许可', en: 'Open License' }, sub: { zh: 'MIT / CC0', en: 'MIT / CC0' } },
   ],
@@ -29,7 +29,7 @@ export const home: HomeData = {
     note: { zh: '全部开源 · MIT / CC0 · 持续交付', en: 'All open source · MIT / CC0 · Shipping continuously' },
     items: [
       { name: 'Rinova Devtools', meta: 'v1.0.1', href: '/projects/rinova-devtools/', tone: 'cyan' },
-      { name: 'Rinova Playground', meta: { zh: '未发布', en: 'Unreleased' }, href: '/projects/rinova-playground/', tone: 'pink' },
+      { name: 'Rinova Playground', meta: 'npm 0.8.2', href: '/projects/rinova-playground/', tone: 'pink' },
       { name: 'Void', meta: 'v0.4.0', href: '/projects/rinova-void/', tone: 'green' },
       { name: 'Rina Hermes ACP', meta: 'v0.3.2', href: '/projects/rina-hermes-acp/', tone: 'orange' },
     ],
@@ -47,7 +47,7 @@ export const home: HomeData = {
       {
         id: 'rinova',
         title: { zh: 'Rinova 工具链', en: 'Rinova Toolchain' },
-        count: { zh: '3 个项目', en: '3 projects' },
+        count: { zh: '4 个项目', en: '4 projects' },
         items: [
           {
             slug: 'rinova-devtools',
@@ -70,7 +70,7 @@ export const home: HomeData = {
               zh: '面向 Vue3 的「文件即场景」组件演示框架：放一个 .vue 就生成侧栏、源码、输入/输出与 API 文档。',
               en: 'Vue 3 component playground where one .vue file becomes a scene — sidebar, source, I/O and API docs included.',
             },
-            meta: ['Vue 3', 'Vite 8', { zh: '未发布', en: 'Unreleased' }],
+            meta: ['Vue 3', 'Vite 8', 'npm 0.8.2'],
             tier: 'flagship',
             schematic: 'playground',
           },
@@ -84,7 +84,29 @@ export const home: HomeData = {
             },
             meta: ['Tauri 2', 'macOS', 'Windows'],
             tier: 'featured',
+            span: 7,
             schematic: 'desktop',
+          },
+          {
+            slug: 'rinova-skills',
+            icon: 'blocks',
+            name: 'Rinova Skills',
+            desc: {
+              zh: '面向 AI 编程代理的 Agent Skills 集合：把角色、文档与里程碑写进 AGENTS.md。',
+              en: 'A collection of Agent Skills for AI coding agents — roles, docs and milestones carried by AGENTS.md.',
+            },
+            meta: ['collab v3.0.1', 'MIT', '1 SKILL'],
+            kicker: 'RINOVA TOOLCHAIN · NEW',
+            tier: 'banner',
+            map: {
+              caption: 'AGENTS.MD / PROTOCOL',
+              items: [
+                { index: '01', title: { zh: '角色', en: 'Roles' }, sub: 'PM · DESIGN · DEV · TEST' },
+                { index: '02', title: { zh: '文档', en: 'Docs' }, sub: 'SPEC · DESIGN · LOGS' },
+                { index: '03', title: { zh: '里程碑', en: 'Milestones' }, sub: 'PLAN · RELAY · ARCHIVE' },
+              ],
+              base: 'AGENTS.md + docs/agents/',
+            },
           },
         ],
       },
@@ -167,6 +189,16 @@ export const home: HomeData = {
     items: [
       {
         date: '2026-12',
+        project: 'Rinova Skills',
+        href: '/projects/rinova-skills/',
+        new: true,
+        text: {
+          zh: '首次进入站点：Agent Skills 集合，collab v3.0.1 已可用。',
+          en: 'Now on the site: an Agent Skills collection with collab v3.0.1 ready to install.',
+        },
+      },
+      {
+        date: '2026-12',
         project: 'Rinova Devtools 1.0.1',
         href: '/projects/rinova-devtools/',
         text: {
@@ -179,8 +211,8 @@ export const home: HomeData = {
         project: 'Rinova Playground',
         href: '/projects/rinova-playground/',
         text: {
-          zh: '尚未发布：新增 API 契约表（Props / Events / Slots / Exposes / Types）、Markdown 内容页与预览宽度切换。',
-          en: 'Unreleased: API contract tabs (Props / Events / Slots / Exposes / Types), Markdown pages and preview width switching.',
+          zh: 'npm 0.8.2：API 契约表、Markdown 内容页与预览宽度切换。',
+          en: 'npm 0.8.2: API contract tabs, Markdown pages and preview width switching.',
         },
       },
       {
@@ -190,15 +222,6 @@ export const home: HomeData = {
         text: {
           zh: '加入图片编辑器：多图裁剪、项目保存、单图 / 缩略图 / ICO 批量导出。',
           en: 'Image editor added: multi-image cropping, project persistence, single / thumbnail / ICO batch export.',
-        },
-      },
-      {
-        date: '2026-06',
-        project: 'Rina Hermes ACP v0.3.2',
-        href: '/projects/rina-hermes-acp/',
-        text: {
-          zh: '环境检测与自愈（L0–L5 发现 + hermes acp --check 自动补依赖），并修复连接卡住、跨会话串流与内容解析。',
-          en: 'Environment detection and recovery (L0–L5 discovery + hermes acp --check auto-install), plus fixes for stuck connections and stream bleed.',
         },
       },
     ],
