@@ -54,8 +54,8 @@ export type LocalText = string | L10n
 export interface InstallTab {
   id: string
   label: LocalText
-  command: string
-  copy: string
+  /** 面板展示与复制的同一份内容，随界面语言切换。 */
+  command: LocalText
   /** `shell` 按命令行显示 `$`；`prompt` 按自然语言提示词换行显示，不加提示符。 */
   kind?: 'shell' | 'prompt'
   /** 当前安装方式下方的说明，随语言切换。 */

@@ -194,8 +194,8 @@ function chipLocal(loc: Loc, key: string, value: LocalText): string {
 function installMark(install: ProjectPage['hero']['install']): string {
   if (install.mark) return install.mark
   const blob = [
-    install.copy ?? '',
-    ...(install.tabs ?? []).map((tab) => `${tab.label} ${tab.command}`),
+    install.copy ? localText(install.copy) : '',
+    ...(install.tabs ?? []).map((tab) => `${localText(tab.label)} ${localText(tab.command)}`),
     ...install.blocks.map((block) => (block.kind === 'code' ? block.text : block.kind === 'comment' ? block.text.en : '')),
   ].join(' ')
   if (/hermes skills/i.test(blob)) return 'HERMES SKILL'
@@ -206,12 +206,43 @@ function installMark(install: ProjectPage['hero']['install']): string {
   return 'TERMINAL'
 }
 
+function localText(value: LocalText): string {
+  return typeof value === 'string' ? value : value.zh
+}
+
+function textLines(value: string): string[] {
+  return value.split('\n').filter((line) => line.trim().length > 0)
+}
+
 function commandLines(command: string): string {
-  const lines = command.split('\n').filter((line) => line.trim().length > 0)
+  const lines = textLines(command)
   if (!lines.length) return ''
   return lines
     .map((line) => `<div class="install-line"><span class="prompt">$</span> <span class="install-command">${esc(line)}</span></div>`)
     .join('')
+}
+
+function shellPanelLines(loc: Loc, key: string, command: LocalText): string {
+  if (typeof command === 'string') return commandLines(command)
+  const zh = textLines(command.zh)
+  const en = textLines(command.en)
+  const count = Math.max(zh.length, en.length)
+  return Array.from({ length: count }, (_, i) => {
+    const line = loc.span(`${key}.${i}`, { zh: zh[i] ?? '', en: en[i] ?? '' }, 'install-command')
+    return `<div class="install-line"><span class="prompt">$</span> ${line}</div>`
+  }).join('')
+}
+
+function promptPanelLines(loc: Loc, key: string, command: LocalText): string {
+  if (typeof command === 'string') {
+    return textLines(command)
+      .map((line) => `<span class="install-prompt-line">${esc(line)}</span>`)
+      .join('')
+  }
+  const zh = textLines(command.zh)
+  const en = textLines(command.en)
+  const count = Math.max(zh.length, en.length)
+  return Array.from({ length: count }, (_, i) => loc.span(`${key}.${i}`, { zh: zh[i] ?? '', en: en[i] ?? '' }, 'install-prompt-line')).join('')
 }
 
 function shellLines(code: string): string {
@@ -229,7 +260,7 @@ function attr(value: string): string {
 export function renderInstall(loc: Loc, install: ProjectPage['hero']['install']): string {
   const tabs = install.tabs ?? []
   const active = tabs[0]
-  const copyText = active?.copy || install.copy || ''
+  const copyText = active ? '' : install.copy || ''
   const body = active
     ? tabs.map((tab, i) => renderInstallPanel(loc, tab, i)).join('')
     : install.blocks.map((block, i) => renderInstallBlock(block, loc, i)).join('')
@@ -239,7 +270,7 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
         ${tabs
           .map(
             (tab, i) =>
-              `<button type="button" class="install-tab" role="tab" data-install-tab data-kind="${tab.kind ?? 'shell'}" data-command="${attr(tab.command)}" data-copy="${attr(tab.copy)}" aria-selected="${i === 0 ? 'true' : 'false'}">${typeof tab.label === 'string' ? esc(tab.label) : loc.span(`install.tab${i}`, tab.label)}</button>`,
+              `<button type="button" class="install-tab" role="tab" data-install-tab data-kind="${tab.kind ?? 'shell'}" aria-selected="${i === 0 ? 'true' : 'false'}">${typeof tab.label === 'string' ? esc(tab.label) : loc.span(`install.tab${i}`, tab.label)}</button>`,
           )
           .join('')}
       </div>`
@@ -247,7 +278,7 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
   return `<div class="vb-cmd-pane" id="install" data-install>
     <div class="vb-pane-bar">
       ${tabsHtml}
-      <button class="copy-btn" type="button" data-copy data-state="idle"${copyText ? ` data-copy-text="${attr(copyText)}"` : ''}>
+      <button class="copy-btn" type="button" data-copy data-state="idle"${active ? ' data-copy-panel' : ''}${copyText ? ` data-copy-text="${attr(copyText)}"` : ''}>
         ${solarisMini()}
         <span class="copy-label">${COPY['install.copy'].zh}</span>
       </button>
@@ -258,14 +289,8 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
 
 function renderInstallPanel(loc: Loc, tab: InstallTab, index: number): string {
   const kind = tab.kind ?? 'shell'
-  const code =
-    kind === 'prompt'
-      ? tab.command
-          .split('\n')
-          .filter((line) => line.trim().length > 0)
-          .map((line) => `<span class="install-prompt-line">${esc(line)}</span>`)
-          .join('')
-      : commandLines(tab.command)
+  const key = `install.tab${index}.cmd`
+  const code = kind === 'prompt' ? promptPanelLines(loc, key, tab.command) : shellPanelLines(loc, key, tab.command)
   const hint = tab.hint ? loc.el('p', `install.tab${index}.hint`, tab.hint, 'install-hint') : ''
   return `<div class="install-panel" data-install-panel="${index}"${index === 0 ? '' : ' hidden'}>${code}${hint}</div>`
 }

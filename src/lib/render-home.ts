@@ -3,19 +3,9 @@ import { Loc, dictScript, esc } from './loc'
 import { schematic } from './schematics'
 import { introCelestial } from './brand'
 import { renderCommandDock, renderFooter, renderHomeNav, renderMotionChrome, sectionHead, sharedDict } from './sections'
+import { PROJECT_ORDER } from './project-order'
 import type { CommandEntry } from './command-index'
 import type { HomeData, HomeProject, LocalText, ProjectTier } from './types'
-
-const RANK = [
-  'rinova-devtools',
-  'rinova-playground',
-  'rina-hermes-acp',
-  'rinova-void',
-  'rinova-skills',
-  'hermes-windows-migration',
-  'hermes-wechat-integration',
-  'axure-utilities',
-]
 
 function filterId(groupId: string): string {
   if (groupId === 'ide' || groupId === 'extensions') return 'ide'
@@ -121,8 +111,8 @@ export function renderHome(
   const ranked = flat
     .map((row, index) => ({ ...row, tier: tierOf(row.item, index) }))
     .sort((a, b) => {
-      const ar = RANK.indexOf(a.item.slug)
-      const br = RANK.indexOf(b.item.slug)
+      const ar = PROJECT_ORDER.indexOf(a.item.slug)
+      const br = PROJECT_ORDER.indexOf(b.item.slug)
       return (ar === -1 ? 99 : ar) - (br === -1 ? 99 : br)
     })
   const seen: Record<ProjectTier, number> = { flagship: 0, featured: 0, compact: 0, banner: 0 }

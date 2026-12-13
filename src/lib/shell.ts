@@ -173,7 +173,6 @@ function initInstall(): void {
             panel.hidden = panelIndex !== index
           })
           if (copyButton) {
-            copyButton.dataset.copyText = tab.dataset.copy || tab.dataset.command || ''
             copyButton.dataset.state = 'idle'
             copyButton.classList.remove('is-error')
             copyButton.setAttribute('aria-busy', 'false')
@@ -269,6 +268,16 @@ function announce(message: string): void {
   if (live) live.textContent = message
 }
 
+function installPanelText(body: HTMLElement | null | undefined): string {
+  const panel = body?.querySelector<HTMLElement>('[data-install-panel]:not([hidden])')
+  if (!panel) return ''
+  const lines = [...panel.querySelectorAll<HTMLElement>('.install-prompt-line')]
+  if (lines.length) return lines.map((line) => line.textContent?.trim() ?? '').join('\n')
+  return [...panel.querySelectorAll<HTMLElement>('.install-line')]
+    .map((line) => line.textContent?.replace(/^\s*\$\s?/, '').trim() ?? '')
+    .join('\n')
+}
+
 function initCopy(): void {
   const timers = new WeakMap<HTMLElement, number>()
   const paint = (button: HTMLElement, state: 'idle' | 'loading' | 'copied' | 'error') => {
@@ -292,7 +301,8 @@ function initCopy(): void {
     if (!button || button.dataset.state === 'loading') return
     const box = button.closest('[data-install]')
     const body = box?.querySelector<HTMLElement>('[data-install-body]')
-    const text = button.dataset.copyText || body?.innerText.replaceAll('$', '').trim() || ''
+    const localized = getLang() === 'zh' ? button.dataset.copyZh : button.dataset.copyEn
+    const text = button.dataset.copyText || installPanelText(body) || localized || body?.innerText.replaceAll('$', '').trim() || ''
     if (!text) return
     paint(button, 'loading')
     const started = performance.now()
@@ -407,7 +417,7 @@ function initCommand(): void {
         const blurb = lang === 'zh' ? entry.zh : entry.en
         return `<li role="option" id="cmd-opt-${index}" aria-selected="${index === active ? 'true' : 'false'}">
           <a href="${escapeHtml(entry.href)}" data-transition-title="${escapeHtml(entry.name).replace(/"/g, '&quot;')}">${escapeHtml(entry.name)}<small>${escapeHtml(blurb)}</small></a>
-          <button type="button" data-copy data-copy-icon="true" data-state="idle" data-copy-text="${escapeAttr(entry.copy)}" aria-label="${escapeHtml(copyLabel)}">
+          <button type="button" data-copy data-copy-icon="true" data-state="idle" data-copy-zh="${escapeAttr(entry.copyZh)}" data-copy-en="${escapeAttr(entry.copyEn)}" aria-label="${escapeHtml(copyLabel)}">
             ${solarisMini()}
           </button>
         </li>`

@@ -34,25 +34,21 @@ export const page: ProjectPage = {
     },
     install: {
       title: { zh: '快速开始', en: 'Quick Start' },
-      copy: 'pnpm create rinova-playground my-lib\ncd my-lib && pnpm i && pnpm dev',
       tabs: [
         {
           id: 'pnpm',
           label: 'pnpm',
           command: 'pnpm create rinova-playground my-lib\ncd my-lib && pnpm i && pnpm dev',
-          copy: 'pnpm create rinova-playground my-lib\ncd my-lib && pnpm i && pnpm dev',
         },
         {
           id: 'npm',
           label: 'npm',
           command: 'npm create rinova-playground@latest my-lib\ncd my-lib && npm i && npm run dev',
-          copy: 'npm create rinova-playground@latest my-lib\ncd my-lib && npm i && npm run dev',
         },
         {
           id: 'bun',
           label: 'bun',
           command: 'bun create rinova-playground my-lib\ncd my-lib && bun i && bun run dev',
-          copy: 'bun create rinova-playground my-lib\ncd my-lib && bun i && bun run dev',
         },
       ],
       blocks: [

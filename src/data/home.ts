@@ -28,10 +28,10 @@ export const home: HomeData = {
     count: '04',
     note: { zh: '全部开源 · 多种开放许可 · 持续交付', en: 'All open source · Multiple open licenses · Shipping continuously' },
     items: [
+      { name: 'Rinova Skills', meta: 'collab v3.0.1', href: '/projects/rinova-skills/', tone: 'orange' },
       { name: 'Rinova Devtools', meta: 'v1.0.1', href: '/projects/rinova-devtools/', tone: 'cyan' },
       { name: 'Rinova Playground', meta: 'npm 0.8.2', href: '/projects/rinova-playground/', tone: 'pink' },
       { name: 'Void', meta: 'v0.4.0', href: '/projects/rinova-void/', tone: 'green' },
-      { name: 'Rina Hermes ACP', meta: 'v0.3.2', href: '/projects/rina-hermes-acp/', tone: 'orange' },
     ],
   },
   marquee: ['Vue 3', 'Vite 8', 'Tauri 2', 'TypeScript', 'Less', 'Shadow DOM', 'MCP', 'shiki', 'Motion', 'Hermes Skills'],

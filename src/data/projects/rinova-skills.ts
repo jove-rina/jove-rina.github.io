@@ -1,6 +1,17 @@
 import type { ProjectPage } from '../../lib/types'
 
-const PROMPT = [
+const PROMPT_ZH = [
+  '只为当前项目安装 Collab，并配置它的协作协议。',
+  '从 https://github.com/jove-rina/rinova-skills 获取最新的稳定版 collab/vX.Y.Z 标签。',
+  '只把 skills/collab 安装到当前 AI 工具能识别的项目技能目录，并阅读 SKILL.md。',
+  '如果项目里已有 Collab，先检查版本和本地修改，再决定是否替换。',
+  '查看项目结构、现有规则和测试命令，推荐合适的预设；对话和文档使用简体中文。',
+  '把角色、测试、提交方式以及如何处理已有 AGENTS.md 等我需要确认的关键选择一次性问我。',
+  '确认后用 Collab 生成 AGENTS.md 和协议文档，运行 check，并报告生成的文件和结果。',
+  '不要提交或推送。',
+].join('\n')
+
+const PROMPT_EN = [
   'Install Collab for this project only and set up its collaboration protocol.',
   'Get the latest stable collab/vX.Y.Z tag from https://github.com/jove-rina/rinova-skills.',
   'Install only skills/collab into the project skills directory recognized by this AI tool and read SKILL.md.',
@@ -10,6 +21,8 @@ const PROMPT = [
   'Once confirmed, use Collab to generate AGENTS.md and the protocol docs, run check and report the files and results.',
   'Do not commit or push.',
 ].join('\n')
+
+const PROMPT = { zh: PROMPT_ZH, en: PROMPT_EN }
 
 const MANUAL = ['mkdir -p .agents/skills', 'cp -R skills/collab .agents/skills/'].join('\n')
 
@@ -47,16 +60,14 @@ export const page: ProjectPage = {
     },
     install: {
       title: { zh: '安装', en: 'Install' },
-      copy: PROMPT,
       tabs: [
         {
           id: 'prompt',
           label: { zh: 'AI 提示词', en: 'AI prompt' },
           kind: 'prompt',
           command: PROMPT,
-          copy: PROMPT,
           hint: {
-            zh: '粘贴到能编辑文件、运行命令的 AI 助手里。共享安装时，把第一行的「for this project only」换成「in this tool’s global skills directory」。',
+            zh: '粘贴到能编辑文件、运行命令的 AI 助手里。共享安装时，把第一行的「只为当前项目安装」换成「安装到当前工具的全局技能目录」。',
             en: 'Paste this into an AI assistant that can edit files and run commands. For a shared install, replace “for this project only” on the first line with “in this tool’s global skills directory”.',
           },
         },
@@ -64,7 +75,6 @@ export const page: ProjectPage = {
           id: 'manual',
           label: { zh: '手动安装', en: 'Manual' },
           command: MANUAL,
-          copy: MANUAL,
           hint: {
             zh: '从已下载的稳定版仓库根目录执行。全局安装把 <code>.agents/skills/</code> 换成 <code>$HOME/.agents/skills/</code>。',
             en: 'Run from the root of a downloaded stable release. For a global install, replace <code>.agents/skills/</code> with <code>$HOME/.agents/skills/</code>.',

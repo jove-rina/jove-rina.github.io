@@ -17,6 +17,8 @@
 
 ### Changed
 
+- 首页项目卡、`⌘K` 指令岛与 Hero 实时台账统一按最新发布版本日期从新到旧排列：Rinova Skills、Rinova Devtools、Rinova Playground、Void、Rina Hermes ACP、Hermes WeChat、Axure Utilities、Windows Migration；台账只显示最新四个，ACP 退出。顺序集中在 `src/lib/project-order.ts` 的 `PROJECT_ORDER`，新增项目需同步登记。
+- Rinova Skills 的 AI 提示词改为中英各一份：安装面板、`hint` 与复制内容都随界面语言切换，切换后复制到的是当前语言的提示词；安装 Tab 不再单独保存 `copy`，复制文本直接取当前可见面板的正文行，`hint` 不进入复制内容。指令岛每行复制按钮按语言写入 `data-copy-zh` / `data-copy-en`。
 - 首页许可口径按实际列出：指标副注改为 `MIT · CC0 · GPL-3.0`，Hero 台账改为「全部开源 · 多种开放许可」，核心能力写明 MIT / CC0 / GPL；Void 项目页与页脚的许可改为「未声明 / Not declared」。项目页 LICENSE 与页脚 `license` 字段因此支持中英文。
 - Rinova Playground 版本由 `npm 0.1.5` / 「未发布」统一为 `npm 0.8.2`：项目页徽标与版本栏、首页卡片、Hero 台账和最近更新同步修正。
 - Devtools 项目页与首页卡更新到 1.0.1：版本、npm 安装命令、36 个内置组件、中英双语、⌘K 命令面板、列表键盘导航、5 套主题与 5 个像素角色等特性同步到页面；架构标题改为「Vue / React 组件」；界面图改用官方中英文 SVG，并直接显示、不再带桌面 / 平板 / 手机切换。核心包体积改为 1.0 实测的 124KB（minified gzip），旧的 30.5KB / 小于 35KB 口径已不适用于当前版本。
