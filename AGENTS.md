@@ -119,22 +119,14 @@ vendor:
 
 <!-- 本节由项目自己维护，collab 不会改动。 -->
 
-### 现有文档与新协议的对应
+### 项目约定
 
-新协议按固定文档名工作；仓库现行基线沿用旧名，不另建第二份：
-
-| 协议中的文档 | 仓库现行位置 |
-| --- | --- |
-| `需求文档.md` | `docs/PRD.md` |
-| `接口契约.md` | `docs/API与使用说明.md` |
-| `设计规范.md` | `docs/设计规范.md` |
-| `架构设计.md` | `docs/架构设计.md` |
-| `design/` | `docs/design/`、`docs/demos/`、`docs/components/`、`docs/pages/`、`docs/frameworks/` |
-| 文档入口 | `docs/README.md` |
-| 测试用例 / 测试报告 | 暂无历史文件；测试角色按验收口径人工验证后写报告 |
-
-- 不新建 `docs/需求文档.md` 或 `docs/接口契约.md`；新内容写进上表的现行文件。
-- 设计稿与交互原型继续放 `docs/design/`、`docs/demos/`，组件 / 页面 / 框架说明放 `docs/components/`、`docs/pages/`、`docs/frameworks/`。
-- 现有日志在 `docs/logs/product/`、`designer/`、`developer/`、`owner/`。继续沿用 `designer/`、`developer/`，不另建 `design/`、`develop/`；`owner/` 是仓库所有者日志，不属于协议角色。
-- 现有里程碑目录为 `1-brand-redesign`、`2-transition-detail-logo`；后续沿用「序号-短主题」，不强制补零。
-- `docs/README.md` 中「不设测试角色」的表述已过时，以本文件为准。
+- 部署基线是 `main`；推送后由 GitHub Actions 发布到 GitHub Pages，Pages Source 为 GitHub Actions，`public/CNAME` 固定自定义域名。
+- 里程碑分支沿用 `feature_milestone_<序号>`，自 `main` 切出；AI 不擅自切换或新建分支，按用户指示执行。
+- 文档中心是 `docs/README.md`；`docs/agents/` 是 collab 生成的协议细则，各角色不直接修改。
+- 角色为产品、设计、开发、测试；本项目没有自动化测试，测试按验收口径人工验证并出报告。
+- `docs/design/` 下按 `brand/`、`pages/`、`demos/`、`components/`、`frameworks/` 分类，均属设计角色的写作范围。
+- 仓库所有者的决策日志已并入 `docs/logs/product/`，不再单设 `owner` 角色目录。
+- 已归档里程碑 `1-brand-redesign`、`2-transition-detail-logo` 使用旧的一位序号，按协议不回改；后续里程碑使用两位序号，例如 `03-xxx`。
+- 已知工具问题：pnpm `12.3.4` 的非安装命令可能向 `pnpm-lock.yaml` 写入无关的 `@pnpm/exe` 变更（上游 issue：<https://github.com/pnpm/pnpm/issues/14575>）。运行 pnpm 后必须检查 `git status`，不得误提交这类偶发 lockfile diff。
+- `CHANGELOG.md` 放在仓库根目录，随实现变更同步更新。

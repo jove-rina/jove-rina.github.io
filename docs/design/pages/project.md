@@ -1,8 +1,8 @@
 # 项目页
 
-七个项目共用这一页。顶部概览的交互画面在 `docs/demos/detail-overview/`。
+七个项目共用这一页。顶部概览的交互画面在 `docs/design/demos/detail-overview/`。
 
-同目录的 `03-project-detail-desktop.svg` 是里程碑 1 留下的静帧，归档链接仍指向它。现行首屏以本文为准。
+同目录的 `03-project-detail-desktop.svg` 是早期静帧，仅供参考；现行首屏以本文为准。
 
 ## 画面顺序
 
@@ -32,8 +32,8 @@
 
 ## 正文
 
-检视台的规则在 `docs/components/StageInspector.md`。只有 Void 使用，放在正文，不放回概览右侧。
+检视台的规则在 `docs/design/components/StageInspector.md`。只有 Void 使用，放在正文，不放回概览右侧。
 
 上一页和下一页按项目的先后循环。这个先后和首页卡片的排列不是同一份顺序。
 
-截图要能看出内容。安装命令被复制后的样子见 `docs/demos/logo-motion/`。
+截图要能看出内容。安装命令被复制后的样子见 `docs/design/demos/logo-motion/`。

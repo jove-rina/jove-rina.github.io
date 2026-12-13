@@ -8,4 +8,4 @@
 
 桌面三格横排。`680px` 及更窄时改成纵向。减少动态时内容立即切换。
 
-检视台放在正文区，不进入顶部概览。交互画面见 `docs/demos/detail-stage/`。
+检视台放在正文区，不进入顶部概览。交互画面见 `docs/design/demos/detail-stage/`。

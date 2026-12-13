@@ -29,7 +29,7 @@
 - `字句生星。` / `Stars are born of words.`
 - `因好奇而起，在开源中生长。` / `Born of curiosity, growing in the open.`
 
-这三行怎么出现，见 `docs/demos/hero-intro/`。
+这三行怎么出现，见 `docs/design/demos/hero-intro/`。
 
 ## 项目卡
 

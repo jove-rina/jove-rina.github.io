@@ -12,7 +12,7 @@
 
 浏览器标签页和桌面书签使用三张背景透明的 PNG：`/favicon-32x32.png`、`/favicon-64x64.png`、`/apple-touch-icon.png`（`180×180`）。透明源矢量是 [solaris-orbit-transparent.svg](./solaris-orbit-transparent.svg)。
 
-悬停或键盘聚焦顶栏标志时，外环走琥珀变速光束，内轨逆向变速旋转，中心一起呼吸。离开后回到平面。减少动态时不旋转，核心仍会点亮。这个动作在 `docs/demos/logo-motion/`。
+悬停或键盘聚焦顶栏标志时，外环走琥珀变速光束，内轨逆向变速旋转，中心一起呼吸。离开后回到平面。减少动态时不旋转，核心仍会点亮。这个动作在 `docs/design/demos/logo-motion/`。
 
 ## 板面上的限制
 

@@ -17,4 +17,4 @@
 
 ## 边界
 
-语言行为见 `docs/frameworks/导航与语言切换.md`。`⌘K` 打开的是 `CommandDock`，顶栏本身不做检索。
+语言行为见 `docs/design/frameworks/导航与语言切换.md`。`⌘K` 打开的是 `CommandDock`，顶栏本身不做检索。

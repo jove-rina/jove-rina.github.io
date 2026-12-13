@@ -6,7 +6,7 @@
 
 它嵌在概览底座条里，右栏是版本、平台、技术栈、许可和页内锚点。顶栏高 `38px`：左侧是 Tab 或来源标签，右侧是复制按钮。命令区背景偏深，可以横向滚动，等宽字。提示符 `$` 为琥珀，命令为 `--text-primary`，注释为 `--text-muted`。
 
-选中 Tab 使用琥珀胶囊。滑块动效见 `docs/demos/site-motion/`。
+选中 Tab 使用琥珀胶囊。滑块动效见 `docs/design/demos/site-motion/`。
 
 ## 复制状态
 
