@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rinova Skills · 视觉稿（里程碑 03）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-canvas: #09090b;
+    --bg-elevated: #111114;
+    --bg-subtle: #18181d;
+    --bg-hover: #141418;
+    --bg-well: #0a0a0d;
+    --bg-overlay: rgba(9, 9, 11, 0.84);
+    --bg-amber-tint: #15120e;
+    --bg-amber-badge: #241c11;
+    --bg-teal-badge: #132422;
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --border-amber: rgba(232, 168, 85, 0.42);
+    --border-amber-muted: #3d2e1a;
+    --border-teal: #1e4a44;
+
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --text-inverse: #09090b;
+
+    --brand-amber: #e8a855;
+    --brand-amber-bright: #f3c47d;
+    --brand-amber-deep: #d9943b;
+    --brand-amber-soft: rgba(232, 168, 85, 0.12);
+    --signal-teal: #5eead4;
+
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    --radius-pill: 999px;
+    --shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.48);
+    --shadow-dock: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(232, 168, 85, 0.14);
+
+    --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #060608; color: var(--text-primary); font-family: var(--font-sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  button, a { font-family: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+  /* Demo shell */
+  .devbar {
+    position: relative; z-index: 30;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 12px 20px;
+    background: #0b0b0e;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .devbar .brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--text-secondary); }
+  .devbar .brand b { color: var(--brand-amber); font-weight: 500; }
+  .devbar .group { display: flex; align-items: center; gap: 5px; }
+  .devbar .label { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-muted); margin-right: 2px; }
+  .devbar button {
+    height: 28px; padding: 0 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: all 180ms ease;
+  }
+  .devbar button:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .devbar button.active { background: var(--bg-amber-badge); border-color: var(--border-amber); color: var(--brand-amber); }
+  .devbar .spacer { flex: 1; }
+  .devbar .hint { font-size: 11px; color: var(--text-muted); }
+
+  .stage { padding: 28px 20px 84px; }
+  .frame {
+    max-width: 1160px; margin: 0 auto;
+    border: 1px solid var(--border-hairline);
+    border-radius: 18px;
+    background: var(--bg-canvas);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    transition: max-width 420ms var(--ease-out-expo);
+  }
+  .frame[data-vp="tablet"] { max-width: 760px; }
+  .frame[data-vp="mobile"] { max-width: 390px; }
+  .view { display: none; }
+  .frame[data-view="page"] .view-page { display: block; }
+  .frame[data-view="home"] .view-home { display: block; }
+  .frame[data-view="filter"] .view-filter { display: block; }
+
+  /* Site nav */
+  .site-nav {
+    height: 64px; padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-overlay);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .brand-group { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .brand-group svg { width: 24px; height: 24px; flex: none; }
+  .brand-group .sep { color: var(--text-muted); font-family: var(--font-mono); font-weight: 400; }
+  .brand-group .current { color: var(--text-secondary); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+  .nav-anchors { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--text-secondary); }
+  .nav-anchors a { text-decoration: none; transition: color 180ms ease; }
+  .nav-anchors a:hover { color: var(--text-primary); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .kbd, .nav-link {
+    height: 28px; padding: 0 10px;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+    font-family: var(--font-mono); font-size: 10.5px;
+    color: var(--text-secondary); text-decoration: none;
+    white-space: nowrap;
+  }
+  .kbd:hover, .nav-link:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .lang-switch { display: inline-flex; padding: 2px; border: 1px solid var(--border-hairline); border-radius: var(--radius-pill); background: var(--bg-elevated); }
+  .lang-switch span { height: 22px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .lang-switch span.on { background: var(--bg-amber-badge); color: var(--brand-amber); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border-hairline); }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .hero-bg::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(56% 70% at 72% 22%, rgba(232, 168, 85, 0.16) 0%, rgba(138, 84, 34, 0.06) 46%, transparent 78%);
+  }
+  .hero-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.8; }
+  .hero-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(9, 9, 11, 0.18) 0%, transparent 35%, var(--bg-canvas) 100%);
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 66px 48px 54px; }
+  .hero-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+  .hero-copy { min-width: 0; }
+  .hero h1 { font-size: clamp(38px, 4vw, 54px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; }
+  .hero-sub { max-width: 640px; margin-top: 12px; font-size: 16px; line-height: 1.62; color: var(--text-secondary); }
+  .hero-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding-bottom: 4px; }
+  .pill-btn {
+    height: 36px; padding: 0 16px;
+    display: inline-flex; align-items: center; gap: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    font-size: 13px; font-weight: 500;
+    text-decoration: none;
+    transition: all 180ms ease;
+  }
+  .pill-btn:hover { border-color: var(--border-amber); background: var(--bg-subtle); }
+  .pill-btn.amber { background: var(--bg-amber-badge); border-color: var(--border-amber-muted); color: var(--brand-amber); }
+
+  /* Base strip */
+  .base-strip {
+    display: grid;
+    grid-template-columns: minmax(0, 6.4fr) minmax(260px, 5.6fr);
+    margin-top: 34px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    background: rgba(17, 17, 20, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+  }
+  .cmd-pane { display: flex; flex-direction: column; border-right: 1px solid var(--border-hairline); min-width: 0; }
+  .pane-bar {
+    height: 38px; padding: 0 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--border-hairline);
+    font-family: var(--font-mono); font-size: 10.5px;
+    color: var(--text-muted);
+  }
+  .method-tabs { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .method-tab {
+    height: 26px; padding: 0 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: var(--font-mono); font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .method-tab:hover { color: var(--text-primary); }
+  .method-tab[aria-selected="true"] { background: var(--bg-amber-badge); border-color: var(--border-amber-muted); color: var(--brand-amber); }
+  .copy-btn {
+    height: 24px; padding: 0 10px; flex: none;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--text-primary);
+    transition: all 180ms ease;
+  }
+  .copy-btn:hover { border-color: var(--border-amber); }
+  .copy-btn[data-state="loading"] { color: var(--text-muted); }
+  .copy-btn[data-state="success"] { background: var(--bg-teal-badge); border-color: var(--border-teal); color: var(--signal-teal); }
+  .cmd-body { flex: 1; padding: 16px 18px 14px; background: rgba(8, 8, 11, 0.88); min-width: 0; }
+  .cmd-body pre { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; color: var(--text-primary); }
+  .cmd-body pre.wrap { white-space: pre-wrap; word-break: break-word; }
+  .cmd-body pre.nowrap { white-space: pre; overflow-x: auto; }
+  .cmd-body pre.nowrap, .cmd-box pre { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.16) transparent; }
+  .cmd-body pre.nowrap::-webkit-scrollbar, .cmd-box pre::-webkit-scrollbar { height: 6px; }
+  .cmd-body pre.nowrap::-webkit-scrollbar-track, .cmd-box pre::-webkit-scrollbar-track { background: transparent; }
+  .cmd-body pre.nowrap::-webkit-scrollbar-thumb, .cmd-box pre::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 3px; }
+  .cmd-note { margin-top: 12px; font-family: var(--font-sans); font-size: 12px; line-height: 1.6; color: var(--text-muted); }
+  .cmd-line { display: block; padding-left: 1.3em; text-indent: -1.3em; }
+  .cmd-line .prompt { color: var(--brand-amber); margin-right: 9px; font-weight: 600; }
+  .method-panel[hidden] { display: none; }
+  .meta-pane { padding: 16px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 18px; }
+  .meta-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 2px; }
+  .meta-v { font-size: 13.5px; font-weight: 500; color: var(--text-primary); line-height: 1.45; }
+  .meta-v.amber { color: var(--brand-amber); font-family: var(--font-mono); font-size: 13px; }
+  .anchors { padding-top: 12px; border-top: 1px solid var(--border-hairline); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-muted); }
+  .anchors a { text-decoration: none; transition: color 180ms ease; }
+  .anchors a:hover { color: var(--brand-amber); }
+
+  /* Body */
+  .body { max-width: 1080px; margin: 0 auto; padding: 68px 48px 84px; }
+  .section + .section { margin-top: 68px; padding-top: 68px; border-top: 1px solid var(--border-hairline); }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
+  .kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand-amber); }
+  .section h2 { margin-top: 8px; font-size: clamp(28px, 2.8vw, 38px); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
+  .section-lead { max-width: 660px; margin-top: 10px; font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+  .aside-note { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--text-muted); white-space: nowrap; }
+
+  .protocol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .protocol-card { padding: 20px; border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-elevated); }
+  .protocol-num { font-family: var(--font-mono); font-size: 10.5px; color: var(--brand-amber); letter-spacing: 0.1em; }
+  .protocol-card h3 { margin: 12px 0 6px; font-size: 17px; font-weight: 600; }
+  .protocol-card p { font-size: 13px; line-height: 1.7; color: var(--text-secondary); }
+  .quote {
+    margin-top: 12px; padding: 16px 20px;
+    border-left: 2px solid var(--brand-amber);
+    background: var(--bg-amber-tint);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-family: var(--font-display); font-style: italic;
+    font-size: 21px; line-height: 1.4; color: var(--brand-amber-bright);
+  }
+
+  .skill-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); background: var(--bg-elevated); overflow: hidden; }
+  .skill-main { padding: 28px; min-width: 0; }
+  .skill-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .skill-icon { width: 40px; height: 40px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); background: var(--bg-subtle); display: grid; place-items: center; color: var(--brand-amber); }
+  .skill-name { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
+  .chip { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); white-space: nowrap; }
+  .chip.amber { background: var(--bg-amber-badge); border-color: var(--border-amber-muted); color: var(--brand-amber); }
+  .skill-desc { margin-top: 16px; font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
+  .skill-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+  .skill-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-hairline); font-size: 12px; color: var(--text-muted); }
+  .skill-side { padding: 24px; background: var(--bg-well); border-left: 1px solid var(--border-hairline); }
+  .side-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 16px; }
+  .flow-step { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding-bottom: 18px; }
+  .flow-step:last-child { padding-bottom: 0; }
+  .flow-step:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 1px; background: var(--border-hairline); }
+  .flow-num { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-elevated); display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--brand-amber); }
+  .flow-step h4 { margin: 3px 0 2px; font-size: 13.5px; font-weight: 600; }
+  .flow-step p { font-size: 12.5px; line-height: 1.6; color: var(--text-secondary); }
+
+  .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .preset-card { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-elevated); }
+  .preset-name { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--brand-amber); }
+  .role-chain { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 14px 0 12px; }
+  .role-chip { display: inline-flex; align-items: center; height: 23px; padding: 0 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-hairline); font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; }
+  .role-arrow { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .preset-card p { font-size: 13px; line-height: 1.7; color: var(--text-secondary); }
+  .preset-card .preset-foot { margin-top: auto; padding-top: 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-muted); }
+
+  .upgrade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cmd-box { border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-well); overflow: hidden; }
+  .cmd-box-head { height: 36px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
+  .cmd-box pre { margin: 0; padding: 14px 16px; font-family: var(--font-mono); font-size: 12px; line-height: 1.8; color: var(--text-primary); white-space: pre-wrap; word-break: break-word; }
+  .upgrade-note { margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+
+  .env-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; border-top: 1px solid var(--border-hairline); }
+  .env-row { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border-hairline); }
+  .env-k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; color: var(--text-muted); padding-top: 2px; }
+  .env-v { font-size: 13.5px; line-height: 1.7; color: var(--text-secondary); }
+  .env-close { margin-top: 18px; font-size: 12.5px; color: var(--text-muted); }
+
+  /* Pager, footer, dock */
+  .pager { max-width: 1080px; margin: 0 auto; padding: 0 48px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pager a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-elevated); text-decoration: none; transition: all 180ms ease; }
+  .pager a:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+  .pager a.next { background: var(--bg-amber-tint); border-color: var(--border-amber-muted); }
+  .pager-label { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 4px; }
+  .pager-name { font-size: 18px; font-weight: 600; }
+  .pager-arrow { font-family: var(--font-mono); font-size: 16px; color: var(--text-muted); }
+  .pager a.next .pager-arrow { color: var(--brand-amber); }
+  .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px 48px 92px; border-top: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
+  .footer .foot-links { display: flex; gap: 16px; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { color: var(--brand-amber); }
+  .dock {
+    width: min(520px, calc(100% - 32px));
+    height: 52px; margin: -54px auto 26px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-dock);
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .dock .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-amber); flex: none; }
+  .dock .dock-hint { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .dock .dock-hint span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dock kbd { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 2px 6px; }
+
+  /* Homepage view */
+  .home-view, .filter-view { padding: 44px 0 76px; }
+  .slice-head { max-width: 1080px; margin: 0 auto 24px; padding: 0 48px; }
+  .slice-head h2 { margin-top: 8px; font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
+  .slice-head p { max-width: 680px; margin-top: 8px; font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
+  .demo-note { max-width: 1080px; margin: 0 auto 20px; padding: 0 48px; }
+  .demo-note div { padding: 12px 14px; border: 1px dashed var(--border-amber-muted); border-radius: var(--radius-md); background: var(--bg-amber-tint); font-size: 12px; line-height: 1.7; color: var(--text-secondary); }
+  .demo-note b { color: var(--brand-amber); font-weight: 500; }
+  .metrics { max-width: 1080px; margin: 0 auto 24px; padding: 0 48px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); }
+  .metric { padding: 16px 18px; border-left: 1px solid var(--border-hairline); }
+  .metric:first-child { border-left: none; padding-left: 0; }
+  .metric-num { font-family: var(--font-mono); font-size: 30px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .metric-num.amber { color: var(--brand-amber); }
+  .metric-label { margin-top: 8px; font-size: 12.5px; color: var(--text-primary); }
+  .metric-sub { margin-top: 2px; font-size: 11px; color: var(--text-muted); }
+
+  .bento { max-width: 1080px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+  .card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); background: var(--bg-elevated); text-decoration: none; transition: all 180ms ease; }
+  .card:hover { border-color: var(--border-amber); background: var(--bg-hover); }
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-12 { grid-column: span 12; }
+  .card-kicker { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em; color: var(--text-muted); }
+  .card h3 { margin: 10px 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  .card p { font-size: 13px; line-height: 1.65; color: var(--text-secondary); }
+  .card-arrow { position: absolute; top: 18px; right: 18px; font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); }
+  .card:hover .card-arrow { color: var(--brand-amber); }
+  .flagship { min-height: 292px; }
+  .featured { min-height: 204px; }
+  .compact { min-height: 168px; }
+  .schematic { height: 118px; margin-bottom: 14px; padding: 12px; display: flex; gap: 10px; border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-well); }
+  .schematic .s-side { width: 30%; border-right: 1px solid var(--border-hairline); padding-right: 9px; display: flex; flex-direction: column; gap: 7px; }
+  .schematic .s-main { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+  .schematic .s-bar { height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.07); }
+  .schematic .s-bar.amber { background: var(--brand-amber-soft); }
+  .schematic .s-bar.short { width: 58%; }
+  .schematic .s-box { flex: 1; border: 1px solid var(--border-hairline); border-radius: 4px; background: rgba(255, 255, 255, 0.02); }
+  .banner { display: grid; min-height: 224px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; border-color: var(--border-hairline); background: linear-gradient(135deg, rgba(232, 168, 85, 0.08) 0%, var(--bg-elevated) 56%); }
+  .banner::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(232, 168, 85, 0.52) 50%, transparent 100%); pointer-events: none; }
+  .banner .banner-main { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .banner .banner-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
+  .protocol-map { padding-left: 24px; border-left: 1px solid var(--border-hairline); display: flex; flex-direction: column; justify-content: center; gap: 9px; min-width: 0; }
+  .map-caption { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 2px; }
+  .map-list { display: flex; flex-direction: column; gap: 8px; }
+  .map-item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+  .map-idx { font-family: var(--font-mono); font-size: 9px; color: var(--brand-amber); }
+  .map-item b { font-size: 11.5px; font-weight: 500; color: var(--text-primary); }
+  .map-item small { display: block; margin-top: 1px; font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .map-base { margin-top: 2px; padding: 7px 10px; border: 1px solid var(--border-amber-muted); border-radius: var(--radius-sm); background: var(--bg-amber-badge); font-family: var(--font-mono); font-size: 10.5px; color: var(--brand-amber); }
+
+  .updates { max-width: 1080px; margin: 38px auto 0; padding: 0 48px; }
+  .updates-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+  .updates-head h3 { font-size: 20px; font-weight: 600; }
+  .update-row { display: grid; grid-template-columns: 82px 220px minmax(0, 1fr) 16px; gap: 16px; padding: 13px 0; border-top: 1px solid var(--border-hairline); font-size: 13px; }
+  .update-date { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .update-name { color: var(--text-primary); }
+  .update-name.new::after { content: "NEW"; margin-left: 7px; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; color: var(--brand-amber); border: 1px solid var(--border-amber-muted); border-radius: 3px; padding: 1px 4px; }
+  .update-text { color: var(--text-secondary); }
+  .update-arrow { color: var(--text-muted); text-align: right; }
+
+  /* Filter view */
+  .filter-bar { max-width: 1080px; margin: 0 auto 14px; padding: 0 48px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .filter-btn { height: 32px; padding: 0 13px; border-radius: var(--radius-pill); border: 1px solid var(--border-hairline); background: var(--bg-elevated); font-size: 12.5px; color: var(--text-secondary); }
+  .filter-btn.active { background: var(--bg-amber-badge); border-color: var(--border-amber); color: var(--brand-amber); }
+  .filter-desc { max-width: 1080px; margin: 0 auto 18px; padding: 0 48px; font-size: 13px; color: var(--text-secondary); }
+  .filter-grid { max-width: 1080px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .filter-grid .card { min-height: 188px; }
+  .filter-grid .card h3 { margin-top: 8px; }
+
+  code { font-family: var(--font-mono); font-size: 0.92em; color: var(--text-primary); }
+
+  /* Demo responsive: keyed to the preview frame width */
+  .frame[data-vp="tablet"] .site-nav { padding: 0 24px; }
+  .frame[data-vp="tablet"] .nav-anchors { display: none; }
+  .frame[data-vp="tablet"] .hero-inner { padding: 54px 32px 46px; }
+  .frame[data-vp="tablet"] .base-strip { grid-template-columns: 1fr; }
+  .frame[data-vp="tablet"] .cmd-pane { border-right: none; border-bottom: 1px solid var(--border-hairline); }
+  .frame[data-vp="tablet"] .body { padding: 56px 32px 68px; }
+  .frame[data-vp="tablet"] .pager { padding: 0 32px 48px; }
+  .frame[data-vp="tablet"] .footer { padding: 26px 32px 88px; }
+  .frame[data-vp="tablet"] .slice-head,
+  .frame[data-vp="tablet"] .demo-note,
+  .frame[data-vp="tablet"] .metrics,
+  .frame[data-vp="tablet"] .bento,
+  .frame[data-vp="tablet"] .updates,
+  .frame[data-vp="tablet"] .filter-bar,
+  .frame[data-vp="tablet"] .filter-desc,
+  .frame[data-vp="tablet"] .filter-grid { padding-left: 24px; padding-right: 24px; }
+  .frame[data-vp="tablet"] .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .frame[data-vp="tablet"] .bento > .card { grid-column: span 1; }
+  .frame[data-vp="tablet"] .bento > .banner { grid-column: span 2; grid-template-columns: 1fr; }
+  .frame[data-vp="tablet"] .banner .protocol-map { padding-left: 0; padding-top: 16px; border-left: none; border-top: 1px solid var(--border-hairline); }
+  .frame[data-vp="tablet"] .metrics { grid-template-columns: repeat(2, 1fr); }
+  .frame[data-vp="tablet"] .metric:nth-child(3) { border-left: none; padding-left: 0; }
+  .frame[data-vp="tablet"] .metric:nth-child(n + 3) { border-top: 1px solid var(--border-hairline); }
+  .frame[data-vp="tablet"] .preset-grid,
+  .frame[data-vp="tablet"] .upgrade-grid,
+  .frame[data-vp="tablet"] .env-grid { grid-template-columns: 1fr; }
+  .frame[data-vp="tablet"] .update-row { grid-template-columns: 74px 190px minmax(0, 1fr) 16px; }
+  .frame[data-vp="tablet"] .filter-grid { grid-template-columns: 1fr; }
+
+  .frame[data-vp="mobile"] .site-nav { height: 56px; padding: 0 14px; }
+  .frame[data-vp="mobile"] .brand-group { font-size: 13px; gap: 6px; }
+  .frame[data-vp="mobile"] .brand-group .sep { display: none; }
+  .frame[data-vp="mobile"] .brand-group .current { display: none; }
+  .frame[data-vp="mobile"] .nav-anchors,
+  .frame[data-vp="mobile"] .kbd,
+  .frame[data-vp="mobile"] .nav-link.home-only { display: none; }
+  .frame[data-vp="mobile"] .hero-inner { padding: 36px 18px 32px; }
+  .frame[data-vp="mobile"] .hero h1 { font-size: 32px; }
+  .frame[data-vp="mobile"] .hero-sub { font-size: 14.5px; }
+  .frame[data-vp="mobile"] .hero-actions { padding-bottom: 0; }
+  .frame[data-vp="mobile"] .base-strip { grid-template-columns: 1fr; margin-top: 26px; }
+  .frame[data-vp="mobile"] .cmd-pane { border-right: none; border-bottom: 1px solid var(--border-hairline); }
+  .frame[data-vp="mobile"] .cmd-body pre { font-size: 12px; }
+  .frame[data-vp="mobile"] .meta-grid { grid-template-columns: 1fr 1fr; }
+  .frame[data-vp="mobile"] .body { padding: 44px 18px 56px; }
+  .frame[data-vp="mobile"] .section + .section { margin-top: 44px; padding-top: 44px; }
+  .frame[data-vp="mobile"] .protocol-grid,
+  .frame[data-vp="mobile"] .preset-grid,
+  .frame[data-vp="mobile"] .upgrade-grid,
+  .frame[data-vp="mobile"] .env-grid,
+  .frame[data-vp="mobile"] .skill-card { grid-template-columns: 1fr; }
+  .frame[data-vp="mobile"] .skill-side { border-left: none; border-top: 1px solid var(--border-hairline); }
+  .frame[data-vp="mobile"] .skill-main { padding: 22px; }
+  .frame[data-vp="mobile"] .pager { grid-template-columns: 1fr; padding: 0 18px 40px; }
+  .frame[data-vp="mobile"] .footer { padding: 24px 18px 84px; }
+  .frame[data-vp="mobile"] .slice-head,
+  .frame[data-vp="mobile"] .demo-note,
+  .frame[data-vp="mobile"] .metrics,
+  .frame[data-vp="mobile"] .bento,
+  .frame[data-vp="mobile"] .updates,
+  .frame[data-vp="mobile"] .filter-bar,
+  .frame[data-vp="mobile"] .filter-desc,
+  .frame[data-vp="mobile"] .filter-grid { padding-left: 18px; padding-right: 18px; }
+  .frame[data-vp="mobile"] .metrics { grid-template-columns: 1fr 1fr; }
+  .frame[data-vp="mobile"] .metric:nth-child(3) { border-left: none; padding-left: 0; }
+  .frame[data-vp="mobile"] .metric:nth-child(n + 3) { border-top: 1px solid var(--border-hairline); }
+  .frame[data-vp="mobile"] .bento { grid-template-columns: 1fr; }
+  .frame[data-vp="mobile"] .bento > .card { grid-column: span 1; }
+  .frame[data-vp="mobile"] .banner { grid-template-columns: 1fr; }
+  .frame[data-vp="mobile"] .banner .protocol-map { padding-left: 0; padding-top: 16px; border-left: none; border-top: 1px solid var(--border-hairline); }
+  .frame[data-vp="mobile"] .filter-grid { grid-template-columns: 1fr; }
+  .frame[data-vp="mobile"] .update-row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .frame[data-vp="mobile"] .update-name { grid-column: 1; }
+  .frame[data-vp="mobile"] .update-text { grid-column: 1 / -1; }
+  .frame[data-vp="mobile"] .update-arrow { grid-column: 2; grid-row: 1; }
+  .frame[data-vp="mobile"] .dock { font-size: 12px; }
+
+  /* Real small screens: the demo toolbar and frame stack */
+  @media (max-width: 720px) {
+    .stage { padding: 16px 8px 56px; }
+    .devbar { padding: 10px 12px; gap: 10px; }
+    .devbar .hint { display: none; }
+    .frame { border-radius: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="devbar">
+  <div class="brand">RINOVA SKILLS <b>· MILESTONE 03</b></div>
+  <div class="group">
+    <span class="label">VIEW</span>
+    <button data-view-btn="page" class="active">项目页</button>
+    <button data-view-btn="home">首页入口</button>
+    <button data-view-btn="filter">筛选 Rinova</button>
+  </div>
+  <div class="group">
+    <span class="label">WIDTH</span>
+    <button data-vp-btn="desktop" class="active">Desktop</button>
+    <button data-vp-btn="tablet">Tablet</button>
+    <button data-vp-btn="mobile">Mobile</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="hint">视觉稿以中文排版；英文文案见产品草案，按同一版式换行。</div>
+</header>
+
+<main class="stage">
+  <div class="frame" id="frame" data-view="page" data-vp="desktop">
+
+    <!-- ═════════════ VIEW: PROJECT PAGE ═════════════ -->
+    <div class="view view-page">
+      <header class="site-nav">
+        <div class="brand-group">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+            <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+            <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+          </svg>
+          <span>Jove Rina</span>
+          <span class="sep">/</span>
+          <span class="current">Rinova Skills</span>
+        </div>
+        <nav class="nav-actions" aria-label="页面操作">
+          <span class="kbd">⌘K</span>
+          <span class="lang-switch"><span class="on">中</span><span>EN</span></span>
+          <a class="nav-link" href="#frame">← Home</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none">
+            <circle cx="980" cy="110" r="240" stroke="rgba(232,168,85,0.14)" stroke-width="1"/>
+            <circle cx="980" cy="110" r="390" stroke="rgba(244,244,246,0.05)" stroke-width="1" stroke-dasharray="6 10"/>
+          </svg>
+        </div>
+        <div class="hero-inner">
+          <div class="hero-head">
+            <div class="hero-copy">
+              <h1>Rinova Skills</h1>
+              <p class="hero-sub">面向 AI 编程代理的 Agent Skills 集合：先装 collab，把角色、文档、里程碑和提交规则写进项目。</p>
+            </div>
+            <div class="hero-actions">
+              <a class="pill-btn" href="#skill">GitHub ↗</a>
+              <a class="pill-btn amber" href="#upgrade">Releases ↗</a>
+            </div>
+          </div>
+
+          <div class="base-strip">
+            <div class="cmd-pane">
+              <div class="pane-bar">
+                <div class="method-tabs" role="tablist" aria-label="安装方式">
+                  <button class="method-tab" role="tab" aria-selected="true" data-method="prompt">AI 提示词</button>
+                  <button class="method-tab" role="tab" aria-selected="false" data-method="manual">手动安装</button>
+                </div>
+                <button class="copy-btn" data-state="idle" data-copy-target="#prompt-code">复制</button>
+              </div>
+              <div class="cmd-body">
+                <div class="method-panel" data-panel="prompt">
+                  <pre id="prompt-code" class="wrap">Install Collab for this project only and set up its collaboration protocol.
+Get the latest stable collab/vX.Y.Z tag from https://github.com/jove-rina/rinova-skills.
+Install only skills/collab into the project skills directory recognized by this AI tool and read SKILL.md.
+If Collab already exists, check its version and local edits before replacing anything.
+Inspect the project structure, existing rules and test commands. Recommend a preset and use English for chat and docs.
+Ask me to confirm key choices together, including roles, testing, commit mode and how to handle any existing AGENTS.md.
+Once confirmed, use Collab to generate AGENTS.md and the protocol docs, run check and report the files and results.
+Do not commit or push.</pre>
+                  <p class="cmd-note">粘贴到能编辑文件、运行命令的 AI 助手里。共享安装时，把第一行的「for this project only」换成「in this tool's global skills directory」。</p>
+                </div>
+                <div class="method-panel" data-panel="manual" hidden>
+                  <pre id="manual-code" class="nowrap"><span class="cmd-line"><span class="prompt">$</span>mkdir -p .agents/skills</span>
+<span class="cmd-line"><span class="prompt">$</span>cp -R skills/collab .agents/skills/</span></pre>
+                  <p class="cmd-note">从已下载的稳定版仓库根目录执行。全局安装把 <code>.agents/skills/</code> 换成 <code>$HOME/.agents/skills/</code>。</p>
+                </div>
+              </div>
+            </div>
+            <div class="meta-pane">
+              <div class="meta-grid">
+                <div><div class="meta-k">VERSION</div><div class="meta-v amber">collab v3.0.1</div></div>
+                <div><div class="meta-k">PLATFORM</div><div class="meta-v">Claude Code · Codex · Cursor</div></div>
+                <div><div class="meta-k">STACK</div><div class="meta-v">Agent Skills</div></div>
+                <div><div class="meta-k">LICENSE</div><div class="meta-v">MIT</div></div>
+              </div>
+              <div class="anchors">
+                <a href="#collection">集合</a>
+                <a href="#skill">技能</a>
+                <a href="#presets">预设</a>
+                <a href="#upgrade">升级</a>
+                <a href="#environment">环境</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="body">
+        <section class="section" id="collection">
+          <div class="section-head">
+            <div>
+              <div class="kicker">01 / Collection</div>
+              <h2>一套能被 AI 读懂的协议</h2>
+              <p class="section-lead">Rinova Skills 把协作写成文件，而不是口头约定。角色、文档和里程碑都落在项目里，任何 AI 都能接着做。</p>
+            </div>
+            <div class="aside-note">AGENTS.MD · DOCS · MILESTONES</div>
+          </div>
+          <div class="protocol-grid">
+            <article class="protocol-card">
+              <div class="protocol-num">01</div>
+              <h3>角色</h3>
+              <p>产品、设计、开发、测试各自负责什么，谁在什么时候接手。</p>
+            </article>
+            <article class="protocol-card">
+              <div class="protocol-num">02</div>
+              <h3>文档</h3>
+              <p>需求、设计、开发与测试文档放在哪，现行基线是什么。</p>
+            </article>
+            <article class="protocol-card">
+              <div class="protocol-num">03</div>
+              <h3>里程碑</h3>
+              <p>一次迭代如何立项、交接、归档，什么时候算完成。</p>
+            </article>
+          </div>
+          <div class="quote">先问清楚，再写文件；写完运行检查。</div>
+        </section>
+
+        <section class="section" id="skill">
+          <div class="section-head">
+            <div>
+              <div class="kicker">02 / Skills</div>
+              <h2>第一个技能：collab</h2>
+              <p class="section-lead">collab 不是模板文件，而是一段会提问、会生成、会自检的协作流程。</p>
+            </div>
+            <div class="aside-note">1 SKILL · COLLAB V3.0.1</div>
+          </div>
+          <article class="skill-card">
+            <div class="skill-main">
+              <div class="skill-top">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="skill-name">collab</span>
+                <span class="chip amber">v3.0.1</span>
+                <span class="chip">MIT</span>
+              </div>
+              <p class="skill-desc">把「角色 × 文档 × 里程碑」协作协议装进项目：先问清角色、文档范围、测试、日志与语言，再由脚本生成精简的 AGENTS.md 和协议文档，让任何 AI 按同一套规则工作。</p>
+              <div class="skill-meta">
+                <span class="chip">Python 3.8+</span>
+                <span class="chip">中英双语</span>
+                <span class="chip">solo · dev-test · team</span>
+              </div>
+              <p class="skill-note">技能卡按 SKILL.md 入口组织；后续技能沿用同一结构，不把页面写死为 collab。</p>
+            </div>
+            <div class="skill-side">
+              <div class="side-label">HOW IT RUNS</div>
+              <div class="flow-step">
+                <div class="flow-num">01</div>
+                <div><h4>安装</h4><p>把 skills/collab 放进工具识别的技能目录。</p></div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-num">02</div>
+                <div><h4>确认</h4><p>角色、文档范围、测试、提交方式与已有 AGENTS.md。</p></div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-num">03</div>
+                <div><h4>生成</h4><p>渲染 AGENTS.md 与协议文档，写入项目。</p></div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-num">04</div>
+                <div><h4>检查</h4><p>运行 check，报告文件与结果；不自动提交。</p></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="section" id="presets">
+          <div class="section-head">
+            <div>
+              <div class="kicker">03 / Presets</div>
+              <h2>三种预设，按协作方式选</h2>
+              <p class="section-lead">预设决定角色怎么分、什么时候交接。先选最接近团队现状的一种，之后还能改。</p>
+            </div>
+            <div class="aside-note">SOLO · DEV-TEST · TEAM</div>
+          </div>
+          <div class="preset-grid">
+            <article class="preset-card">
+              <div class="preset-name">solo</div>
+              <div class="role-chain">
+                <span class="role-chip">一个 AI</span>
+                <span class="role-arrow">→</span>
+                <span class="role-chip">多角色</span>
+              </div>
+              <p>单人开发，一个 AI 顺序承担产品、设计、开发与测试。</p>
+              <div class="preset-foot">ONE DEVELOPER</div>
+            </article>
+            <article class="preset-card">
+              <div class="preset-name">dev-test</div>
+              <div class="role-chain">
+                <span class="role-chip">开发</span>
+                <span class="role-arrow">→</span>
+                <span class="role-chip">测试</span>
+              </div>
+              <p>开发与测试分开，开发完成后交给测试，修复后回归。</p>
+              <div class="preset-foot">DEV → TEST</div>
+            </article>
+            <article class="preset-card">
+              <div class="preset-name">team</div>
+              <div class="role-chain">
+                <span class="role-chip">产品</span>
+                <span class="role-arrow">→</span>
+                <span class="role-chip">设计</span>
+                <span class="role-arrow">→</span>
+                <span class="role-chip">开发</span>
+                <span class="role-arrow">→</span>
+                <span class="role-chip">测试</span>
+              </div>
+              <p>小团队完整链路，每步交接都有文档和日志。</p>
+              <div class="preset-foot">FULL CHAIN</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="upgrade">
+          <div class="section-head">
+            <div>
+              <div class="kicker">04 / Upgrade</div>
+              <h2>升级与维护</h2>
+              <p class="section-lead">先预览，再指定标签。升级只改技能与协议文件，不替你提交。</p>
+            </div>
+            <div class="aside-note">PREVIEW → APPLY</div>
+          </div>
+          <div class="upgrade-grid">
+            <div class="cmd-box">
+              <div class="cmd-box-head"><span>预览版本与文件变化</span><span>STEP 01</span></div>
+              <pre><span class="cmd-line"><span class="prompt">$</span>SKILL=".agents/skills/collab"</span>
+<span class="cmd-line"><span class="prompt">$</span>python3 "$SKILL/scripts/update.py" --project .</span></pre>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-box-head"><span>应用指定标签</span><span>STEP 02</span></div>
+              <pre><span class="cmd-line"><span class="prompt">$</span>TAG="collab/vX.Y.Z"</span>
+<span class="cmd-line"><span class="prompt">$</span>python3 "$SKILL/scripts/update.py" --project . --tag "$TAG" --apply</span></pre>
+            </div>
+          </div>
+          <p class="upgrade-note">全局安装时把 SKILL 改为 "$HOME/.agents/skills/collab"。升级前确认标签与本地修改，避免覆盖项目自己的规则。</p>
+        </section>
+
+        <section class="section" id="environment">
+          <div class="section-head">
+            <div>
+              <div class="kicker">05 / Environment</div>
+              <h2>支持的工具与环境</h2>
+              <p class="section-lead">只要 AI 能编辑文件、运行命令，就能用这套协议。</p>
+            </div>
+            <div class="aside-note">TOOLS · RUNTIME · LOCATION</div>
+          </div>
+          <div class="env-grid">
+            <div class="env-row"><div class="env-k">工具</div><div class="env-v">Claude Code · Codex · Cursor · 其他 AI 编程代理</div></div>
+            <div class="env-row"><div class="env-k">环境</div><div class="env-v">Python 3.8+；在线安装与升级需要 Git 和 GitHub 访问</div></div>
+            <div class="env-row"><div class="env-k">安装位置</div><div class="env-v">项目级 <code>.agents/skills/</code> 或全局 <code>$HOME/.agents/skills/</code></div></div>
+            <div class="env-row"><div class="env-k">文档语言</div><div class="env-v">中文 · English</div></div>
+          </div>
+          <p class="env-close">许可 MIT。仓库与版本见顶部概览。</p>
+        </section>
+      </main>
+
+      <nav class="pager" aria-label="项目导航">
+        <a href="#frame">
+          <div><div class="pager-label">上一个项目</div><div class="pager-name">Rinova Void</div></div>
+          <span class="pager-arrow">←</span>
+        </a>
+        <a class="next" href="#frame">
+          <div><div class="pager-label">下一个项目</div><div class="pager-name">Windows Migration</div></div>
+          <span class="pager-arrow">→</span>
+        </a>
+      </nav>
+
+      <footer class="footer">
+        <span>Jove Rina / Rinova Skills</span>
+        <div class="foot-links"><a href="#skill">GitHub ↗</a><a href="#environment">MIT</a></div>
+        <span>© 2026 Jove Rina</span>
+      </footer>
+      <div class="dock" role="search">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="dock-hint"><span>搜索项目，或复制安装命令</span></span>
+        <kbd>⌘K</kbd>
+      </div>
+    </div>
+
+    <!-- ═════════════ VIEW: HOMEPAGE ENTRY ═════════════ -->
+    <div class="view view-home">
+      <header class="site-nav">
+        <div class="brand-group">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+            <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+            <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+          </svg>
+          <span>Jove Rina</span>
+        </div>
+        <nav class="nav-anchors" aria-label="首页导航">
+          <a href="#frame">Projects</a>
+          <a href="#frame">Updates</a>
+          <a href="#frame">Focus</a>
+          <a href="#frame">About</a>
+        </nav>
+        <div class="nav-actions">
+          <span class="kbd">⌘K</span>
+          <span class="lang-switch"><span class="on">中</span><span>EN</span></span>
+          <a class="nav-link home-only" href="#frame">GH ↗</a>
+        </div>
+      </header>
+
+      <div class="home-view">
+        <div class="slice-head">
+          <div class="kicker">Homepage / Projects</div>
+          <h2>首页入口的变化</h2>
+          <p>新项目进入 Rinova 工具链；指标带、项目矩阵和最近更新同步。只动必要的位置，不改其他区块。</p>
+        </div>
+
+        <div class="demo-note">
+          <div><b>版式变化：</b>Rinova Skills 使用整行 12 列横幅卡，排在 Void 之后；Void 由 6 列改为 7 列，与 ACP 的 5 列合满一行；三张精密卡与筛选视图不变。许可指标口径待产品 Q2 确认。</div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><div class="metric-num amber">08</div><div class="metric-label">Open Source Projects</div><div class="metric-sub">全部可克隆</div></div>
+          <div class="metric"><div class="metric-num">04</div><div class="metric-label">Rinova Toolchain</div><div class="metric-sub">4 个项目</div></div>
+          <div class="metric"><div class="metric-num">02</div><div class="metric-label">Hermes Skills</div><div class="metric-sub">技能包</div></div>
+          <div class="metric"><div class="metric-num">MIT</div><div class="metric-label">Open License</div><div class="metric-sub">MIT / CC0</div></div>
+        </div>
+
+        <div class="bento">
+          <a class="card flagship span-7" href="#frame">
+            <span class="card-arrow">↗</span>
+            <div class="schematic" aria-hidden="true">
+              <div class="s-side"><div class="s-bar amber"></div><div class="s-bar"></div><div class="s-bar short"></div></div>
+              <div class="s-main"><div class="s-bar"></div><div class="s-box"></div><div class="s-bar short"></div></div>
+            </div>
+            <div><div class="card-kicker">RINOVA TOOLCHAIN · FLAGSHIP</div><h3>Rinova Devtools</h3><p>框架无关的前端调试面板：配置、网络重放、存储、日志与快捷操作。</p></div>
+          </a>
+          <a class="card flagship span-5" href="#frame">
+            <span class="card-arrow">↗</span>
+            <div class="schematic" aria-hidden="true">
+              <div class="s-side"><div class="s-bar amber"></div><div class="s-bar short"></div></div>
+              <div class="s-main"><div class="s-bar"></div><div class="s-bar short"></div><div class="s-box"></div></div>
+            </div>
+            <div><div class="card-kicker">RINOVA TOOLCHAIN · FLAGSHIP</div><h3>Rinova Playground</h3><p>放一个 .vue 就生成场景、源码、输入输出与 API 文档。</p></div>
+          </a>
+
+          <a class="card flagship span-5" href="#frame">
+            <span class="card-arrow">↗</span>
+            <div class="schematic" aria-hidden="true">
+              <div class="s-side"><div class="s-bar amber"></div><div class="s-bar"></div></div>
+              <div class="s-main"><div class="s-bar short"></div><div class="s-box"></div></div>
+            </div>
+            <div><div class="card-kicker">IDE PLUGIN · FLAGSHIP</div><h3>Rina Hermes ACP</h3><p>在 VS Code / Cursor 侧边栏里与 Hermes Agent 对话。</p></div>
+          </a>
+          <a class="card featured span-7" href="#frame">
+            <span class="card-arrow">↗</span>
+            <div><div class="card-kicker">RINOVA TOOLCHAIN · FEATURED</div><h3>Void</h3><p>Tauri 2 + Vue 3 桌面工具箱：Clash 订阅、取色器、图片编辑器，托盘常驻。</p></div>
+          </a>
+
+          <a class="card banner span-12" href="#frame">
+            <span class="card-arrow">↗</span>
+            <div class="banner-main">
+              <div>
+                <div class="card-kicker">RINOVA TOOLCHAIN · NEW</div>
+                <h3>Rinova Skills</h3>
+                <p>面向 AI 编程代理的 Agent Skills 集合：把角色、文档与里程碑写进 AGENTS.md。</p>
+                <div class="banner-meta"><span class="chip amber">collab v3.0.1</span><span class="chip">MIT</span><span class="chip">1 SKILL</span></div>
+              </div>
+            </div>
+            <div class="protocol-map" aria-hidden="true">
+              <div class="map-caption">AGENTS.MD / PROTOCOL</div>
+              <div class="map-list">
+                <div class="map-item"><span class="map-idx">01</span><div><b>角色</b><small>PM · DESIGN · DEV · TEST</small></div></div>
+                <div class="map-item"><span class="map-idx">02</span><div><b>文档</b><small>SPEC · DESIGN · LOGS</small></div></div>
+                <div class="map-item"><span class="map-idx">03</span><div><b>里程碑</b><small>PLAN · RELAY · ARCHIVE</small></div></div>
+              </div>
+              <div class="map-base">AGENTS.md + docs/agents/</div>
+            </div>
+          </a>
+
+          <a class="card compact span-4" href="#frame">
+            <span class="card-arrow">↗</span>
+            <div><div class="card-kicker">HERMES SKILL · COMPACT</div><h3>Windows Migration</h3><p>将 Hermes Agent 数据从 C 盘迁移到自定义目录。</p></div>
+          </a>
+          <a class="card compact span-4" href="#frame">
+            <span class="card-arrow">↗</span>
+            <div><div class="card-kicker">HERMES SKILL · COMPACT</div><h3>WeChat Integration</h3><p>官方 iLink Bot API、QR 登录、双层门控授权。</p></div>
+          </a>
+          <a class="card compact span-4" href="#frame">
+            <span class="card-arrow">↗</span>
+            <div><div class="card-kicker">BROWSER EXTENSION · COMPACT</div><h3>Axure Utilities</h3><p>从 Axure 原型框选提取内容，组装为 Markdown。</p></div>
+          </a>
+        </div>
+
+        <section class="updates">
+          <div class="updates-head"><h3>最近更新</h3><span class="aside-note">NEWEST FIRST</span></div>
+          <div class="update-row">
+            <div class="update-date">2026-12</div><div class="update-name new">Rinova Skills</div>
+            <div class="update-text">首次进入站点：Agent Skills 集合，collab v3.0.1 已可用。</div><div class="update-arrow">↗</div>
+          </div>
+          <div class="update-row">
+            <div class="update-date">2026-12</div><div class="update-name">Rinova Devtools 1.0.1</div>
+            <div class="update-text">1.0.1 更新官方配图与 README 徽标；1.0 带来双语、⌘K 与五套主题。</div><div class="update-arrow">↗</div>
+          </div>
+          <div class="update-row">
+            <div class="update-date">2026-11</div><div class="update-name">Rinova Playground</div>
+            <div class="update-text">npm 0.8.2：API 契约表、Markdown 内容页与预览宽度切换。</div><div class="update-arrow">↗</div>
+          </div>
+          <div class="update-row">
+            <div class="update-date">2026-07</div><div class="update-name">Void v0.4.0</div>
+            <div class="update-text">加入图片编辑器：多图裁剪、项目保存、批量导出。</div><div class="update-arrow">↗</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ═════════════ VIEW: FILTERED RINOVA ═════════════ -->
+    <div class="view view-filter">
+      <header class="site-nav">
+        <div class="brand-group">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="12.5" stroke="#F4F4F6" stroke-width="1.8"/>
+            <path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="9.6" cy="11.2" r="1.6" fill="#E8A855"/>
+            <circle cx="16" cy="16" r="3.4" fill="#E8A855"/>
+          </svg>
+          <span>Jove Rina</span>
+        </div>
+        <nav class="nav-anchors" aria-label="首页导航">
+          <a href="#frame">Projects</a><a href="#frame">Updates</a><a href="#frame">Focus</a><a href="#frame">About</a>
+        </nav>
+        <div class="nav-actions">
+          <span class="kbd">⌘K</span>
+          <span class="lang-switch"><span class="on">中</span><span>EN</span></span>
+          <a class="nav-link home-only" href="#frame">GH ↗</a>
+        </div>
+      </header>
+
+      <div class="filter-view">
+        <div class="slice-head">
+          <div class="kicker">Homepage / Projects / Rinova</div>
+          <h2>筛选视图</h2>
+          <p>点击「Rinova」后，横幅卡回到两列等宽卡片；筛选只改变可见卡片和说明，不改变地址。</p>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn">全部</button>
+          <button class="filter-btn active">Rinova</button>
+          <button class="filter-btn">Hermes 技能</button>
+          <button class="filter-btn">IDE 与扩展</button>
+        </div>
+        <div class="filter-desc">Rinova 工具链 · 4 个项目</div>
+        <div class="filter-grid">
+          <a class="card" href="#frame"><span class="card-arrow">↗</span><div><div class="card-kicker">npm 1.0.1 · MIT</div><h3>Rinova Devtools</h3><p>框架无关的前端调试面板：配置、网络重放、存储、日志与快捷操作。</p></div></a>
+          <a class="card" href="#frame"><span class="card-arrow">↗</span><div><div class="card-kicker">VUE 3 · VITE 8</div><h3>Rinova Playground</h3><p>放一个 .vue 就生成场景、源码、输入输出与 API 文档。</p></div></a>
+          <a class="card" href="#frame"><span class="card-arrow">↗</span><div><div class="card-kicker">TAURI 2 · VUE 3</div><h3>Void</h3><p>Tauri 2 + Vue 3 桌面工具箱：Clash 订阅、取色器、图片编辑器。</p></div></a>
+          <a class="card" href="#frame"><span class="card-arrow">↗</span><div><div class="card-kicker">AGENT SKILLS · COLLAB V3.0.1</div><h3>Rinova Skills</h3><p>面向 AI 编程代理的 Agent Skills 集合：把角色、文档与里程碑写进 AGENTS.md。</p></div></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  const frame = document.getElementById('frame');
+
+  document.querySelectorAll('[data-view-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      frame.dataset.view = btn.dataset.viewBtn;
+      document.querySelectorAll('[data-view-btn]').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.querySelectorAll('[data-vp-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      frame.dataset.vp = btn.dataset.vpBtn;
+      document.querySelectorAll('[data-vp-btn]').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.querySelectorAll('.method-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const method = tab.dataset.method;
+      document.querySelectorAll('.method-tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      document.querySelectorAll('.method-panel').forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== method;
+      });
+      const copy = document.querySelector('.copy-btn');
+      copy.dataset.copyTarget = method === 'prompt' ? '#prompt-code' : '#manual-code';
+      copy.dataset.state = 'idle';
+      copy.textContent = '复制';
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const target = document.querySelector(btn.dataset.copyTarget);
+      if (!target) return;
+      const text = target.innerText.replace(/^\$ ?/gm, '');
+      try { await navigator.clipboard.writeText(text); } catch (err) { /* 演示环境可能没有剪贴板权限 */ }
+      btn.dataset.state = 'loading';
+      btn.textContent = '同步中…';
+      window.setTimeout(() => {
+        btn.dataset.state = 'success';
+        btn.textContent = '已复制 ✓';
+        window.setTimeout(() => {
+          btn.dataset.state = 'idle';
+          btn.textContent = '复制';
+        }, 1800);
+      }, 480);
+    });
+  });
+
+  document.querySelectorAll('.lang-switch span').forEach((item) => {
+    item.addEventListener('click', () => {
+      item.parentElement.querySelectorAll('span').forEach((s) => s.classList.toggle('on', s === item));
+    });
+  });
+</script>
+</body>
+</html>
