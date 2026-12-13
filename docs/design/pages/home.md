@@ -2,6 +2,7 @@
 
 - 桌面：[05-home-desktop-2026-12.webp](./05-home-desktop-2026-12.webp)，1440×2400，现行静帧
 - 手机：[06-home-mobile-2026-12.webp](./06-home-mobile-2026-12.webp)，390×1540 @2x，现行静帧
+- 两张静帧在 2026-12-13 按最新发布顺序重出，界面为中文
 - 早期静帧：[02-home-desktop.svg](./02-home-desktop.svg)、[04-home-mobile.svg](./04-home-mobile.svg)，卡片顺序与版本已过期，仅供参照
 
 ![首页桌面端](./05-home-desktop-2026-12.webp)
@@ -36,14 +37,14 @@
 
 筛选是「全部」「Rinova」「Hermes 技能」「IDE 与扩展」。筛选只换掉能看见的卡片和旁边的一句说明，地址不变。「IDE 与扩展」同时包含 IDE 插件和扩展。筛选按钮数量固定为 4 个，不因新增项目增加。
 
-12 列栅格，从左到右、从上到下：
+12 列栅格，从左到右、从上到下。顺序按项目最新发布版本日期从新到旧；Hero 台账取同一顺序的前四项。
 
-1. Rinova Devtools，`7` 列，带工作台线框
-2. Rinova Playground，`5` 列，带场景线框
-3. Rina Hermes ACP，`5` 列，带侧栏线框
+1. Rinova Skills，整行 `12` 列横幅：左侧眉标、标题、简介和标签胶囊，右侧 `AGENTS.MD / PROTOCOL` 协议索引（角色、文档、里程碑三项与底座说明）
+2. Rinova Devtools，`7` 列，带工作台横幅图
+3. Rinova Playground，`5` 列，带场景线框
 4. Void，`7` 列
-5. Rinova Skills，整行 `12` 列横幅：左侧眉标、标题、简介和标签胶囊，右侧 `AGENTS.MD / PROTOCOL` 协议索引（角色、文档、里程碑三项与底座说明）
-6. Windows Migration、WeChat Integration、Axure Utilities，各 `4` 列
+5. Rina Hermes ACP，`5` 列，带侧栏线框
+6. WeChat Integration、Axure Utilities、Windows Migration，各 `4` 列
 
 横幅卡是上线期的强调：暖琥珀顶边、浅底与 `NEW` 眉标可以随项目稳定后收掉，结构不变。筛选视图改成两列普通卡，横幅卡显示图标、隐藏协议索引；平板（`768–1023px`）横幅卡占满两列，移动端单列。
 
