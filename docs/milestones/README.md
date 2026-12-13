@@ -1,11 +1,12 @@
 # 里程碑索引
 
-- 当前里程碑：无
+- 当前里程碑：`03-content-curation`
 - 最近归档：`2-transition-detail-logo`（2026-12-06）
 - 更新时间：2026-12-13
 
 | 序号 | 目录 | 主题 | 状态 |
 | --- | --- | --- | --- |
+| 3 | [03-content-curation](./03-content-curation/README.md) | 内容梳理与 Rinova Skills 上线 | 进行中 |
 | 2 | [2-transition-detail-logo](./2-transition-detail-logo/README.md) | 页面转场、详情页与 LOGO 动画 | 已归档（2026-12-06） |
 | 1 | [1-brand-redesign](./1-brand-redesign/README.md) | 品牌站全面视觉升级（方案 D） | 已归档（2026-12-05） |
 
