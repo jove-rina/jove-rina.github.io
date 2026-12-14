@@ -6,6 +6,7 @@
 
 ### Added
 
+- 临时托管《让我们荡起双桨》互动排练页 `/music/`，含三套舞台方案和参考音频。仅提供直链，不加入首页或指令岛。
 - 新增 Rinova Skills 项目页（`/projects/rinova-skills/`，第 8 个项目）：以 Agent Skills 集合为主语、collab 为首个技能；安装区块支持「AI 提示词 / 手动安装」两种真实方式与复制，正文包含集合、技能、预设、升级、环境五个区块；注册到项目列表，进入上一 / 下一项目导航与指令岛。
 - 首页新增整行 12 列横幅卡变体：`HomeProject.tier` 增加 `banner`，并支持 `span`、`kicker` 与 `map` 协议索引；Rinova Skills 排在 Void 之后，Void 桌面跨度由 6 列改为 7 列。指标带更新为 08 / 04 / 02，Rinova 分组计数改为 4 个项目，最近更新新增首条并支持 `new` 标记。
 - 项目页新增 `protocol`、`skill`、`presets`、`commands`、`env` 五种正文区块，支持可选右侧 `aside`；`InstallTab` 支持双语 `label`、`kind: 'shell' | 'prompt'` 与 `hint`，安装切换改为预渲染面板，语言切换后重新定位选中指示块。

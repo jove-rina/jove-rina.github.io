@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" type="image/png" href="/favicon-32x32.png">
+<title>让我们荡起双桨 · 音乐厅导演本</title>
+<style>
+:root{--ink:#162f37;--teal:#12665f;--sea:#e3efeb;--gold:#92612d;--dim:#5c6e71;--line:#dee2dc;--paper:#fffefa;--bg:#f4f4ef;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font:14px/1.62 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}button,select{background:none;border:1px solid transparent;border-radius:7px;padding:6px 11px;line-height:1.45;white-space:nowrap;transition:box-shadow .15s}button:hover,select:hover{background:#e9eee9}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cb933f;outline-offset:1px}
+button.on{color:var(--teal);background:var(--sea);font-weight:600} b,strong{font-weight:600}h1,h2,h3,p{margin:0}h1,h2,.song{font-family:var(--song);font-weight:700}
+main{max-width:1540px;margin:auto;padding:22px clamp(14px,3vw,52px) 40px}header,.row,.bar,.titleline,.transport,.tabs,.track,.views,.modes,.titlebox,.foot{display:flex;align-items:center;gap:10px}header,.bar,.titleline,.transport,.foot{justify-content:space-between}
+header{margin:0 0 20px}h1{font-size:clamp(23px,2.05vw,33px);letter-spacing:.07em;line-height:1.35}header small{font-size:12px;color:var(--dim);letter-spacing:.06em}.mark{width:54px;height:54px;flex:none}
+.modes,.views{gap:2px;background:#e8eae5;padding:4px;border-radius:10px}.modes button{padding:8px 16px;font-weight:500}.modes button.on{background:var(--ink);color:white}.modes b{font-family:Georgia;font-size:17px;margin-right:8px;color:#ae8248}.modes .on b{color:#edcb95}.linebtn,select{border-color:#d7ded7;background:var(--paper)}.views{padding:3px;background:#eff1ec}.views button{font-size:13px;padding:5px 13px}.views .on{background:white;box-shadow:0 1px 4px #22342715}
+.layout{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(350px,1fr);gap:18px;align-items:start}
+.panel{border-radius:15px;border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:0 4px 18px #172f3405}
+.bar{padding:12px 16px;flex-wrap:wrap}.track{gap:2px}.track button{padding:5px 9px;font-size:13px}.track span{font-size:12px;color:var(--dim);margin-right:4px}
+#stage{display:block;width:100%;aspect-ratio:1000/476;touch-action:manipulation}svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}svg [data-id]{cursor:pointer}
+.caption{display:flex;gap:16px;align-items:center;padding:13px 20px;background:#112e35;color:#eff6f3;border-top:1px solid #ffffff25}
+#chapter{color:#efcf96;font-size:13px;letter-spacing:.06em}#lyric{font-size:clamp(16px,1.47vw,23px);font-family:var(--song);letter-spacing:.06em;flex:1;text-align:center}
+#dynamic{font:italic 19px Georgia;color:#efcf96;min-width:54px;text-align:right}
+.player{padding:14px 20px 16px}.transport,.row{flex-wrap:wrap}.transport button,.transport select{font-size:13px}.transport .row{gap:5px}.transport .icon{padding:6px;display:grid;place-items:center}.transport .icon svg,.linebtn svg{display:block;width:17px;height:17px}
+#play{border-radius:50%;width:40px;height:40px;background:var(--teal);color:white;display:grid;place-items:center;padding:0}#play svg{width:20px;height:20px}.read{font-size:13px;margin-left:6px;color:var(--dim)}.read b{color:var(--ink);font-size:15px}
+#rail{position:relative;height:72px;margin-bottom:10px}#rail input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}#rail:focus-within{outline:2px solid var(--teal)}
+#rail svg{width:100%;height:40px;display:block;position:absolute;top:24px}#needle{position:absolute;width:2px;height:44px;top:22px;background:#bd703a;pointer-events:none}#needle:before{content:'';position:absolute;left:-3px;background:#bd703a;width:8px;height:8px;transform:rotate(45deg)}
+#bands{display:flex;height:22px;position:relative;z-index:1}#bands button{padding:0;border-radius:0;font-size:12px;border-left:1px solid #d0dbd5;color:var(--dim);overflow:hidden}#bands button.on{background:#dfece7;color:var(--teal)}#bands button:last-child{border-right:1px solid #d0dbd5}
+aside{display:flex;flex-direction:column;min-height:0;align-self:stretch;position:relative}.tabs{border-bottom:1px solid var(--line);justify-content:space-evenly;gap:0} .tabs button{flex:1;padding:16px 4px;border-radius:0;color:var(--dim);border-bottom:2px solid transparent}.tabs button.on{background:transparent;border-color:transparent;border-bottom-color:var(--teal);color:var(--teal)}
+.scroll{position:relative;flex:1}#pane{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;padding:20px 22px}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:.08em;font-weight:600}.clock{font:13px ui-monospace,monospace;color:var(--dim)}
+h2{font-size:24px;letter-spacing:.03em;margin:7px 0}p{color:#354e52} .brief{color:var(--dim);margin-bottom:15px}.note{padding:13px 0;border-top:1px solid var(--line)}.note h3,.sax h3,.guide h3{font-size:13px;letter-spacing:.06em;margin-bottom:5px;color:var(--teal)}
+.sax{background:#f7f2e7;padding:12px 14px;border-radius:9px;margin:3px 0 14px}.sax h3{color:var(--gold)}.sax p{color:#624a32}
+.next{display:flex;width:100%;align-items:center;text-align:left;white-space:normal;justify-content:space-between;font-size:13px;background:#eff3ef;color:var(--teal);gap:6px;padding:10px}
+.cue{display:grid;grid-template-columns:49px 1fr;align-items:baseline;text-align:left;gap:10px;white-space:normal;border-radius:5px;width:100%;border-bottom:1px solid var(--line);padding:10px}.cue small{display:block;font-size:12px;font-weight:400;color:var(--dim);margin-top:3px}
+#pane .group{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.08em;margin:16px 0 5px}.guide p{margin:0 0 13px}.guide h3{font-size:14px}.guide button{margin:3px 0 9px}.guide{font-size:14px}.guide article{border-top:1px solid var(--line);padding-top:13px;margin-top:12px}
+.foot{margin:12px 2px 16px;color:var(--dim);font-size:12px;flex-wrap:wrap}.foot button{font-size:12px;padding:3px 7px;color:var(--teal);text-decoration:underline}
+#saxbar{padding:17px 21px;display:grid;grid-template-columns:1.15fr repeat(4,1fr);gap:9px;align-items:center}#saxbar h3{font-family:var(--song);font-size:18px}#saxbar small{color:var(--dim);font-size:12px}
+#saxbar button{text-align:left;white-space:normal;line-height:1.6;border-left:1px solid var(--line);padding:4px 13px;border-radius:0}#saxbar b{display:block;font-weight:600}#saxbar .on{background:#f7f1e6;color:var(--gold)}
+#printbook{display:none}
+@media(min-width:1061px) and (max-width:1210px){main{padding:18px}.layout{gap:12px}.transport .row{gap:2px}.bar{padding:9px}.player{padding:12px}.track button{padding:5px 6px}}
+@media(max-width:1060px){.layout{grid-template-columns:1fr}#pane{position:static;max-height:600px}.modes button{padding:7px 10px}header{flex-wrap:wrap}#saxbar{grid-template-columns:repeat(2,1fr)}#saxbar>div{grid-column:span 2}}
+@media(max-width:650px){main{padding:13px 9px}header{gap:14px;margin:0 4px 13px}.mark{width:40px;height:40px}.titlebox{gap:7px}header small{font-size:11px}.modes{flex:1}.modes button{padding:7px 5px;flex:1;font-size:13px}.row{gap:5px}.bar{padding:9px;gap:6px}.track button{padding:6px 7px}.track span{display:none}.caption{padding:9px 10px;gap:6px}#chapter{font-size:11px;letter-spacing:0}#lyric{font-size:15px;letter-spacing:0}#dynamic{font-size:15px;min-width:25px}.player{padding:9px 12px 13px}#bands button{font-size:10px}.transport{gap:6px}.transport .row{justify-content:center;width:100%}#saxbar{padding:12px;gap:6px}#saxbar button{padding:5px 8px}#pane{padding:16px}.foot .keys{display:none}#stage{aspect-ratio:1000/476}.layout{gap:12px}.foot{gap:3px}}
+@media print{@page{size:A4;margin:13mm}body{background:white;color:#132e35}main{display:none}#printbook{display:block}.pageNo{float:right;color:#5c6e71;font-size:9pt}section.page{break-after:page}section.page:last-child{break-after:auto}#printbook h2{font-size:17pt}#printbook h3{font-size:13pt;margin:12px 0 4px}#printbook p{font-size:10pt;line-height:1.55}#printbook article{break-inside:avoid;padding:7px 0;border-top:1px solid #b3c2c0}#printbook svg{max-width:100%;width:148mm;display:block;margin:4mm auto}#printbook .guide button{display:none}#printbook .guide article{padding:0;border:none;margin:0}#printbook .guide p{margin:4px 0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+#choices button{display:flex;align-items:center;text-align:left;gap:15px;padding:11px 20px;border:1px solid #d8dfd9;border-radius:11px;background:var(--paper)}
+#choices button.on{color:white;background:#155754;border-color:#155754}
+#choices button:hover{box-shadow:0 3px 10px #12393221}
+#choices button span{font:italic 30px Georgia;color:#9c7745}#choices .on span{color:#ebca95}
+#choices b{font:700 19px var(--song);letter-spacing:.08em}#choices small{font-size:12px;opacity:.8;margin-left:16px;font-weight:400}
+#moments{display:flex;align-items:center;gap:6px;padding:9px 14px 0;flex-wrap:wrap;color:var(--dim);font-size:12px}
+#moments button{background:#edf3ef;color:var(--teal);padding:6px 9px}
+#moments button:hover{background:#d8e6dd}
+header{margin-bottom:14px}main{padding-top:15px}.player{padding-top:9px}.brief{color:var(--teal)}
+@media(max-width:1170px){#choices small{display:block;margin:3px 0 0}}
+@media(max-width:700px){#choices{gap:5px}#choices button{padding:10px 1px;text-align:center;justify-content:center;gap:0}#choices b{font-size:15px;letter-spacing:0}#choices small{font-size:10px}#choices button span,#moments span{display:none}#moments{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}#moments button{padding:7px 2px}}
+@media print{#printbook .picture svg{width:112mm;margin:1mm auto}#printbook .picture h3{margin:5px 0 1px;font-size:11pt}#printbook table{border-collapse:collapse;width:100%;text-align:center;font-size:9.5pt;margin:4mm 0}#printbook td,#printbook th{padding:1.3mm 0;line-height:1.32;border-bottom:1px solid #c6d9d4}#printbook th{background:#e4efeb}#printbook p{font-size:9.7pt}#printbook h3{font-size:12pt}}
+
+</style>
+</head>
+<body>
+<main>
+<header><div class="titlebox"><svg class="mark" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#183f44"/><circle cx="36" cy="19" r="7" fill="#ebc58a"/><g fill="none" stroke="#d9eee6" stroke-linecap="round" stroke-width="1.6"><path d="M10 31q7-5 19 0t21 0M12 37q7-5 18 0t18 0M17 43q5-4 14 0t12 0"/></g></svg><div><h1>让我们荡起双桨</h1><small>音乐厅导演本　/　三套舞台方案　·　五人重唱与萨克斯</small></div></div>
+<div class="row"><div class="modes" aria-label="萨克斯上场方式"><button data-mode="0"><b>A</b>全程在台</button><button data-mode="1"><b>B</b>仅演奏时上台</button></div><button class="linebtn" id="print">打印当前方案</button></div></header>
+<div id="choices"></div><div class="layout">
+<div class="panel">
+<div class="bar"><div class="views"><button data-view="0">观众视角</button><button data-view="1">俯视走位</button><button data-view="2">动作特写</button></div><div class="track" id="track"></div></div>
+<svg id="stage" viewBox="0 0 1000 476" role="img" aria-label="随音乐变化的舞台"></svg>
+<div class="caption"><span id="chapter"></span><strong id="lyric"></strong><span id="dynamic"></span></div>
+<div id="moments"></div><div class="player"><div id="rail"><div id="bands"></div><svg id="wave" viewBox="0 0 1000 40" preserveAspectRatio="none"></svg><div id="needle"></div><input id="scrub" type="range" min="0" max="174" step=".05" value="0" aria-label="排练进度"></div>
+<div class="transport"><div class="row"><button id="prev" class="icon" title="上一动作" aria-label="上一动作"></button><button id="play" title="播放或暂停" aria-label="播放"></button><button id="next" class="icon" title="下一动作" aria-label="下一动作"></button><button id="reset" class="icon" title="回到开头" aria-label="回到开头"></button><div class="read"><b id="time">00:00</b> / 02:48 <span id="extra"></span></div></div><div class="row"><button class="linebtn" id="loop">循环本句</button><button class="linebtn" id="leadIn">提前 3 秒</button><select id="rate" aria-label="播放速度"><option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1.0×</option><option value="1.25">1.25×</option></select></div></div>
+</div></div>
+<aside class="panel"><nav class="tabs"><button data-tab="0">分镜提示</button><button data-tab="1">全曲口令</button><button data-tab="2">排练说明</button></nav><div class="scroll"><div id="pane"></div></div></aside>
+</div>
+<div class="foot"><div><span id="sound">正在读取参考录音…</span> <button id="choose">换音频</button><input type="file" hidden id="file" accept="audio/*"></div><span class="keys">空格 播放　← → 切句　V 换视角　L 循环　·　曲后加演 6 秒谢幕</span></div>
+<section class="panel" id="saxbar"></section>
+</main><div id="printbook"></div>
+<audio id="music" preload="auto" src="./rehearsal.mp3"></audio>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ids=['S1','S2','S3','S4','S5','SAX'], fmt=t=>[Math.floor(t/60),Math.floor(t%60)].map(x=>String(x).padStart(2,'0')).join(':'), stamp=t=>fmt(t)+(t%1?(t%1).toFixed(2).slice(1).replace(/0$/,''):'');
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,x)=>a+(b-a)*x,smooth=x=>clamp(x)**2*(3-2*clamp(x)),ramp=(t,a,b)=>smooth((t-a)/(b-a)),hold=(t,a,b,c,d)=>ramp(t,a,b)-ramp(t,c,d);
+let mode=0,view=0,tab=0,focus=-1,t=0,playing=false,loop=-1,rate=1,prevKey='',ready=false,muteClock=false;
+const END=174,MUSIC=168;
+
+const waveData=[7, 17, 26, 17, 15, 15, 18, 25, 16, 19, 27, 31, 27, 18, 21, 27, 25, 29, 17, 12, 16, 15, 18, 16, 18, 29, 32, 26, 23, 24, 19, 22, 17, 9, 14, 26, 29, 21, 21, 26, 17, 26, 15, 9, 19, 29, 32, 23, 29, 26, 28, 23, 16, 24, 21, 24, 20, 17, 25, 19, 27, 25, 21, 19, 19, 22, 19, 29, 23, 25, 30, 26, 27, 17, 11, 26, 24, 26, 23, 18, 20, 19, 11, 26, 25, 25, 26, 29, 25, 25, 19, 25, 20, 15, 15, 33, 33, 23, 16, 14, 26, 28, 20, 17, 12, 21, 22, 37, 33, 28, 28, 26, 23, 24, 24, 14, 20, 34, 32, 21, 18, 25, 27, 24, 18, 13, 17, 30, 32, 28, 29, 30, 26, 29, 23, 25, 17, 23, 27, 24, 28, 19, 29, 33, 27, 23, 20, 27, 34, 32, 31, 28, 26, 28, 28, 29, 21, 27, 21, 28, 23, 15, 29, 25, 15, 26, 32, 29, 28, 28, 31, 32, 25, 18, 27, 18, 15, 23, 31, 26, 20, 22, 22, 36, 25, 32, 35, 23, 30, 29, 22, 30, 19, 16, 19, 17, 34, 16, 10, 20, 30, 32, 24, 24, 22, 21, 20, 12, 11, 25, 24, 19, 20, 23, 18, 32, 24, 16, 23, 13, 22, 26, 21, 31, 24, 32, 25, 19, 21, 13, 10, 6, 4, 12, 22, 28, 28, 25, 27, 26, 28, 22, 17, 25, 33, 28, 26, 27, 26, 27, 29, 16, 9, 18, 26, 22, 20, 23, 21, 30, 26, 19, 22, 21, 28, 24, 25, 30, 24, 27, 26, 25, 19, 13, 25, 28, 30, 27, 27, 28, 26, 27, 23, 22, 27, 28, 31, 19, 28, 26, 20, 15, 36, 33, 26, 28, 32, 29, 23, 18, 17, 15, 14, 13, 15, 12, 14, 11, 24, 29, 27, 24, 32, 32, 16, 16, 18, 23, 34, 25, 23, 27, 23, 22, 30, 21, 27, 20, 20, 14, 8, 4, 2, 1, 1, 1];
+// 起步、落位、拟起奏、收音、退净。动作在拟定的演奏窗口内完成。
+const saxParts=[
+ ['引子',4.1,5.05,5.8,11.25,12.55,'钢琴开头两组上行之后。让第一句人声从号音里浮出。'],
+ ['过门',46.25,47.08,47.65,52,53.18,'听第一遍「风」的长音。短句只在门边完成，禁止走向中央。'],
+ ['独奏',87.22,88.12,88.85,115.85,117.12,'第二遍「风」托住时进。把最后一口气交给 S1，收音后沿原线出。'],
+ ['尾奏',153.6,154.42,155.05,160.62,161.98,'最后一个「风」唱稳再动。短答后把余响留给伴奏。']
+];
+const sections=[[0,'序','前奏'],[12.45,'独白','第一段'],[33.6,'一','副歌一'],[47.5,'桥','过门'],[53.35,'对话','第二段'],[74.7,'二','副歌二'],[88.7,'独奏','独奏'],[116.7,'问答','第三段'],[137.75,'三','副歌三'],[155,'尾声','尾声'],[168,'礼','谢幕']];
+const cues=[
+[0,'','钢琴引子','p','','',''],
+[4.1,'','萨克斯引子','p','','',''],
+[11.25,'','让我们荡起双桨','mp','','',''],
+[17.2,'','小船儿推开波浪','mp','','',''],
+[22.35,'','海面倒映着美丽的白塔','mp','','',''],
+[27.4,'','四周环绕着绿树红墙','mp','','',''],
+[33.6,'','小船儿轻轻飘荡在水中','mp','','',''],
+[41.45,'','迎面吹来了凉爽的风','mp → p','','',''],
+[47.5,'','萨克斯过门','mp','','',''],
+[53.35,'','红领巾迎着太阳','mp','','',''],
+[58.45,'','阳光洒在海面上','mp','','',''],
+[63.15,'','水中鱼儿望着我们','mp','','',''],
+[68.2,'','悄悄地听我们愉快歌唱','p → mf','','',''],
+[74.7,'','小船儿轻轻飘荡在水中','mf','','',''],
+[82.55,'','迎面吹来了凉爽的风','mf → p','','',''],
+[88.7,'','萨克斯独奏 · 起句','mp','','',''],
+[94.5,'','萨克斯独奏 · 展开','mf','','',''],
+[101,'','萨克斯独奏 · 高点','mf → p','','',''],
+[113.8,'','独奏收束 · 人声预备','p','','',''],
+[116.7,'','做完了一天的功课','mp','','',''],
+[121.35,'','我们来尽情欢乐','mp','','',''],
+[126.65,'','我问你，亲爱的伙伴','mp','','',''],
+[131.5,'','谁给我们安排下幸福的生活','mf','','',''],
+[137.75,'','小船儿轻轻飘荡在水中','mf → mp','','',''],
+[145.9,'','迎面吹来了，凉爽的风','mp → pp','','',''],
+[155,'','萨克斯尾句','pp','','',''],
+[160.65,'','伴奏余响','ppp','','',''],
+[168,'','静候 · 鞠躬 · 起身','静','','','']
+];
+const indexAt=(list,s)=>Math.max(0,list.findLastIndex(v=>v[0]<=s)),at=s=>indexAt(cues,s),endAt=i=>cues[i+1]?.[0]??END;
+let show=0;
+const shows=[
+ {name:'双舟交错',sub:'流动群舞 · 无道具',motif:'两组人的相遇、分开和归队，全用脚步写出来。看第二遍「小船儿」，刚刚换过岸的人会从相反方向掀起第二道浪。',start:'S1、S2、S3 从观众左往右斜排，S4、S5 在右后遥应。S3 和 S4 先互看，第一组琴音一响，各自领船。',tech:'先在地上贴两条横线。S1、S2、S3 走前线，S4、S5 走后线。换边时同排保持间隔，横走用侧步、跟步，胸口留给观众。两组错身时只递眼神，手顺着自己的方向送，不向背后够人。',practice:'先排 00:41–00:54，后排走得更远，先练两人走匀八步，再放前三人。第二遍交换在独奏里，顺序不变，方向反过来。最后加两道相反的手臂波浪。',spots:[[5,'两舟离岸'],[33.6,'五人起浪'],[46.8,'双线换岸'],[92,'回穿与展翅']],frames:[8,38,50,66,97,106,144,163]},
+ {name:'爵士排练室',sub:'坐立高差 · 两张凳',motif:'一场在观众眼前成形的即兴合排。两张凳子是节奏的支点。谁接过旋律，谁就从伙伴中间走出来。',start:'两张无靠背稳凳固定在（−2.65，3.9）和（2.65，3.9），座高约 48 厘米。S1、S5 坐前沿，脚掌着地。S2、S4 半侧对坐着的同伴，S3 站后中。',tech:'空手做无声捻指，手腕收在肩下，不靠近话筒。侧并步用「开、并、开、点」四个动作，膝有弹性，肩不跟着跳。坐下前确认凳边，站起先收脚、髋向前、再伸膝。',practice:'先排 00:27 的轮起和 01:30 的轮坐，再单练独奏的四次应答。按伴奏的强弱自由咬合，捻指不出声。凳子全曲不搬，脚下不得有线缆。',spots:[[2,'从坐到动'],[27.5,'两翼轮起'],[74.7,'五人切分步'],[89,'独奏接龙']],frames:[4,30,51,65,79,98,107,147]},
+ {name:'那年合影',sub:'音乐剧叙事 · 无道具',motif:'S3 想找回一张缺了人的合影。先有两个记忆中的伙伴，再等来另外两个人。第一次合影错过了，最后一次谁都没有缺席。',start:'S3 独自在前场偏右，其他人由观众右门分批上场。S1、S5 是先回来的旧友，S2、S4 是后来追上的伙伴。观众左门只给萨克斯。',tech:'先练「取景」和「入画」。S3 向空位举起空手，拇指与食指打开，目光穿过手指。伙伴接到视线再走。合影时一前一后错开脸，前排屈膝，后排展开手臂。停两拍后恢复呼吸。',practice:'先从 01:28 排到 01:56。五人合影将成时 S3 退开，四人回身寻人，再让出中央。最后到 02:35 后才补好这张照片。前后两次定格必须让后排看清差别。',spots:[[0,'独自取景'],[13,'旧友入画'],[89,'错过合影'],[154.5,'拍下全家福']],frames:[5,20,32,56,93,106,129,163]}
+];
+// 每行记录起止秒和五人的落点。横坐标朝观众右增加，纵坐标从台口往后增加。
+const tracks=[
+[
+[0,0,-2.55,4.55,-1.25,3.35,.05,2.15,1.8,3.4,3.25,4.5],
+[.4,4,-2.35,3.5,-1.05,2.4,.3,1.38,2.3,4.2,3.65,5],
+[5.1,10.4,-2.65,4,-1.35,3.1,0,1.65,1.4,2.3,2.78,3.25],
+[15,19.5,-2.65,3.15,-1.4,4.28,0,1.65,1.45,4.28,2.78,3.15],
+[22.8,26.8,-2.55,2.3,-1.4,4.28,0,1.65,1.45,4.28,2.65,2.3],
+[28.25,32.4,-2.64,3.75,-1.4,2.6,0,1.45,1.4,2.6,2.8,3.75],
+[41.8,46.1,-2.62,1.85,-1.28,1.85,.06,1.85,1.48,3.95,2.9,3.95],
+[47.6,52.4,.04,1.85,1.44,1.85,2.84,1.85,-2.7,3.95,-1.3,3.95],
+[53.65,57.75,0,3.45,1.44,1.85,2.86,4.55,-2.7,1.95,-1.35,3.42],
+[59.2,62.5,.08,4.6,1.5,2.7,2.93,3.48,-2.7,1.95,-1.35,2.37],
+[64,67.4,0,4.45,1.32,1.45,2.76,2.6,-2.7,1.95,-1.4,3.4],
+[69,73.4,0,3.8,1.42,2.65,2.88,1.55,-2.7,1.55,-1.35,2.65],
+[82.9,87,.04,1.8,1.44,1.8,2.84,1.8,-2.7,4.12,-1.3,4.12],
+[89.4,92.5,.45,1.8,1.85,1.8,3.25,1.8,-2.25,4.12,-.85,4.12],
+[94.55,100.7,-2.7,1.8,-1.35,1.8,0,1.8,1.5,4.12,2.9,4.12],
+[101.2,105.6,-2.5,4.3,-1.25,3,.12,1.55,1.5,3,2.9,4.3],
+[109,113.5,-2.45,1.6,-1.12,3.55,.25,4.52,1.62,3.55,2.96,1.6],
+[121.65,125.85,-2.5,2.85,-1.25,4.05,.1,2.32,1.48,3.55,2.96,1.6],
+[127,130.7,-2.55,3.65,-1.3,2.75,.02,1.5,1.4,1.98,2.8,3.25],
+[138.2,143.6,-2.65,2.15,-1.3,1.86,.05,1.65,1.4,1.86,2.75,2.15],
+[155.8,160.1,-2.42,4.22,-1.15,3,.15,1.72,1.55,3,2.88,4.22],
+[165,168.9,-2.55,2.44,-1.2,2.15,.15,1.93,1.5,2.15,2.85,2.44]
+],[
+[0,0,-2.65,3.9,-1.25,2.3,0,4.55,1.35,2.3,2.65,3.9],
+[1.3,6.4,-2.65,3.9,-1.76,2,.05,2.8,1.76,2,2.65,3.9],
+[7.2,10.8,-2.65,3.9,-1.25,3.55,0,1.52,1.25,3.55,2.65,3.9],
+[17.6,21.6,-2.65,3.9,-1.4,2.17,0,1.52,1.4,2.17,2.65,3.9],
+[23,26.9,-2.65,3.9,-1.28,4.65,0,1.52,1.28,4.65,2.65,3.9],
+[30.8,33.2,-2.65,2.5,-1.25,3.6,.08,1.52,1.4,3.6,2.65,2.5],
+[42,45.6,-2.75,1.65,-1.4,2.62,0,3.55,1.4,2.62,2.75,1.65],
+[47.7,51.9,-2.65,3.9,-1.18,1.58,0,4.75,1.18,1.58,2.65,3.9],
+[54,57.5,-2.65,3.9,-.67,1.58,.05,4.05,1.74,2.46,2.65,3.9],
+[58.8,62.3,-2.65,3.9,-1.74,2.46,.05,4.05,.67,1.58,2.65,3.9],
+[63.8,67.4,-2.65,3.9,-.84,1.8,0,3.54,.84,1.8,2.65,3.9],
+[71.1,74.3,-2.8,2.88,-1.4,1.63,0,2.88,1.4,1.63,2.8,2.88],
+[83,86.8,-2.65,3.9,-1.3,2.9,0,1.55,1.3,2.9,2.65,3.9],
+[89,93.4,-2.65,3.9,-1.62,1.75,0,3.97,1.62,1.75,2.65,3.9],
+[95.1,99.5,-2.65,3.9,-.67,1.75,0,3.97,.67,1.75,2.65,3.9],
+[101.2,105.2,-2.65,3.9,-1.68,2.75,0,1.5,1.68,2.75,2.65,3.9],
+[111,114.7,-2.65,1.68,-1.25,3.55,0,2.96,1.25,3.55,2.65,1.68],
+[122,125.8,-2.65,2.52,-1.35,1.58,0,3.55,1.35,1.58,2.65,2.52],
+[127,130.65,-2.65,2.6,-1.35,3.7,0,1.52,1.35,3.7,2.65,2.6],
+[138.5,143.8,-2.72,1.78,-1.36,1.78,0,1.78,1.36,1.78,2.72,1.78],
+[155.7,159.4,-2.65,3.9,-1.35,2.7,0,1.78,1.35,2.7,2.65,3.9],
+[165.6,169,-2.65,2.32,-1.35,2.12,0,1.9,1.35,2.12,2.65,2.32]
+],[
+[0,0,5.6,4.7,5.6,5.5,1.8,2,5.6,3.7,5.6,3],
+[1,5.8,5.6,4.7,5.6,5.5,.12,1.48,5.6,3.7,5.6,3],
+[12.6,21.2,-2.45,4.7,5.6,5.5,.12,1.48,5.6,3.7,2.53,3],
+[22.6,26.6,-2.2,2.85,5.6,5.5,.12,1.48,5.6,3.7,2.2,2.85],
+[27.55,32.8,-2.48,2.85,-1.15,5.5,.12,1.48,1.48,4.1,2.7,2.85],
+[34.3,39.9,-2.55,1.65,-1.25,2.6,.05,3.46,1.35,4.32,2.65,5.17],
+[42.3,46.7,-2.55,3.8,-1.25,2.6,.05,1.4,1.35,2.6,2.65,3.8],
+[47.7,52.1,-2.2,4.55,-1.2,1.66,.15,3.25,1.52,1.66,2.85,4.55],
+[54.3,57.8,-2.2,4.55,-1.2,1.66,.15,4.55,1.4,3.24,2.85,4.55],
+[59,62.5,-2.68,3.64,-1.24,2.88,.15,4.55,1.4,1.55,2.85,4.55],
+[63.4,67.65,-2.68,3.64,-1.24,1.73,.15,4.55,1.4,1.55,2.85,3.64],
+[69,73.9,-2.65,4.85,-1.3,4,.05,3.12,1.4,2.27,2.75,1.42],
+[83,87.3,-2.5,2.12,-1.2,3.24,.1,4.42,1.4,3.24,2.7,2.12],
+[89.2,93,-1.88,2.2,-.89,3.47,.12,4.55,1.16,3.47,2.16,2.2],
+[94.6,99.6,-2.52,2.1,-1.16,3.27,3.28,4.97,1.16,3.27,2.52,2.1],
+[101.2,105.4,-2.54,3.35,-1.22,2.35,3.28,4.97,1.22,2.35,2.54,3.35],
+[106.6,110.25,-2.54,3.35,-1.22,2.35,.08,4.97,1.22,2.35,2.54,3.35],
+[110.25,113.8,-2.5,2.16,-1.22,3.52,.08,2.12,1.42,3.52,2.76,2.16],
+[117,120.8,-1.53,1.64,-2.55,3.3,.08,2.87,1.47,3.75,2.76,2.16],
+[121.7,125.65,-1.53,1.64,-2.55,3.3,.08,2.87,2.72,3.41,1.66,1.64],
+[127,130.8,-1.53,2.43,-2.55,3.72,.08,1.45,2.72,3.75,1.66,2.43],
+[138,143.5,-1.3,1.87,-2.62,1.87,.04,1.87,2.7,1.87,1.38,1.87],
+[155.15,157.12,-1.3,1.87,-2.62,3.58,.04,1.87,2.7,3.58,1.38,1.87],
+[157.15,160.3,-1.9,2.28,-.91,3.35,.12,2.49,1.18,3.35,2.17,2.28],
+[164.85,167.15,-1.3,1.87,-2.62,3.58,.04,1.87,2.7,3.58,1.38,1.87],
+[167.2,169,-1.3,2.12,-2.6,2.48,.04,1.95,2.68,2.48,1.36,2.12]
+]];
+
+const scripts=[
+[
+'斜线离岸|两条斜线一进一退。S3 领左边三人向前，S4 领右边两人斜退。空手从身侧扫向斜前，眼睛跟手走。两船留出一道水面。',
+'隔水应答|右组顺着号音赶上，左组回让。S4、S5 先后把前臂送向中央，S3 在落音处收手提麦。',
+'船头独唱|S3 向前送一次空手，腕松、掌缘向下。内侧 S2、S4 让到后方，外侧 S1、S5 顺势补进来。',
+'两边推浪|S1、S5 由低到高把斜线送出，S2、S4 隔一拍接同一动作。S3 保持向前，让画面从身后越过自己。',
+'白塔浮起|两翼向前靠近 S3，三人同词不同手。S3 平视，S1、S5 从腰际向外托到胸线，内侧两人留在远处。',
+'穿出一个 V|S2、S4 从后排走进两条缝，S1、S5 向斜后让开。先转脚再换向，肩始终留给台下。',
+'第一道浪|从 S1 到 S5，每隔约 0.7 秒接力。空手从髋侧经过胸前向外画弧，膝随之伸展。看见邻人的肘打开再出手。',
+'分成两条航线|前三人沿斜线压到前排，右两人收向后排。句尾把手往自己将走的那一边送，落在「风」上。',
+'两舟擦肩|47.6 秒同出。前三人向右六侧步，后两人向左八步。中途 S2 与 S4 隔着两米交换一次招呼，头转、腰不拧，52.4 秒全部刹住。',
+'换岸开唱|现在 S2 在右前。S4 从左后出来，S1 和 S3 同时向深处让出空间。S2 唱到「太阳」把空手托高。',
+'左边接过光|S4 留在左前唱，S2 沿原线让半身。S5 从内侧接 S4 的手势，S1 向后拉开景深。',
+'弧线对答|S2 斜进到右前，与 S4 相向。两人朝内做一次低位掠水，外侧同伴屈膝侧倾后回弹。',
+'把歌传回去|S4 先收小动作，S2 向后让。S3 去右前角，S1 留在后中。两边朝观众铺成倒 V。',
+'逆向追浪|从右端 S3 起，按 S3、S2、S1、S5、S4 向左接力。这次先沉膝再展臂，手到肩高即收，身体延迟半拍回中。',
+'为独奏开路|回到前三后二，S1、S2、S3 在前，S4、S5 在后。两线侧转，前排降低手线，后排抬高手线。',
+'借号音回望|两条横线一起往右漂半步，空手朝左把注意力交给号手。前排低弓步、后排抬臂，短暂停成两条平行的浪。',
+'第二次穿行|后面两人向右归队，前面三人向左。先在胸前收手，错过肩线之后再打开。最后一步外脚点地，脸转正。',
+'五人展翅|S3 守船尖，四人斜退，像打开一把扇。中间先扫臂，两对伙伴由近及远接成斜上大弧。随后外翼沿各自的直线卷回前景。',
+'两位船头|两翼已在最前，S1 先从腰部画弧中抬起头，S5 稍迟。中间三人收势，S1 接过独奏末音。',
+'左岸独白|S1 唱，S2 向他送出手背，再轻轻撤回。S5 只回应眼神，等自己的开口。',
+'右岸回信|S5 回唱，S1 斜退。S3 从后中沿直线走向两人之间，S4 向 S5 展开空手。',
+'伙伴之间|S3 走近 S4，空手从心口展开；S4 用对侧的手迎上，掌间留一点距离。「伙伴」后两人一起转正。',
+'五个方向|S3 把手收回胸前，外侧四人从内到外打开扇面。提问交给观众，全体目光从近收到远。',
+'同舟齐行|五人把 V 形走成浅弧，各自按距离走两到四步。最后同做一次低位推水，手臂从两侧向外拉长。',
+'把风送远|五个人由胸前向两边打开，外高内低。到「凉爽」悬住，随「风」一起落回裤缝，不再左右摆。',
+'向后展开|号音出来，S3 留前，其余四人沿斜线退成开场的船形，外侧两人把手臂延长到斜上，留住剪影。',
+'归岸|五人由远到近收臂，头最后转回观众。趁尾音渐弱走回浅弧，等 S3 带礼。',
+'谢幕|S3 示意，折髋、停一拍、同时起身。外侧先走，内侧跟上。'
+],[
+'排练刚开始|S1、S5 分坐两凳，身体略向内。S2、S4 向外侧开步，给后面的 S3 留出过道。两位坐者轮流抬腕捻指。',
+'跟上第一个乐句|S3 沿中线走到前区。S2、S4 回到两凳之间，侧身和坐着的伙伴互相递一个节奏，做无声捻指。',
+'即兴开场|S3 空手随第一个长音做一记向下的切分，手肘不锁。四人分左右两组，用膝盖接住律动。',
+'两对搭档|S2、S4 各向前走两步，朝同侧坐着的同伴回头。S1 和 S5 各弹腕两次，S3 把尾音留在正面。',
+'凳子上的和声|S1、S5 保持坐姿，坐骨靠前、胸廓展开。S2、S4 从两人内侧退后，把上方让给坐着的两张脸。',
+'左起，右接|S1 先起，S5 隔一小句起。两人脚跟收回、身体略前倾、站直后才往前走。S2、S4 从后边跟上，落成高低错落的五点。',
+'第一轮切分|走一组左右侧并。开、并、开、点，反向再来。空手在第二、第四个动作收腕，膝有弹性，麦口保持一条水平线。',
+'把节奏交出去|外侧两位走到前面，S3 斜收至后中。S2 与 S4 保持内线，空手像指挥弱拍一样向下轻切两次。',
+'倒放开场|外侧两位从外线退到凳前，确认凳沿再坐。S2、S4 从中间踏出，S3 站后中，一前一后给过门点两下拍子。',
+'第一位上场|S2 向中心靠近，S4 让到右后。S1 坐在左侧把刚才的手腕节奏送给 S2，S2 在「阳」上接住。',
+'第二位抢答|S4 向中间迈，S2 向外撤。两人同侧肩先行，像推开一扇旋转门。右侧坐者接一记捻指。',
+'并肩玩节奏|S2、S4 向中间靠拢，两人同向切肩再反向回弹。S3 在后中用一次收腕把两边拢到一起。',
+'坐者再起|S4 把「悄悄」唱小。两位坐者同时站起，等膝盖伸直才向前。S2、S4 各让半步，形成前三角与两翼。',
+'五人齐跳切分|两轮侧并点步，先往观众右，再反向。空手抬到肩下，在点脚时捻指；第二轮改为肘向外弹。上身不跳高。',
+'突然停拍|从律动中抽掉最后一次点脚，外侧二人退到凳前，S3 穿上前线。五人一起把手停在肩下，听号的第一句。',
+'乐器问，双凳答|S1 先坐，S5 接着坐。S2、S4 走到台前，S3 退后。两位坐者先左后右用前臂划出号音的走向。',
+'双人四句|S2、S4 从两边走近。S2 向外点脚抛腕，S4 原样接；两人再各向内切一次肩，第四句两人一起下沉，把中线让开。',
+'中间接一段独舞|S3 从两人打开的中缝上前，做侧开、收脚、斜点、定住。坐者最后一轮左右起身，四人用相同的动作回应 S3。',
+'换领唱|S1、S5 已在两端。S3 朝左推出手掌，S1 收腕接麦。其余三人收掉脚下的节奏，听尾音。',
+'第一张凳的主人|S1 唱一句，把刚才坐着时的捻指动作放到肩旁。S2 面向他点一次外脚作答。',
+'第二张凳的主人|S5 回应相同节奏。两端回让，内侧两人穿出前线。S3 暂退至后中，准备下一次进场。',
+'主唱回到前场|S3 从双人中间穿出，S2、S4 同时向后让。S3 空手先贴胸再向右展开，像邀请同伴接唱。',
+'五人切住|同一口气切入，空手一起向下打出重音。下一拍只屈膝回弹，停掉手指动作，把「生活」留白。',
+'横排返场|五人前后错步排成横线，做最后一组侧并点。每人空手从胸前顺着乐句向外送，最后一拍全部收脚。',
+'小动作唱慢句|脚不再开合。手腕再做两次越来越慢的回弹，声音从中间传到两端，眼神停在观众席。',
+'回到两张凳子|S1、S5 退回凳前，S2、S4 各回半步。S3 留在正中，轻轻朝左把最后一次节奏递给号手。',
+'排练结束|两翼坐下，重现开场。待最后一个音型落定，两人同时起身，五人走回台前，抬眼等礼。',
+'谢幕|双手垂下、麦贴身，随 S3 一起鞠躬。起身后走凳子外侧，别倒退找凳。'
+],[
+'取景框里少了人|S3 从右前走向中央，举空手比一个取景角，先看空位再看远处。其余四人在右侧台等，不提前探头。',
+'第一次按下快门|听号音。S3 手腕轻扣，停一拍，把手收到心口。目光再朝舞台右边，像听见伙伴的脚步。',
+'记忆穿过身后|S3 原地开唱。S1 从右后方沿远线走向左后，S5 走近线到右侧就停。两人互看，胸口保持向观众敞开。',
+'在远处认出你|S1 继续横穿，S5 举手打招呼，S1 到左侧才回一个同样的招呼。S3 只用眼神追过去。',
+'第一次同框|S1、S5 从两边靠近，S3 在中间。三人把一只手从胸前送向彼此，再把视线移向空着的两个位置。',
+'迟到的伙伴|S2 沿最深线从右门去左后，S4 沿近一点的后线到右后。两人先把手抬给前面的伙伴看，走定再换气。',
+'旧照片显影|五人从三角走成长斜线。左前 S1 先做取景，沿斜线逐一接到右后 S5，接到的人把脸转向台下。',
+'照片活了|S3 向前走，另四人折成两翼。先后把取景手势拆成向伙伴招呼的动作，收在同一口气里。',
+'两个迟到者走到前面|S2、S4 领着过门走到台前。S3 往后中退，另两人去后角，三人在后面拼出一张空相框。',
+'左侧讲故事|S2 留在左前唱。S4 转身往伙伴处靠近，S3 补入后排。S1 举高手，和前面的 S2 隔空击掌，不接触。',
+'右侧学一遍|S4 走向右前，S2 退回左侧。S5 把 S1 的动作照镜子做一遍，S4 回应，S3 看向两人。',
+'两个小秘密|S2 回前，两个领唱半侧相望，向内探身再弹回。后面三人把手停在脸旁，像被定格的照片。',
+'把斜线翻过来|S2、S4 引导斜线翻转，S5 到右前，S1 去左后。沿线依次抬眼，像发现台下坐着熟人。',
+'五格连拍|从最前的 S5 倒传到 S1。每人做一次侧开、举手取景、偏头、定住。最后一起松开手，像连拍的五张照片。',
+'约好一起拍|外翼进到台前，内侧隔半身，S3 退后。五人彼此招呼，把松散的斜线缩成一幅合影。',
+'第一次快门|S1、S5 在两端屈膝，S2、S4 高举手，S3 站在后中取景。所有人锁住两拍，S3 却先松开手。',
+'合影缺了一人|S3 沿最后一排向右侧走开，其他四人先保持原来的表情。等 S3 离开中心，四人才先后转头寻找。',
+'把人找回来|四人向两边分开，空手朝空位伸出。S3 先横走到后中，再直穿两人之间，穿出中线时，左右把手收回心口。',
+'身边的人开口|S3 到前中，转向 S1。S1 应一只手，随后收手提麦。S2、S4 留在后面看着两人。',
+'先是左边的同伴|S1 走向 S3，S2 从后面绕到他外侧。S1 到近处才把目光交给右边，像在认真确认人都到了。',
+'再是右边的同伴|S5 也向中央靠近，S4 从后方补右端。左右两位唱者一同回望中间的 S3。',
+'你也在这里|S3 从两人之间走出，朝 S5 打开空手，S5 用手按一下胸口，轻轻点头。其他三人微微朝他们靠拢。',
+'回答给全场|外侧两位先抬头，再带里侧两人。五人统一把掌心由胸前翻向观众，收在「生活」上。',
+'从照片里走出来|后面的 S2、S4 沿外侧向前，S1、S5 让出一点宽度。五人走到同一条线，肩线打开，向台下送一次手。',
+'是谁在看我们|S3 在「凉爽」重新举起取景手势。其他人先看他，再看观众。手放下后不散开，留给最后一次合影。',
+'这次一个都不少|S2、S4 先退到后线。S1、S5 到画面外侧低位，S2、S4 进到后排高位。S3 留在前中，五个人各做不同高度的招呼，把第一次没拍成的画面补齐。',
+'照片留住了|双层合影停到 02:44 左右。先收手，再伸膝。S2、S4 走外线归队，S3 留中领礼。',
+'谢幕|向真正的观众鞠躬。起身后先看一眼身旁的人，再从两侧离场。'
+]];
+
+const score=cues.map(c=>c.slice());
+const silentNotes=['放音前先找到同伴和地标。琴声一响就行动，不在台上数拍。','S3 在引子末句吸气提麦，让首字从号音中接出来。','S3 独唱，气流送到「桨」。其余人移动时把麦贴近身侧。','S3 连起「船儿」。两翼在「浪」尾找到同样的口形。','S3 主旋律，S1、S5 依谱轻托，单声部可只同度接「白塔」。','S1、S3、S5 把尾韵合齐，S2、S4 在转正时用余光跟 S3 吸气。','S3 带五人进入。把两个「轻」唱在一条线上，膝动时腰腹保持支撑。','S3 给收音，先唱完「风」再放麦。','号音在前，脚步无声。S2 最后一步站稳再提麦。','S2 先唱。明亮的字头带动下一句，别用肩膀打拍。','S4 沿用 S2 的力度和速度，让两次阳光听起来是一句话。','S2 唱，S4 在「们」的尾音上准备气口。动作避开吸气。','S4 先轻唱，S2 从「愉快」接入，其他三人等下一句。','S2 与 S4 带旋律，另三人撑住和声。伸手时麦距不变。','跟 S2 收「风」的尾韵，听着号声把麦带回腰侧。','第一句让号音先出现。歌手用身体回应它，禁止拍出额外声响。','把走步的重心放在长音上。不要追着快速经过音做碎步。','听见乐器高点时留一拍画面。最复杂的动作先降速拆开，最后再带回原速。','S1 接末音。其他人把动作幅度减半，给第三段留一个弱起。','S1 领一句，像讲给身旁同学听。尾字轻收。','S5 接唱，保持句头的轻巧。S3 在「欢乐」后半提麦。','S3 的脸转向伙伴，话筒随嘴走，胸口仍朝前。','五人同气起「谁」，收短声母，给「幸福」留足元音。','S3 统领渐慢。低声部保持内在拍子，高声部留余地。','长音不抬颏。错开补气，听 S3 的尾韵收声，再落麦。','尾奏还在继续，听完号声再换最后一个造型。','余响约 02:46.8 消退，再等三秒，动作在行礼前收净。','约 02:50 同时鞠躬，折髋、停一拍、起身，先护住话筒和乐器。'];
+function selectShow(n){
+ show=n;
+ scripts[n].forEach((v,j)=>{
+  let [name,act]=v.split('|'),[a,,ly,d]=score[j];
+  cues[j]=[a,name,ly,d,'',act,silentNotes[j]];
+ });
+}
+selectShow(0);
+function block(i,s){
+ const rows=tracks[show],k=2+2*i;
+ let x=rows[0][k],y=rows[0][k+1],motion=null,next=null;
+ for(let n=1;n<rows.length;n++){
+  let row=rows[n],[a,b]=row,X=row[k],Y=row[k+1],dist=Math.hypot(X-x,Y-y);
+  if(dist<.01)continue;
+  if(s>=b){x=X;y=Y;continue}
+  let count=Math.max(2,Math.round(dist/.52));
+  if(show===0&&a===47.6)count=i<3?6:8;
+  let q=clamp((s-a)/(b-a)),f=q*.7+smooth(q)*.3;
+  next={a,b,X,Y,count,route:[x,y,X,Y],dist,dir:Math.sign(X-x)};
+  if(s>=a){motion={...next,step:f*count};x=mix(x,X,f);y=mix(y,Y,f)}
+  break;
+ }
+ return {x,y,motion,next}
+}
+function singer(i,s){
+ const H=(...a)=>hold(s,...a),R=(a,b)=>ramp(s,a,b);
+ const v=singing[i],active=v.some(([a,b])=>s>=a&&s<b),mic=Math.max(...v.map(([a,b])=>H(a-1.02,a-.08,b+.04,b+.86)));
+ const breath=Math.max(...v.map(([a])=>H(a-.78,a-.12,a,a+1.1)));
+ let {x,y,motion,next}=block(i,s),walking=!!motion,step=motion?.step||0,route=next&&s>next.a-1.6?next.route:null;
+ let off=x>5.16,side=Math.sign(x)||1,outer=i===0||i===4,inner=i===1||i===3,mid=i===2;
+ let angle=-side*13,weight=0,arm=0,hand='垂腕',lean=0,tap=0,sit=0,knee=0,reach=0,flip=i===0||i===1,tilt=0,fold=0,snap=0;
+ let aName='',turn=0,look=0,foot='',bow=H(170,171.65,172.5,173.95);
+ let one=(a,b,f=.8)=>H(a,a+f,b-f,b);
+ const point=(h,name='展臂',high=1,body=.6,bend=0)=>{
+  if(h<=0)return;
+  if(h*high>arm){arm=h*high;hand=name}
+  weight+=h*body*(flip?-1:1);knee+=h*bend;
+  if(h>.18)aName=name;
+ };
+ const wave=(a,len=4,high=1.38)=>{
+  const h=one(a,a+len,len*.35);point(h,'掠水展臂',high,.9);
+  knee+=.55*one(a,a+len*.5,len*.22);lean+=h*(flip?-1:1)*7;tilt+=h*(flip?-1:1)*6;
+ };
+ const jazz=(a,b,period,phase=0,legs=true)=>{
+  let env=one(a,b,.42),w=(s-a+phase)/period*2*Math.PI;
+  if(env<=0)return;
+  let pulse=(.5-.5*Math.cos(2*w))*env;
+  weight+=Math.sin(w)*env*.93;
+  if(legs&&!walking){tap+=Math.sin(w)*env;knee+=.36*pulse;foot='侧并点步'}
+  lean+=Math.sin(w)*env*5;turn+=Math.sin(w)*env*16;
+  snap=Math.max(snap,env*(.55+.45*Math.sin(2*w-.45)));
+  if(env>.25)aName='切分捻指';
+ };
+ const frame=(a,b)=>{let h=one(a,b,.64);fold=Math.max(fold,h);tilt+=h*(flip?9:-9);if(h>.2)aName='举手取景'};
+ const heart=(a,b)=>{let h=one(a,b,.52);reach=Math.max(reach,h);if(h>.2)aName='手放心口'};
+ if(show===0){
+  if(i===1||i===3)flip=i===1;
+  if(mid)flip=false;
+  if(s<11.2){turn+=side*-21*one(-1,11.15,1.2);point(one(i*.29,4.4+i*.25,1.1),'低扫',.9,.85,.43);point(one(5+i*.58,9+i*.52,1.2),'隔水递手',1.22)}
+  if(mid)point(one(12.7,16.9,1.3),'送桨',.88);
+  if(!mid)wave(17.4+(inner?1:0),4,outer?1.42:1.07);
+  if(outer)point(one(23.15,27.3,1.3),'托起',1.15);
+  if(inner)point(one(28.2,32.5,1.38),'穿出',1.02);
+  wave(33.7+i*.71,4.6,1.45);
+  point(one(42.3,46.9,1.4),'引向对岸',.98);turn+=(i<3?1:-1)*one(44,52.7,1)*32;
+  if(inner){point(one(48.45,51.46,.82),'隔水招呼',1.52);look+=(i===1?1:-1)*26*one(47.9,52.5,1)}
+  if(i===1||i===3||i===4)point(one(i===1?54:58.6,i===1?58:62.5,1.3),'托起',1.26);
+  if(!mid)point(one(63.5,67.8,1.4),'低掠',.8,-.7,inner?.12:.88);
+  if(i===3||i===1)turn+=(i===1?-1:1)*one(64,68.1,1.2)*32;
+  if(mid||i===3)wave(69.3,4.2,1.12);
+  wave(74.85+[2,1,0,4,3][i]*.79,4.35,1.58);
+  point(one(83.5,88.35,1.46),'交给号声',i<3?.8:1.48);
+  turn-=one(88.5,94.3,1.2)*28;
+  point(one(89,94.2,1.25),i<3?'低弓步':'斜上展臂',i<3?.9:1.65,.75,i<3?1.16:0);
+  heart(94.6,97.5);point(one(97.4,100.9,1),'过肩打开',1.15);
+  wave(101.4+Math.abs(i-2)*.93,6.1,mid?1.02:inner?1.4:1.74);
+  if(outer)wave(110.25,5.2,1.23);
+  if(i===1||i===3)point(one(i===1?117:122,i===1?120.8:125.7,1.05),'递给伙伴',.95);
+  if(mid||i===3){heart(126.6,128.2);point(one(128,131.2,.8),'问伙伴',1.14);turn+=(mid?1:-1)*one(126.6,131.35,1)*30}
+  if(mid)heart(131.5,135.9);else point(one(131.8+Math.abs(i-2)*.56,137.3,1.1),'扇面打开',1.35);
+  wave(140.1,5.45,.91);point(one(146.4,154.85,2.9),'把风送远',outer?1.58:inner?1.24:.94);
+  point(one(156.4,164.9-Math.abs(i-2)*.45,1.86),'归舟剪影',outer?1.65:inner?1.18:.75);
+ }else if(show===1){
+  if(outer){
+   const left=i===0;
+   sit=1-R(left?27.6:29,left?29:30.55)+H(52,53.27,69.4,70.85)+H(left?89:90.55,left?90.25:91.8,left?106.9:108.45,left?108.3:109.95)+H(159.4,160.6,164,165.45);
+   if(sit>.01)foot=sit>.96?'坐姿':'坐立转换';
+  }
+  jazz(.1,11,3.65,i*.32,false);
+  jazz(12.6,21.8,4.15,outer?.9:0,false);
+  if(inner)turn+=side*one(17,21.7,1)*40;
+  if(outer)wave(22.8,3.9,1);else jazz(23,28.5,3.8,0,false);
+  if(outer)point(one(i===0?27.7:29,32.5,1.35),'起身弹腕',1.15);
+  jazz(33.75,41.3,3.78);
+  jazz(42.3,46.9,4.4,0,false);jazz(48,51.7,3.5,i*.27,false);
+  if(i===0||i===1)jazz(53.3,58.2,3.55,i*.65,false);
+  if(i===3||i===4)jazz(58.5,62.9,3.55,i*.65,false);
+  if(inner)jazz(63.1,68,2.48,0,false);else if(mid)jazz(65,68,2.8,0,false);
+  if(mid||inner)point(one(68.48,72,.8),'收腕',.86);
+  jazz(74.75,82.32,3.78);snap=Math.max(snap,one(83.1,88.67,1)*.91);
+  if(outer)wave(i===0?90.6:92.1,2.65,1.4);
+  if(inner){
+   const offbeat=i===1?0:1.42;wave(94.6+offbeat,1.63,1.41);
+   jazz(97.65,99.6,1.96,offbeat*.62,false);
+   point(one(99.53,101.5,.54),'屈膝亮相',.75,.65,1.14)
+  }
+  if(mid){jazz(101.45,105.3,3.86,0,false);jazz(105.3,110.4,2.55)}
+  else if(inner)jazz(106.3,111,2.55);
+  else point(one(i===0?107.3:108.9,111.55,.88),'起身回应',1.3);
+  if(mid)point(one(113.55,116.7,.88),'递给左翼',1.09);
+  if(i<2)jazz(117,121,4,.12,i===1);
+  if(i>2)jazz(121.6,125.8,4,.12,false);
+  if(mid){heart(126.75,128.25);point(one(128,131.35,.94),'邀请',1.15)}
+  point(one(131.5,133.7,.62),'齐切',.86,.68,.48);
+  jazz(144,145.95,1.95);jazz(146,154.6,7.7,0,false);
+  if(mid)point(one(156,160,1.15),'送出最后一拍',1.16);
+  if(outer)jazz(160.6,163.86,3.28,0,false);
+ }else{
+  flip=i===0||i===1;
+  if(mid){frame(.32,7.6);heart(7.75,11.9);look+=27*one(9,21,2)}
+  if(outer)point(one(i===0?19.6:17.35,22.26,.82),'远处招呼',1.65);
+  if(!inner){heart(22.46,24.7);point(one(24.5,27.3,.84),'迎接',1.15)}
+  if(inner)point(one(28.5+i*.4,32.8,.87),'回应',1.57);
+  frame(34.2+i*.85,39.8+i*.43);
+  point(one(42.1+i*.36,47.32,1.1),'招呼',1.4);
+  if(!inner)point(one(48.1,52.98,1.25),'相框',mid?1.08:1.71);
+  if(i<2)point(one(54.35+i*.48,58.15,.98),'隔空击掌',1.62);
+  if(i>2)point(one(59+(i-3)*.56,63,.98),'隔空击掌',1.62);
+  if(inner){let h=one(63.66,67.85,1.15);turn-=side*h*24;lean-=side*h*11;weight-=side*h*.75}
+  else frame(63.62,67.86);
+  turn+=side*one(69+.54*(4-i),74.6,.8)*26;
+  frame(74.85+(4-i)*.94,81.2+(4-i)*.25);
+  point(one(83.25,87.55,1.1),'呼唤',1.38);
+  if(mid)frame(90,94.6);
+  else point(one(90.7,96.8,1.1),'合影',outer?.9:1.71,.55,outer?1.22:0);
+  if(!mid){look+=38*one(97+i*.35,105.9,1.5);point(one(102,107.35,1.47),'向中间邀请',1.13,-.63)}
+  if(mid)heart(96,100.8);else heart(108.6,113.56);
+  if(i===0||mid)point(one(114.1,116.45,.72),'接话',.96);
+  if(i<2)point(one(117.7,120.97,1),'左侧应答',.97);
+  if(i>2)point(one(122.4,125.9,1),'右侧应答',.97);
+  if(mid){turn+=one(127,131.6,1.04)*34;point(one(127.45,131.5,1.1),'问伙伴',1.12)}
+  if(i===4)heart(128.4,131.47);
+  heart(131.55,133.2);point(one(133,137.55,1.23),'翻掌',1.2);
+  point(one(141.2,145.65,1.5),'走出相片',1);
+  if(mid)frame(147.5,153.2);
+  if(mid)heart(158.35,164.9);
+  else point(one(158.35+i*.21,165.16,1.3),'最后的合影',outer?1.13:1.74,.65,outer?1.22:0);
+ }
+ if(show===0){
+  const reverse=H(47.4,48.2,97.4,98);
+  if(reverse>.5)flip=i===3||i===4;
+  if(i===3&&s>126&&s<131.5)flip=true;
+ }
+ if(show===2&&((s>22.4&&s<27.5&&outer)||(s>54&&s<58.35&&i===0)||(s>58.5&&s<63.1&&i===4)||(s>101&&s<108&&!mid)))flip=!flip;
+ if(show===1&&mid&&s>=112.5&&s<117)flip=true;
+ const drift=motion?Math.sign(motion.X-motion.route[0])*Math.min(1,Math.abs(motion.X-motion.route[0]))*one(motion.a,motion.b,.45):0;
+ angle=angle*(1-R(164,169))+turn+drift*28;
+ if(active)angle=Math.min(26,Math.max(-26,angle));
+ let head=Math.max(-48,Math.min(48,angle+look));
+ if(s>=88.8&&s<94.4)head-=one(88.8,94.4,.96)*14;
+ if(snap>.1)hand='无声捻指';if(fold>.1)hand='举手取景';if(reach>.1)hand='手放心口';
+ if(!foot)foot=walking?next.count+' 步移位':knee>.56?'低位屈膝':Math.abs(weight)>.5?'侧移重心':'站定';
+ let action=off?'侧台候场':s>=170?'谢幕':aName|| (walking?'行进':sit>.9?'坐听':active?'演唱':'接气');
+ return {i,x,y,angle,head,weight,arm,mic,step,walking,active,off,action,route,bow,breath,s,sit,lean,tap,knee,flip,tilt,fold,snap,reach,hand,foot,next,drift};
+}
+
+const singing=[
+ [[22.4,47.4],[74.7,88.6],[116.85,121.1],[131.5,154.95]],
+ [[33.6,47.4],[53.4,58.15],[63.2,67.95],[71.35,88.6],[131.5,154.95]],
+ [[12.45,47.4],[74.7,88.6],[126.7,154.95]],
+ [[33.6,47.4],[58.45,63],[68.2,88.6],[131.5,154.95]],
+ [[22.4,47.4],[74.7,88.6],[121.45,126.4],[131.5,154.95]]
+];
+const first=(s)=>s<4.1?2:s<11.25?5:s<47.5?2:s<53.35?5:s<58.45?1:s<63.15?3:s<68.2?1:s<74.7?3:s<88.7?1:s<113.8?5:s<121.35?0:s<126.65?4:s<155?2:s<160.65?5:2;
+
+// 方向按观众所见。侧向角为正时，脸转向画面右边。
+function pose(i,s,m=mode){
+ const H=(...a)=>hold(s,...a),R=(a,b)=>ramp(s,a,b);
+ let x,y,angle=0,head=0,weight=0,arm=0,mic=0,step=0,walking=false,active=false,off=false,action='',route=null;
+ let bow=H(170,171.65,172.5,173.95);
+ if(i===5){
+  const part=saxParts.find(p=>s>=p[1]&&s<p[5]);
+  x=m?-5.45:-3.84;y=m?2.32:3.78;
+  if(!m){
+   const progress=R(85.25,88.05);
+   y-=1.64*progress;
+   angle=19-15*progress;head=angle;
+   if(s>=82.5&&s<89){route=[x,3.78,x,2.14];walking=s>=85.25&&s<88.05;step=progress*4}
+  }
+  if(part){
+   let [label,a,b,c,d,e]=part;
+   mic=H(b-.14,c-.08,d,d+.53);
+   active=s>=c&&s<d;
+   if(m){
+    let progress=H(a,b,d+.45,e);
+    x+=1.12*progress;
+    angle=12+51*(1-progress)*(s<d?1:-1);head=angle;walking=s<b||s>d+.45;step=progress*2;
+    route=s<d?[-5.45,y,-4.33,y]:[-4.33,y,-5.45,y];
+   }
+   if(active)action=label+' · 吹奏';
+   else if(s<d)action=walking?'进场':'吸气起奏';
+   else action=walking?'退场':'收音落号';
+   weight=active?.18*H(c,c+1,Math.max(d-1,c+1),d):0;
+  }else action=walking?'移至独奏点':'持号听唱';
+  if(m&&!part){off=true;action=s>=161.98?'侧台留候':'侧台候场';bow=0}
+  if(!m&&s>=160.65)action=s<170?'持稳号身':'扶号浅鞠躬';
+ }else return singer(i,s);
+ return {i,x,y,angle,head,weight,arm,mic,step,walking,active,off,action,route,bow,breath:0,s};
+}
+function saxText(s,m=mode){
+ if(!m&&s>=82.55&&s<88.7)return '听到第二遍「凉爽」前后，约 01:25.25 起沿左路向前四小步，01:28.05 站稳，再吸气入口。';
+ if(s>=94.5&&s<101)return ['换岸时保持吹奏角度，横移的脚步从号音下穿过，不额外加重音。','把短句交给 S2、S4，等他们各回一个动作再展开长句。','四人还在定格，号音延续，不要随离队的人转身。'][show];
+ if(s>=101&&s<113.8)return ['独奏高点随五人展臂打开，末句稍收，让 S1 听清落点。','S3 上前时保留你的乐句重音。最后两位坐者起身，把末音送给 S1。','S3 重回中线前保持连奏感，等五人重新聚齐，再把尾句交给 S1。'][show];
+ if(s>=113.8&&s<115.85)return '01:55.85 左右收音。'+(m?'先放低号口，再沿原路出门，约 01:57.12 退净。':'左前原位落号，视线交给 S1。');
+ if(s>=115.85&&s<117.12)return m?'号音已收，沿原线退到左门内，01:57.12 前退净。':'留在左前点，落号听 S1。';
+ if(s>=160.62&&s<161.98)return m?'尾句已收。双手托号退到左门内，02:41.98 前退净。随后的余响和谢幕都留给五位歌手。':'号口落低，双手托稳。留在前线等 S3 示意，不提前鞠躬。';
+ const p=saxParts.find(p=>s>=p[1]-1.5&&s<p[5]);
+ if(p){
+  const [name,a,b,c,d,e,note]=p;
+  return (m?'观众左门。'+stamp(a)+' 起步，'+stamp(b)+' 站稳，'+stamp(c)+' 起奏。'+stamp(d)+' 收音，'+stamp(e)+' 退净。':'在'+(a<85?'左后点':'左前点')+'，'+stamp(c)+' 起奏，'+stamp(d)+' 收音。'+(d<85?'留在原位，托稳号身。':'留在前线。'))+(m?note:note.split('。')[0]+'。');
+ }
+ if(s>=161.98)return m?'尾句后留在侧台。台上五人谢幕，萨克斯不为鞠躬再次上场。':'左手扶稳乐器，右手护住号身，随 S3 浅鞠躬。起身后由观众左侧先退。';
+
+ const next=saxParts.find(v=>v[1]>s);
+ return m?'侧台候场，台面只留五人。'+(next?'下一次「'+next[0]+'」在 '+stamp(next[1])+' 迈出，提前在门内站好。':'等待尾句余响落定。'):s<85?'左后方持号，重心安稳。听领唱的句尾，双手托号，不跟拍晃号。':'独奏后原地留在左前，视线回前场。尾奏直接在此起音。';
+}
+const grad=(id,a,b,h=false)=>'<linearGradient id="'+id+'" x2="'+(h?1:0)+'" y2="'+(h?0:1)+'"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
+const defs='<defs>'+grad('wall','#102830','#325054')+grad('floor','#836348','#d4aa76')+grad('wood','#69472f','#b38350',true)+grad('shirt','#fffdf4','#c5d7d7',true)+grad('denim','#385571','#182f47',true)+grad('brass','#c58633','#ffe396',true)+grad('back','#112e35','#24494e')+'<clipPath id="opening"><rect x="58" width="884" height="430"/></clipPath></defs>';
+const line=(a,b,c,d,color,w=1,extra='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${w}" ${extra}/>`;
+const txt=(x,y,v,size=16,color='#fff',anchor='middle',extra='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" ${extra}>${v}</text>`;
+function hall(){
+ let g='<rect width="1000" height="476" fill="url(#wall)"/>';
+ for(let k=0;k<15;k++){
+ let x=80+k*56;
+ g+=`<rect x="${x}" y="0" width="54" height="278" fill="${k%2?'#ffffff05':'#00000009'}"/>`+line(x,0,x,279,'#0a252989',2)+line(x+2,0,x+2,279,'#ffffff1c');
+ for(let j=0;j<5;j++)g+=line(x+j*10+7,0,x+j*10+7,278,'#00000011',2)
+ }
+ g+='<path d="M60 278 H940 L1000 410 V476H0V410Z" fill="url(#floor)"/>';
+ for(let k=-15;k<=15;k++)g+=line(500+k*30,278,500+k*49,452,'#49291542',1);
+ for(let k=0;k<10;k++){let y=278+k*10+k*k*.96;g+=line(0,y,1000,y,'#49291535')+line(0,y+1,1000,y+1,'#fff0c729')}
+ for(let j of [0,1]){
+ g+=`<g transform="translate(${j*1000} 0) scale(${j?-1:1} 1)"><path d="M0 0H82V278L0 414Z" fill="#102229"/>`;
+ for(let k=0;k<6;k++)g+=`<path d="M${k*13} 0h11v${396-k*21}l-11 17Z" fill="url(#wood)" opacity="${.82-k*.05}"/>`;
+ g+='</g>';
+ }
+ return g+'<path d="M0 436 Q500 474 1000 436 V476H0Z" fill="#173139"/><path d="M0 436 Q500 474 1000 436" fill="none" stroke="#f2cb8f" stroke-width="3"/>';
+}
+const background=hall();
+function figure(p){
+ let {i,mic,angle,weight,head,step,walking,bow,breath,arm,s}=p;
+ const sax=i===5,k=angle/45,f=head/45,b=bow*(sax?.55:1),lift=walking?Math.sin(step*Math.PI)*(i===3||i===4?-1:1):0;
+ const {sit=0,knee=0,tap=0,lean=0,snap=0,reach=0,fold=0,tilt=0,drift=0}=p;
+ const dx=weight*11+lift*3+tap*4,dy=-Math.abs(lift)*3-1.7*breath+sit*42+knee*13;
+ const high=Math.min(1,Math.max(0,arm-1)/.75);
+ const skin=['#deac89','#eabd9a','#efc3a1','#dca481','#ecc09a','#dfad86'][i],hair=['#232328','#372927','#22222a','#34261f','#302622','#252326'][i];
+ const limb=(a,c,e,w,color)=>`<path d="M${a.join(' ')} Q${c.join(' ')} ${e.join(' ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+ let g='';
+ for(let side of [-1,1]){
+ const stride=Math.sin(step*Math.PI)*drift*17;
+ const foot=-Math.max(0,-side*lift)*12+sit*4-Math.max(0,side*tap)*3;
+ const ank=side*(13+sit*6+knee*9)+stride*side+Math.max(0,side*tap)*side*26;
+ const hip=side*9+dx,kx=(ank+hip)/2+sit*side*11+side*knee*9+lift*7,ky=-54+sit*3+knee*6;
+ g+=`<path d="M${ank-7} ${foot-9}q6 -2 13 0l${side*3+2} 6q1 4 -4 4h-11q-5 0 -3 -4Z" fill="#24262b"/>`;
+ g+=line(kx,ky,ank,foot-9,'url(#denim)',15,'stroke-linecap="round"')+line(hip,-96+dy,kx,ky,'url(#denim)',19,'stroke-linecap="round"')+line(kx-5,ky,ank-5,foot-11,'#668398',1);
+ }
+ g+=`<g transform="translate(${dx} ${dy}) translate(0 -96) rotate(${lean+lift*2+sit*weight*6}) scale(${1-Math.abs(k)*.17} ${1-b*.45}) translate(0 96)">`;
+ if(i===1||i===4)g+=`<path d="M-13 -166 Q-27 -140 -17 -124 L17 -128 Q25 -146 12 -170Z" fill="${hair}"/>`;
+ g+=`<path d="M-7 -159L-8 -145L1 -135L9 -146L7 -161Z" fill="${skin}"/><path d="M-7 -147L-22 -142Q-20 -111 -18 -99Q0 -95 18 -99L22 -142L8 -147L${k*6} -138Z" fill="url(#shirt)" stroke="#adbec1" stroke-width=".6"/><path d="M-18 -99Q0 -97 18 -99V-94H-18Z" fill="#283441"/><rect x="-4" y="-99" width="8" height="5" rx="1" fill="#bdad8c"/><path d="M-8 -149L${k*6} -138L-9 -135L-14 -144M8 -149L${k*6} -138L9 -135L14 -144" fill="#fffdf2" stroke="#bcc8c7" stroke-width=".7"/>`;
+ g+=line(k*6,-138,0,-99,'#a9bcbc',.8);
+ for(let y=-132;y<-100;y+=9)g+=`<circle cx="${k*4}" cy="${y}" r=".9" fill="#779298"/>`;
+ const hy=19*b+((i===2&&s>=169.6)?3*hold(s,169.6,169.9,170.05,170.4):0);
+ g+=`<g transform="translate(${f*3} ${hy}) rotate(${tilt} 0 -156)"><ellipse cy="-166" rx="14" ry="17" fill="${hair}"/>`;
+ if(i===2)g+=`<circle cx="-6" cy="-181" r="8" fill="${hair}"/>`;
+ g+=`<ellipse cx="${f*2}" cy="-164" rx="12.7" ry="15.3" fill="${skin}"/><path d="M-13 -161 Q-16 -179 0 -182 Q17 -182 13 -160 L${7+f*5} -174Q-2 -169 -11 -168Z" fill="${hair}"/>`;
+ for(let e of [-1,1])g+=`<path d="M${f*6+e*5-1.7} -164q1.65 -1.1 3.3 0" stroke="#493a35" stroke-width="1.25" fill="none"/>`;
+ g+=`<ellipse cx="${f*6}" cy="-156" rx="2.5" ry="${p.active?2:.65}" fill="#955746"/>`;
+ if(b>0)g+=`<ellipse opacity="${b}" cy="-164" rx="14" ry="16" fill="${hair}"/>`;
+ g+='</g>';
+ if(sax){
+ g+=`<path d="M-10 -145L1 -115L10 -145" stroke="#27333a" fill="none" stroke-width="2.4"/><g transform="translate(0 ${(1-mic)*23}) rotate(${(1-mic)*-10} 0 -105)"><path d="M0 -155 Q-12 -151 -8 -137L2 -90 Q6 -77 14 -87 L20 -107" stroke="#77501e" stroke-width="10" fill="none"/><path d="M0 -155 Q-12 -151 -8 -137L2 -90 Q6 -77 14 -87L20 -107" stroke="url(#brass)" stroke-width="7" fill="none"/><path d="M13 -93L10 -110L32 -106L20 -91Z" fill="url(#brass)"/><ellipse cx="21" cy="-108" rx="12" ry="5" transform="rotate(10 21 -108)" stroke="#ffdb87" stroke-width="2" fill="#835222"/><path d="M2 -156L-6 -153" stroke="#222d31" stroke-width="4"/>`;
+ for(let j=0;j<7;j++)g+=`<circle cx="${-6+j*1.2}" cy="${-135+j*6}" r="2.3" fill="#f7e5aa" stroke="#966225" stroke-width=".7"/>`;
+ g+='</g>';
+ }
+ for(let side of [1,-1]){
+ const free=i<2?-1:1,isMic=side!==free;
+ let u=isMic?mic:arm,el=[side*(24+(sax?2:4)*u),-112-(sax?3:6)*u],hand=sax?(side>0?[-4,-127+(1-mic)*20]:[0,-107+(1-mic)*22]):[mix(side*(23+sit*6)-lift*4,f*8+side*8,u),mix(-85-sit*6,-141,u)];
+ if(!sax&&!isMic){
+ const e=Math.min(1,arm),across=(p.flip?-1:1)!==free&&p.hand!=="隔水招呼"&&p.hand!=="斜上展臂"&&p.hand!=="过肩打开"&&p.hand!=="掠水展臂"&&p.hand!=="隔空击掌";
+ el=[side*(23+(across?1:22)*e-5*high),-109-19*e-29*high];
+ hand=[side*(23+(across?-44:48)*e-(across?0:14)*high)-lift*(1-e)*8,-83-49*e-(across?0:50)*high-sit*8*(1-e)];
+ for(let [v,ex,ey,hx,hy] of [[snap,37,-113,39,-148],[fold,39,-134,21,-168],[reach,26,-111,1,-131]]){
+ el=[mix(el[0],side*ex,v),mix(el[1],ey,v)];hand=[mix(hand[0],side*hx,v),mix(hand[1],hy,v)];
+ }
+ }
+ g+=limb([side*19,-136],[side*22,-128],el,13,'#e1eae6')+limb([side*19,-136],[side*21,-128],[el[0],el[1]-2],9,'#fcfcf2')+limb(el,[(el[0]+hand[0])*.5, (el[1]+hand[1])*.5+3],hand,7.4,skin);
+ if(!sax&&isMic){
+ const ex=mix(31*side,f*8+side*2,u),ey=mix(-70,-154,u);
+ g+=line(hand[0]*1.6-ex*.6,hand[1]*1.6-ey*.6,ex,ey,'#23363c',5.3,'stroke-linecap="round"')+`<circle cx="${ex}" cy="${ey}" r="4.9" fill="#223036" stroke="#75858a" stroke-width="1"/>`;
+ }
+ if(!sax&&!isMic&&fold>.55)g+=line(hand[0],hand[1],hand[0],hand[1]-11,skin,4,'stroke-linecap="round"')+line(hand[0],hand[1],hand[0]-side*9,hand[1],skin,4,'stroke-linecap="round"');
+ g+=`<ellipse cx="${hand[0]}" cy="${hand[1]}" rx="${!isMic&&!sax?4+Math.min(arm,1)*3:4.6}" ry="${!isMic&&!sax?6-Math.min(arm,1)*2:5}" fill="${skin}"/>`;
+ }
+ return g+'</g>';
+}
+
+function front(s,m=mode){
+ const cast=ids.map((_,i)=>pose(i,s,m)).sort((a,b)=>b.y-a.y);
+ let out=background,marks='';
+ if(show===1)for(const x of [-2.65,2.65]){
+ let u=507+x*(94-3.9*1.9);
+ out+=`<g transform="translate(${u} ${426-3.9*29})"><ellipse rx="43" ry="8" fill="#3926174d"/><path d="M-22 1L-18 -51H18L22 1M-19 -18H19" stroke="#442f23" fill="none" stroke-width="5"/><rect x="-29" y="-55" rx="4" width="58" height="10" fill="#be8243"/><ellipse cy="-53" rx="29" ry="5" fill="#efbd80"/></g>`;
+ }
+ out+=txt(102,38,shows[show].name+(m?'    B  ·  乐段进退':'    A  ·  全程在台'),16,'#e4eee6','start','letter-spacing="2"');
+ out+=txt(898,38,m&&pose(5,s,m).off?'SAX  ·  侧台候场':'观众席中区',16,'#e4eee6','end');
+ for(const p of cast){
+ if(p.off)continue;
+ let {i,x,y,active}=p,px=507+x*(94-y*1.9),py=426-y*29,sc=1.19-y*.059,sel=focus===i,dim=focus!==-1&&!sel;
+ out+=`<g data-id="${i}" clip-path="url(#opening)" opacity="${dim?.42:1}"><ellipse cx="${px}" cy="${py}" rx="43" ry="8" fill="#3926174d"/><g transform="translate(${px} ${py}) scale(${sc})">${figure(p)}</g></g>`;
+ let lx=Math.min(935,Math.max(86,px)),ly=py+27,fill=sel?'#ffe2a4':active?(i===5?'#fed493':'#d8f2e9'):'#233940';
+ if(!cast.some(q=>!q.off&&q.y<y&&Math.abs(507+q.x*(94-q.y*1.9)-px)<57&&y-q.y>0.6))marks+=`<g data-id="${i}"><rect x="${lx-33}" y="${ly-17}" width="66" height="34" rx="16" fill="${fill}"/>${txt(lx,ly+7,ids[i],innerWidth<650?23:18,sel||active?'#1b393c':'#eef6f1','middle','font-weight="600"')}</g>`;
+ }
+ return out+marks;
+}
+function topPlan(s,m=mode,selected=focus){
+ const X=x=>500+80*x,Y=y=>409-59*y;
+ let g='<rect width="1000" height="476" fill="#122e35"/><rect x="100" y="55" width="800" height="354" rx="3" fill="#21464b" stroke="#809796"/>';
+ for(let i=-4;i<=4;i++)g+=line(X(i),55,X(i),409,i===0?'#80ada5':'#ffffff20',1,i===0?'stroke-dasharray="6 5"':'')+txt(X(i),41,i===0?'':i>0?'+'+i:i,16,'#c4ded7');
+ for(let i=1;i<6;i++)g+=line(100,Y(i),900,Y(i),'#ffffff25')+txt(926,Y(i)+6,i+' m',15,'#c4ded7');
+ g+=txt(500,450,'观  众  席     /     台口 0 m',17,'#e1eee9')+txt(102,450,'观众左',16,'#afc7c2','start')+txt(898,450,'观众右',16,'#afc7c2','end');
+ g+=txt(120,75,'参考台面  10 × 6 m',16,'#bbd4ce','start')+txt(500,30,fmt(s),14,'#bbd4ce');
+ if(m)g+=line(100,243,100,301,'#d9b574',4,'stroke-dasharray="4 4"')+txt(48,228,'侧门',16,'#ffe0ae');
+ let cast=ids.map((_,i)=>pose(i,s,m));
+ if(show===1)for(let a of [-2.65,2.65])g+=`<rect x="${X(a)-27}" y="${Y(3.9)-27}" width="54" height="54" rx="6" stroke="#ffc581" fill="#976f3a"/>`+txt(X(a),Y(3.9)+6,'凳',17);
+ if(show===2)g+=txt(959,132,'入口',16,'#ffde8f');
+ for(const p of cast){
+ let {i,x,y,angle,route}=p;
+ if(i<5&&selected===i&&!route)route=p.next?.route;
+ if(i===5&&selected===i&&!route)route=m?[-5.45,2.32,-4.33,2.32]:[-3.84,3.78,-3.84,2.14];
+ if(route){
+ let [a,b,c,d]=route,clr=i===5?'#ffce83':'#b2efdf';
+ g+=line(X(a),Y(b),X(c),Y(d),clr,3,'stroke-dasharray="6 5"')+`<circle cx="${X(c)}" cy="${Y(d)}" r="24" stroke="${clr}" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/><circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="${clr}"/>`;
+ }
+ }
+ for(const p of cast){
+ let {i,x,y,angle,active,off}=p,clr=i===5?'#efbf78':'#9bdccd',sel=selected===i;
+ if(off&&(s>=161.98||i<5))continue;
+ g+=`<g data-id="${i}" transform="translate(${X(x)} ${Y(y)})" opacity="${off?.55:selected<0||sel?1:.48}"><path d="M-6 23L0 37L6 23Z" transform="rotate(${-angle})" fill="${clr}"/><circle r="23" stroke="${clr}" stroke-width="2" fill="${active?clr:'#183940'}"/>${sel?'<circle r="29" fill="none" stroke="#fff" stroke-width="1.6"/>':''}${txt(0,6,ids[i],innerWidth<650?20:16,active?'#173135':clr,'middle','font-weight="600"')}</g>`;
+ }
+ return g+txt(878,75,'实心发声　尖角朝向　虚线脚程',15,'#c7ddd7','end');
+}
+function soloView(s){
+ let i=focus<0?((s>89&&s<113)?(show===0?1:show===1?(s<95?0:s<101?3:2):2):first(s)):focus,p=pose(i,s);
+ let g='<rect width="1000" height="476" fill="url(#back)"/>';
+ const facing=a=>Math.abs(a)<4?'正前':(a<0?'观众左 ':'观众右 ')+Math.round(Math.abs(a))+'°';
+ let stat=p.off?'台外':p.walking?'移步中':Math.abs(p.weight)>.2?(p.weight<0?'偏观众左':'偏观众右'):'双脚稳定';
+ if(!p.off)g+=`<ellipse cx="280" cy="425" rx="88" ry="10" fill="#051b1d88"/><g transform="translate(280 424) scale(2.03)">${figure(p)}</g>`;
+ else g+=txt(260,238,'侧 台 候 场',29,'#e2c18a')+txt(260,285,i===5?'左门预备':'右门预备',18,'#ccded7');
+ g+=line(491,67,491,415,'#ffffff35')+txt(555,101,ids[i]+'    /    '+p.action,29,'#fff2cc','start');
+ const hand=i===5?p.active?'双手持号 · 吹奏':p.off?'门内持号':p.mic>.15?'起落号':'贴身托号':p.arm>.15?'空手展开':p.mic>.8?'持麦近口':p.mic>.15?'麦在胸前':'自然垂臂';
+ const vals=[['脚下',p.off?stat:p.foot||stat],['肩线',p.off?'—':facing(p.angle)],['目光',p.off?'—':facing(p.head)],['双手',i===5?hand:p.off?'—':(p.hand==='垂腕'?hand:p.hand)]];
+ vals.forEach(([title,v],j)=>g+=txt(555,172+j*57,title,18,'#a3c6bd','start')+txt(658,172+j*57,v,21,'#fff','start'));
+ return g+txt(555,415,focus<0?'自动跟随主角 · 点编号锁定':'锁定 '+ids[i]+' · 点全员恢复跟随',16,'#abc9c2','start');
+}
+const guide=()=>`<div class="guide"><h2>${shows[show].name}</h2><p>${shows[show].motif}</p>
+<article><h3>开场 · 按观众左右</h3><p>${shows[show].start}</p><p>预置好场上的人，S3 示意放音。谢幕后由外向内依次出场。固定厅灯，白衬衫、牛仔裤、软底鞋。S1、S2 用左手持麦，其余三人用右手持麦，空手做动作。</p></article>
+<article><h3>动作要领</h3><p>${shows[show].tech}</p><p>${shows[show].practice}</p></article>
+<article><h3>呼吸与走步</h3><p>走唱时先松膝，脚掌滚动落地，重心走平。遇到向后的长路线，先侧开肩和脚尖，看清落点再走，不盲退。伸手从背部带动，肩不过度上提。舞步的重音和唱词分开练，先无声走，再哼鸣，最后带词。动作可以缩小，领唱的吸气不能省。</p></article>
+<article><h3>萨克斯 · ${mode?'B 仅演奏时上台':'A 全程在台'}</h3><p>${mode?'左门内候场，沿距台口 2.32 米短线迈到横向 −4.33 米。先站稳再吹，收音再退。无遮挡时优先选 A，若需掐住首尾音进退，在门侧预备、起音探出、收音收回。尾句退场后五人行礼。':'从左后（−3.84，3.78）起，过门原位。01:25.25 至 01:28.05 向台前走四小步，停在（−3.84，2.14），保留到谢幕。双手扶号浅鞠躬。'}</p>${saxParts.map(([label,a,b,c,d,e])=>'<p><b>'+label+'</b>　'+(mode?'进 '+stamp(a)+'　定 '+stamp(b)+'　':'')+'奏 '+stamp(c)+'–'+stamp(d)+(mode?'　退净 '+stamp(e):'')+'</p>').join('')}</article>
+<article><h3>排练条件</h3><p>按 10 × 6 米净台面、无线手持麦设计。横向从中线计，观众右为正；深度从台口向后计，单位米。点选角色查看个人移位与下一次开口。所有秒数是参考录音的排练标记，现场按谱与呼吸校准。换音轨不会改动时间表。正式演出需使用与现场声部互补的伴奏。</p></article></div>`;
+function person(i,s){
+ const p=pose(i,s);
+ if(i===5)return saxText(s);
+ const n=p.next,voice=singing[i].find(([a,b])=>s<b);
+ return (p.off?'右门候场。':'')+(n?(p.walking?'正在走':stamp(n.a)+' 起步')+'，'+n.count+' 步到（'+n.X+'，'+n.Y+'），'+stamp(n.b)+' 到位。':'已在终点。')+(voice?(s>=voice[0]?'唱至 '+stamp(voice[1]):'下次唱入 '+stamp(voice[0]))+'。':'听 S3 收尾。');
+}
+
+function details(i,s){
+ let [start,name,ly,dyn,idea,act,sing]=cues[i],idx=focus===-1?first(s):focus;
+ return `<div class="titleline"><span class="eyebrow">分镜　${String(i+1).padStart(2,'0')} / ${cues.length}</span><span class="clock">${stamp(start)} – ${stamp(endAt(i))}</span></div><h2>${name}</h2><p class="brief">${shows[show].name}　·　${shows[show].sub}</p>
+ ${focus>=0&&idx<5?'<div class="note"><h3>'+ids[idx]+'　个人提示</h3><p>'+person(idx,s)+'</p></div>':''}
+ <div class="note"><h3>台上动作　/　观众视角</h3><p>${act}</p></div><div class="note"><h3>声音与气口　·　${dyn}</h3><p>${sing}</p></div>
+ <div class="sax"><h3>SAX　/　${mode?'B 仅演奏时上台':'A 全程在台'}</h3><p>${saxText(s)}</p></div>
+ <button class="next" data-jump="${endAt(i)%END}">${i===cues.length-1?'回到开头':'下一句　'+stamp(endAt(i))+'　'+cues[i+1][1]}<span>→</span></button>`;
+}
+function rundown(){
+ return cues.map(([a,n,l],i)=>`${!i||indexAt(sections,a)!==indexAt(sections,cues[i-1][0])?'<div class="group">'+sections[indexAt(sections,a)][2]+'</div>':''}<button class="cue" data-jump="${a}"><span class="clock">${fmt(a)}</span><span>${n}<small>${l}</small></span></button>`).join('');
+}
+function printBook(){
+ const o=shows[show],pages=['<section class="page"><div class="eyebrow">让我们荡起双桨　/　舞台调度</div><h2>'+o.name+'</h2>'+guide().replace('<h2>'+o.name+'</h2>','')+'</section>'];
+ for(let j=0;j<8;j+=4){
+ pages.push('<section class="page"><h2>'+o.name+'　/　舞台分镜</h2>'+o.frames.slice(j,j+4).map(v=>'<div class="picture"><h3>'+stamp(v)+'　'+cues[at(v)][1]+'</h3><svg viewBox="0 0 1000 476">'+topPlan(v,mode,-1)+'</svg></div>').join('')+'</section>');
+ }
+ let table='<section class="page"><h2>走位表　/　'+o.name+'</h2><p>读作（横向，深度），单位米。横向正数在观众右，深度从台口起算。横线表示不换点。超出 5 米为侧台候场。</p><table><thead><tr><th>移位时间</th>'+ids.slice(0,5).map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>';
+ tracks[show].forEach((row,j)=>{
+ let prior=tracks[show][j-1];
+ table+='<tr><td>'+(j?stamp(row[0])+'–'+stamp(row[1]):'放音前')+'</td>'+[2,4,6,8,10].map(k=>'<td>'+(j&&row[k]===prior[k]&&row[k+1]===prior[k+1]?'—':row[k]+'，'+row[k+1])+'</td>').join('')+'</tr>'
+ });
+ pages.push(table+'</tbody></table><h3>重点联排</h3><p>'+o.practice+'</p></section>');
+ for(let j=0;j<cues.length;j+=6)pages.push('<section class="page"><h2>'+o.name+'　/　'+fmt(cues[j][0])+'</h2>'+cues.slice(j,j+6).map(([a,n,l,d,v,act,sing],k)=>'<article><h3>'+stamp(a)+'　'+n+'　·　'+d+'</h3><p><b>'+l+'</b>　'+act+'</p><p>声音　'+sing+'</p><p>萨克斯　'+saxText(a)+'</p></article>').join('')+'</section>');
+ $('printbook').innerHTML=pages.map((page,i)=>page.replace('<section class="page">','<section class="page"><div class="pageNo">'+(mode?'B　仅演奏时上台':'A　全程在台')+'　　 '+(i+1)+' / '+pages.length+'</div>')).join('');
+}
+
+const audio=$('music');
+const icon=d=>'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
+$('prev').innerHTML=icon('M5 5h2v14H5zM19 5L8 12l11 7Z');
+$('next').innerHTML=icon('M17 5h2v14h-2zM5 5l11 7-11 7Z');
+$('reset').innerHTML=icon('M4 4v6h6L7.5 7.5a6.5 6.5 0 1 1-1.8 6H3.4a8.7 8.7 0 1 0 2.5-7.6Z');
+$('track').innerHTML='<span>跟随</span>'+['全员',...ids].map((n,i)=>'<button data-focus="'+(i-1)+'">'+n+'</button>').join('');
+$('bands').innerHTML=sections.map(([a,n,label],i)=>'<button style="width:'+100*((sections[i+1]?.[0]??END)-a)/END+'%" data-jump="'+a+'" title="'+label+' '+fmt(a)+'">'+n+'</button>').join('');
+const bars=waveData.map((h,j)=>line((j+.5)*1000/348,20-h/2,(j+.5)*1000/348,20+h/2,'currentColor',1.95,'stroke-linecap="round"')).join('');
+$('wave').innerHTML='<defs><clipPath id="prog"><rect id="cut" width="0" height="40"/></clipPath></defs><g color="#c5d4d0">'+bars+'</g><g color="#16766d" clip-path="url(#prog)">'+bars+'</g>'+saxParts.map(([,a,b,c,d])=>line(c*1000/END,39,d*1000/END,39,'#c08c4c',2.5)).join('');
+function mark(el,yes){el.classList.toggle('on',yes);el.setAttribute('aria-pressed',yes)}
+let lastShow=-1,lastTab=-1,lastMode=-1,drawTime=-1,prevIndex=-1,lastControls='';
+function paint(force=false){
+ if(lastShow!==show){
+  $('choices').innerHTML=shows.map((o,j)=>'<button data-show="'+j+'"><span>0'+(j+1)+'</span><div><b>'+o.name+'</b><small>'+o.sub+'</small></div></button>').join('');
+  $('moments').innerHTML='<span>看动作</span>'+shows[show].spots.map(([a,n])=>'<button data-scene="'+a+'">▶　'+n+'</button>').join('');
+  lastShow=show;lastTab=-1;prevKey='';lastControls='';
+ }
+ let idx=at(t),sec=indexAt(sections,t),c=cues[idx];
+ if(force||t!==drawTime){
+ $('stage').innerHTML=defs+(view===0?front(t):view===1?topPlan(t):soloView(t));
+ $('stage').setAttribute('aria-label',c[1]+'。'+c[5]);
+ $('scrub').value=t;$('needle').style.left=(100*t/END)+'%';$('cut').setAttribute('width',t*1000/END);
+ $('time').textContent=fmt(Math.min(168,t));$('extra').textContent=t>=168?' +'+Math.floor(t-168)+'s':'';
+ drawTime=t;
+ }
+ const controls=[mode,view,focus,tab,playing,idx,sec,loop].join('/');
+ if(force||lastControls!==controls){
+ for(const [name,v] of Object.entries({show,mode,view,focus,tab}))document.querySelectorAll('[data-'+name+']').forEach(e=>mark(e,+e.dataset[name]===v));
+ $('play').innerHTML=icon(playing?'M6 4H10V20H6ZM14 4H18V20H14Z':'M6 3L21 12L6 21Z');$('play').setAttribute('aria-label',playing?'暂停':'播放');
+ mark($('loop'),loop>=0);
+ $('chapter').textContent=sections[sec][2];$('lyric').textContent=c[2];$('dynamic').textContent=c[3];
+ Array.from($('bands').children).forEach((e,i)=>mark(e,i===sec));
+ lastControls=controls;
+ }
+ if(lastMode!==mode){
+ $('saxbar').innerHTML='<div><h3>萨克斯 · 四次交接</h3><small>点选回到准备动作</small></div>'+saxParts.map(([label,a,b,c,d,e],i)=>'<button data-jump="'+(mode?a:i===2?85.25:b)+'"><b>'+String(i+1).padStart(2,'0')+'　'+label+'</b><small>'+(mode?'进 '+stamp(a)+' · 出 '+stamp(e):'奏 '+stamp(c)+' – '+stamp(d))+'</small></button>').join('');
+ }
+ $('saxbar').querySelectorAll('button').forEach((el,i)=>mark(el,t>=saxParts[i][1]&&t<saxParts[i][5]));
+ const key=[idx,mode,tab,focus,saxText(t),focus>=0?person(focus,t):''].join('|');
+ if(key!==prevKey){
+ const pane=$('pane');
+ if(tab===0){let y=pane.scrollTop;pane.innerHTML=details(idx,t);pane.scrollTop=idx===prevIndex&&lastTab===tab?y:0}
+ if(tab===1){
+ if(lastTab!==1)pane.innerHTML=rundown();
+ pane.querySelectorAll('.cue').forEach((e,i)=>{mark(e,i===idx);if(i===idx&& (lastTab!==1||idx!==prevIndex))pane.scrollTop=e.offsetTop-pane.clientHeight*.35});
+ }
+ if(tab===2&&(lastTab!==2||lastMode!==mode)){pane.innerHTML=guide();pane.scrollTop=0}
+ prevKey=key;prevIndex=idx;
+ }
+ lastMode=mode;lastTab=tab;
+}
+let anchor=0,base=0,token=0;
+function startClock(){base=t;anchor=performance.now()}
+function syncAudio(){
+ token++;const id=token;if(ready&&audio.ended&&t<audio.duration)muteClock=false;
+ startClock();
+ if(ready&&t>=audio.duration&&t<MUSIC){audio.pause();return}
+ if(playing&&!ready&&!muteClock&&t<MUSIC){
+  audio.playbackRate=rate;
+  audio.play().catch(()=>{if(token===id&&playing){muteClock=true;startClock();$('sound').textContent='音频未就绪 · 静音计时，可暂停后重试'}});
+  return
+ }
+ if(!playing||!ready||muteClock||t>=MUSIC){audio.pause();return}
+ audio.currentTime=Math.min(t,audio.duration);audio.playbackRate=rate;
+ audio.play().catch(()=>{if(token===id&&playing){muteClock=true;audio.pause();startClock();$('sound').textContent='音频无法播放 · 当前为静音计时'}});
+}
+function seek(s,keep=false){
+ t=Math.min(END,Math.max(0,s));
+ if(!keep&&loop>=0)loop=at(t);
+ syncAudio();paint(true)
+}
+function toggle(){if(!playing&&ready)muteClock=false;if(t>=END){t=0;if(loop>=0)loop=0}playing=!playing;syncAudio();paint(true)}
+function tick(){
+ if(playing){
+ if(!ready&&!muteClock&&t<MUSIC){startClock()}
+ else if(ready&&!muteClock&&t<MUSIC&&!audio.ended&&t<audio.duration){
+ t=audio.currentTime;
+ if(t>=MUSIC){audio.pause();t=MUSIC;startClock()}
+ }else if(ready&&!muteClock&&t<MUSIC&&audio.ended&&t<audio.duration){t=Math.min(MUSIC,Math.max(t,audio.duration));muteClock=true;startClock()}
+ else t=base+(performance.now()-anchor)*.001*rate;
+ if(loop>=0&&t>=endAt(loop)){seek(cues[loop][0],true)}
+ if(t>=END){playing=false;t=END;audio.pause()}
+ paint()
+ }
+ requestAnimationFrame(tick)
+}
+let localURL='';
+function loaded(){
+ if(!Number.isFinite(audio.duration)||ready)return;
+ ready=true;muteClock=false;
+ $('sound').textContent=(localURL?'自选音频':'排练参考录音')+' · '+fmt(audio.duration)+(Math.abs(audio.duration-168)>1?'　长度有差异，仍按原曲定位':'　｜　金线为萨克斯拟奏段');
+ if(playing)syncAudio();
+}
+audio.addEventListener('loadedmetadata',loaded);
+audio.addEventListener('error',()=>{ready=false;muteClock=true;startClock();$('sound').textContent='未读取音频 · 静音计时，可手动选择 MP3'});
+if(audio.readyState>=1)loaded();else if(audio.error){muteClock=true;$('sound').textContent='未读取音频 · 静音计时，可手动选择 MP3'}
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;playing=false;audio.pause();ready=false;if(localURL)URL.revokeObjectURL(localURL);localURL=URL.createObjectURL(f);audio.src=localURL;audio.load();paint(true)};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,[data-id]');if(!el)return;
+ const d=el.dataset;
+ if(d.show!=null){selectShow(+d.show)}
+ else if(d.scene!=null){view=0;tab=0;focus=-1;loop=-1;playing=true;seek(+d.scene);return}
+ else if(d.mode!=null)mode=+d.mode;
+ else if(d.view!=null)view=+d.view;
+ else if(d.focus!=null)focus=+d.focus;
+ else if(d.tab!=null)tab=+d.tab;
+ else if(d.id!=null)focus=focus===+d.id?-1:+d.id;
+ else if(d.jump!=null){seek(+d.jump);return}
+ else return;
+ paint(true);
+});
+$('play').onclick=toggle;
+$('prev').onclick=()=>seek(cues[Math.max(0,at(t)-1)][0]);
+$('next').onclick=()=>seek(endAt(at(t))%END);
+$('reset').onclick=()=>{loop=-1;playing=false;seek(0)};
+$('leadIn').onclick=()=>{let i=at(t);playing=true;seek(Math.max(0,cues[i][0]-3),true)};
+$('loop').onclick=()=>{loop=loop<0?at(t):-1;paint(true)};
+$('scrub').oninput=e=>seek(+e.target.value);
+$('rate').onchange=e=>{rate=+e.target.value;audio.playbackRate=rate;startClock()};
+$('print').onclick=()=>{if(playing)toggle();printBook();window.print()};
+window.addEventListener('beforeprint',printBook);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||/INPUT|SELECT/.test(e.target.tagName))return;
+ let action={ArrowLeft:'prev',ArrowRight:'next',KeyL:'loop',Space:'play'}[e.code];
+ if(e.code==='KeyV'){view=(view+1)%3;paint(true)}
+ if(action){e.preventDefault();$(action).click()}
+});
+window.addEventListener('resize',()=>paint(true));paint(true);requestAnimationFrame(tick);
+</script></body></html>
