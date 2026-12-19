@@ -58,6 +58,7 @@ export interface InstallTab {
   command: LocalText
   /** `shell` 按命令行显示 `$`；`prompt` 按自然语言提示词换行显示，不加提示符。 */
   kind?: 'shell' | 'prompt'
+  previewLines?: number
   /** 当前安装方式下方的说明，随语言切换。 */
   hint?: L10n
 }

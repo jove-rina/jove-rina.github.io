@@ -1,3 +1,4 @@
+import { renderSkills } from './render-skills'
 import { dictScript, Loc } from './loc'
 import type { CommandEntry } from './command-index'
 import {
@@ -31,7 +32,7 @@ ${renderProjectNav(loc, page.name)}
 <main id="main" class="page-main">
 ${renderDetailHero(loc, page)}
 ${renderInspectSection(loc, page)}
-${sections}
+${page.slug === 'rinova-skills' ? renderSkills(loc, page) : sections}
 ${renderProjectSwitch(loc, neighbours)}
 ${renderFooter(loc, { repo: page.footer?.repo || page.repo, license: page.footer?.license })}
 </main>

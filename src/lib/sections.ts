@@ -233,16 +233,24 @@ function shellPanelLines(loc: Loc, key: string, command: LocalText): string {
   }).join('')
 }
 
-function promptPanelLines(loc: Loc, key: string, command: LocalText): string {
-  if (typeof command === 'string') {
-    return textLines(command)
-      .map((line) => `<span class="install-prompt-line">${esc(line)}</span>`)
-      .join('')
+function promptPanelLines(loc: Loc, key: string, command: LocalText, previewLines?: number): string {
+  if (typeof command === 'string' && !previewLines) {
+    return textLines(command).map((line) => `<span class="install-prompt-line">${esc(line)}</span>`).join('')
   }
-  const zh = textLines(command.zh)
-  const en = textLines(command.en)
-  const count = Math.max(zh.length, en.length)
-  return Array.from({ length: count }, (_, i) => loc.span(`${key}.${i}`, { zh: zh[i] ?? '', en: en[i] ?? '' }, 'install-prompt-line')).join('')
+  const zh = textLines(typeof command === 'string' ? command : command.zh)
+  const en = textLines(typeof command === 'string' ? command : command.en)
+  const lines = Array.from({ length: Math.max(zh.length, en.length) }, (_, i) =>
+    loc.span(`${key}.${i}`, { zh: zh[i] ?? '', en: en[i] ?? '' }, 'install-prompt-line'),
+  )
+  if (!previewLines || lines.length <= previewLines) return lines.join('')
+  return `${lines.slice(0, previewLines).join('')}
+    <details class="prompt-more">
+      <summary>
+        ${loc.span(key + '.expand', { zh: '展开全文', en: 'Show full prompt' }, 'prompt-expand')}
+        ${loc.span(key + '.collapse', { zh: '收起全文', en: 'Show less' }, 'prompt-collapse')}
+      </summary>
+      ${lines.slice(previewLines).join('')}
+    </details>`
 }
 
 function shellLines(code: string): string {
@@ -264,7 +272,8 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
   const body = active
     ? tabs.map((tab, i) => renderInstallPanel(loc, tab, i)).join('')
     : install.blocks.map((block, i) => renderInstallBlock(block, loc, i)).join('')
-  const tabsHtml = tabs.length
+  const preview = tabs.length === 1 && active?.previewLines
+  const tabsHtml = tabs.length && !preview
     ? `<div class="install-tabs" role="tablist" data-install-tabs>
         <span class="tab-thumb" aria-hidden="true"></span>
         ${tabs
@@ -274,13 +283,13 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
           )
           .join('')}
       </div>`
-    : `<span class="install-mark">${esc(install.mark || installMark(install))}</span>`
+    : `<span class="install-mark">${esc(installMark(install))}</span>`
   return `<div class="vb-cmd-pane" id="install" data-install>
     <div class="vb-pane-bar">
       ${tabsHtml}
       <button class="copy-btn" type="button" data-copy data-state="idle"${active ? ' data-copy-panel' : ''}${copyText ? ` data-copy-text="${attr(copyText)}"` : ''}>
         ${solarisMini()}
-        <span class="copy-label">${COPY['install.copy'].zh}</span>
+        <span class="copy-label">${COPY['install.copy'].zh}</span>${preview ? loc.span('install.full', { zh: '复制全文', en: 'Copy full prompt' }, 'copy-full') : ''}
       </button>
     </div>
     <div class="vb-cmd-body install-body" data-install-body>${body}</div>
@@ -290,7 +299,7 @@ export function renderInstall(loc: Loc, install: ProjectPage['hero']['install'])
 function renderInstallPanel(loc: Loc, tab: InstallTab, index: number): string {
   const kind = tab.kind ?? 'shell'
   const key = `install.tab${index}.cmd`
-  const code = kind === 'prompt' ? promptPanelLines(loc, key, tab.command) : shellPanelLines(loc, key, tab.command)
+  const code = kind === 'prompt' ? promptPanelLines(loc, key, tab.command, tab.previewLines) : shellPanelLines(loc, key, tab.command)
   const hint = tab.hint ? loc.el('p', `install.tab${index}.hint`, tab.hint, 'install-hint') : ''
   return `<div class="install-panel" data-install-panel="${index}"${index === 0 ? '' : ' hidden'}>${code}${hint}</div>`
 }
@@ -365,7 +374,7 @@ export function renderDetailHero(loc: Loc, page: ProjectPage): string {
   const secondaryHtml = secondary
     ? `<a class="pill-btn amber" href="${esc(secondary.href)}" target="_blank" rel="noopener" ${loc.attr('hero.secondary', secondary.label)}>${secondary.label.zh}</a>`
     : ''
-  return `<header class="detail-hero">
+  return `<header class="detail-hero"${page.slug === 'rinova-skills' ? ' id="collection"' : ''}>
   <div class="hero-backdrop" aria-hidden="true">
     <div class="css-nebula-glow"></div>
     <svg class="orbital-arcs" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none">
@@ -392,7 +401,7 @@ export function renderDetailHero(loc: Loc, page: ProjectPage): string {
         ${secondaryHtml}
       </div>
     </div>
-    <div class="vb-strip">
+    <div class="vb-strip"${page.slug === 'rinova-skills' ? ' id="start"' : ''}>
       ${renderInstall(loc, page.hero.install)}
       <div class="vb-meta-pane">
         <dl class="vb-meta-grid">

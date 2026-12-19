@@ -1046,3 +1046,48 @@ html[lang='zh-CN'] .protocol-quote {
   from { transform: translateY(-10px); }
   to { transform: translateY(10px); }
 }
+
+.prompt-more {
+  summary { color: var(--brand-amber); cursor: pointer; width: fit-content; padding-block: 6px; }
+  &[open] .prompt-expand, &:not([open]) .prompt-collapse { display: none; }
+}
+
+.copy-btn[data-state='idle']:has(.copy-full) .copy-label,
+.copy-btn:not([data-state='idle']) .copy-full { display: none; }
+
+.skills-guide {
+  overflow-wrap: anywhere;
+  small, b {
+    color: var(--brand-amber);
+    font: 500 14px/1.6 var(--font-mono);
+  }
+  h2, h3 { margin: 14px 0; line-height: 1.25; text-wrap: balance; }
+  h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 26px; }
+  h3 { font-size: 21px; }
+  p, blockquote { max-width: 78ch; margin: 14px 0; color: var(--text-secondary); line-height: 1.8; }
+  a, summary { color: var(--brand-amber); font-size: 14px; }
+  section { padding-block: 54px; border-bottom: 1px solid var(--border-hairline); }
+  .sg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .sg-grid > div, .vb-cmd-pane, details {
+    border: 1px solid var(--border-hairline);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    padding: clamp(16px, 3vw, 30px);
+  }
+  .sg-grid > div > :last-child { margin-bottom: 0; }
+  .sg-grid > div:nth-child(2) b { color: #5eead4; }
+  blockquote { border-left: 2px solid var(--brand-amber); padding-left: 16px; color: var(--text-primary); }
+  .vb-cmd-pane { padding: 0; overflow: hidden; margin: 22px 0; }
+  .vb-pane-bar { height: 50px; font-size: 14px; }
+  .vb-cmd-body, .install-prompt-line { white-space: normal; font-family: inherit; font-size: 14px; line-height: 1.8; }
+  .vb-cmd-body { padding: 22px; }
+  .copy-btn { min-height: 32px; font-size: 13px; }
+  details { margin-top: 24px; padding: 18px; }
+  summary { cursor: pointer; }
+  pre { white-space: pre-wrap; font-size: 13px; }
+  @media (max-width: 760px) {
+    .sg-grid { grid-template-columns: 1fr; }
+    section { padding-block: 34px; }
+    .vb-cmd-body { padding: 14px; }
+  }
+}

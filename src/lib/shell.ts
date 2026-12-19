@@ -280,6 +280,8 @@ function installPanelText(body: HTMLElement | null | undefined): string {
 
 function initCopy(): void {
   const timers = new WeakMap<HTMLElement, number>()
+  const hasPromptPreview = !!document.querySelector('.prompt-more')
+  let languageRevision = 0
   const paint = (button: HTMLElement, state: 'idle' | 'loading' | 'copied' | 'error') => {
     button.dataset.state = state === 'copied' ? 'success' : state
     button.classList.toggle('is-error', state === 'error')
@@ -291,8 +293,11 @@ function initCopy(): void {
     if (state === 'copied' || state === 'error') announce(text)
   }
   document.addEventListener('jove-lang', () => {
+    languageRevision++
     document.querySelectorAll<HTMLElement>('[data-copy]:not([data-install-tab])').forEach((button) => {
-      if (button.dataset.state === 'idle') paint(button, 'idle')
+      if (!hasPromptPreview && button.dataset.state !== 'idle') return
+      if (hasPromptPreview) window.clearTimeout(timers.get(button))
+      paint(button, 'idle')
     })
   })
   document.querySelectorAll<HTMLElement>('[data-copy]:not([data-install-tab])').forEach((button) => paint(button, 'idle'))
@@ -304,19 +309,21 @@ function initCopy(): void {
     const localized = getLang() === 'zh' ? button.dataset.copyZh : button.dataset.copyEn
     const text = button.dataset.copyText || installPanelText(body) || localized || body?.innerText.replaceAll('$', '').trim() || ''
     if (!text) return
+    const revision = languageRevision
+    if (hasPromptPreview) window.clearTimeout(timers.get(button))
     paint(button, 'loading')
     const started = performance.now()
     const ok = await writeClipboard(text)
     const remain = 480 - (performance.now() - started)
     if (remain > 0) await new Promise((resolve) => window.setTimeout(resolve, remain))
+    if (hasPromptPreview && revision !== languageRevision) return
     if (!ok) {
       selectCommand(button)
       paint(button, 'error')
       return
     }
     paint(button, 'copied')
-    const previous = timers.get(button)
-    if (previous) window.clearTimeout(previous)
+    window.clearTimeout(timers.get(button))
     timers.set(
       button,
       window.setTimeout(() => paint(button, 'idle'), 1800),
