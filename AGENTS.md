@@ -1,9 +1,13 @@
-<!-- collab:generated 3.0.1 sha=ff629902ce3f BEGIN：本块由 collab 生成。要改规则，请改下方「协作配置」后让 AI 用 collab 重新生成，不要手改本块。collab：https://github.com/jove-rina/rinova-skills -->
+<!-- collab:generated 3.4.0 sha=d01a87a74a09 BEGIN：本块由 collab 生成。要改规则，请让 AI 用 collab 重新生成，不要手改本块。collab：https://github.com/rinova-studio/rinova-skills -->
 # AGENTS.md
 
-Jove Rina 品牌站：纯静态多页品牌站，推送到 main 后由 GitHub Actions 发布到 GitHub Pages。技术栈：Vite 8 + TypeScript + Less，无前端框架，lucide 图标构建期内联 SVG；pnpm 12.3.4，Node >=22.12。
+Rinova Studio 品牌站：纯静态多页品牌站，推送到 main 后由 GitHub Actions 发布到 GitHub Pages。技术栈：Vite 8 + TypeScript + Less，无前端框架，lucide 图标构建期内联 SVG；pnpm 12.3.4，Node >=22.12。
 
 与用户沟通使用简体中文；文档和日志使用简体中文，代码标识保留原文。
+
+## 需要用户决策时
+
+仅在已有规则要求用户决策时提问，不额外要求确认。有选项时优先提供原生可点选项。若不可用，列出相同的编号选项，用户可只回复数字。仅在有合理依据时标明推荐项并简述理由。允许自由补充，开放问题可直接用文字回答。推荐和默认值均不代表授权。未获明确答复时停在决策点，不自行切换角色或继续推进。
 
 ## 开工前
 
@@ -13,7 +17,8 @@ Jove Rina 品牌站：纯静态多页品牌站，推送到 main 后由 GitHub Ac
 
 完整流程如下。
 
-1. **确认角色**：本项目的角色是产品、设计、开发、测试，链路为 产品 → 设计 → 开发 → 测试。用户没指明角色时按任务推断：写需求 → 产品；出视觉稿 → 设计；改代码、写单测 → 开发；执行测试、写 E2E、出报告 → 测试；推断不了就问。
+1. **确认角色**：本项目的角色是产品、设计、开发、测试，链路为 产品 → 设计 → 开发 → 测试。用户没指明角色时按任务推断：写需求 → 产品；界面或交互设计 → 设计；改代码、写单测 → 开发；执行测试、写 E2E、出报告 → 测试；推断不了就问。
+   本次任务可临时启用、跳过或增加角色，先确认职责、权限、交付物与交接顺序。见[工作流程](docs/agents/工作流程.md)。仅本次生效，不改项目默认规则。
 2. **确认位置**：项目文档都在 `docs/`。
 3. **读现状**：读对应层级的 `README.md`、`milestones/README.md` 和当前里程碑的 `README.md`；不存在就跳过。
 4. **取身份和时间**：执行 `git config user.name`、`git branch --show-current` 和 `TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M'`，用于日志和报告；时间不要估计。
@@ -55,65 +60,8 @@ Jove Rina 品牌站：纯静态多页品牌站，推送到 main 后由 GitHub Ac
 - [ ] 已核对提交范围，或说明未提交原因。没有 push。
 <!-- collab:generated END -->
 
-<!-- collab:config BEGIN config_sha=1c115b99dda2 source_sha=fef9560dde6f：协作配置，collab 据此生成上方规则。 -->
-## 协作配置
-
-改下面的值后，让 AI 用 collab 重新生成。留空表示「无」。重新生成时本块按模板重写，自己的说明请写进「项目补充」。
-
-```yaml
-version: 3.0.1
-
-# coding_rules 填路径
-project.name: Jove Rina 品牌站
-project.summary: 纯静态多页品牌站，推送到 main 后由 GitHub Actions 发布到 GitHub Pages
-project.stack: Vite 8 + TypeScript + Less，无前端框架，lucide 图标构建期内联 SVG；pnpm 12.3.4，Node >=22.12
-project.coding_rules:
-
-# lang.filename 仅限 zh-CN：zh / en
-lang.comm: 简体中文
-lang.doc: zh-CN
-lang.filename: zh
-
-# roles: product / design / develop / test；relay: ask 暂停 / auto 接力
-roles: [product, design, develop, test]
-relay: ask
-
-# scope: project / module / both；module_map: 目录 | 类型 | UI yes/no
-doc.scope: project
-doc.root: docs/
-doc.module_dir: __docs__
-doc.module_map:
-milestones: true
-
-# kind: none / unit / e2e / unit+e2e；dev_self_check 允许开发自检单测
-test.kind: none
-test.dev_self_check: true
-test.unit_location:
-test.unit_cmd:
-test.unit_full_cmd:
-test.e2e_location:
-test.e2e_tool:
-test.e2e_cmd:
-test.exclude:
-
-check.lint:
-check.type: pnpm typecheck
-check.build: pnpm build
-
-# granularity: step / merge；commit: auto / manual
-log.granularity: merge
-log.timezone: Asia/Shanghai
-git.commit: auto
-git.ai_attribution: true
-git.convention: "Conventional Commits：type(scope): 中文说明，例如 feat(hero): 用 WebGL 星云替换首屏视频"
-
-# comments: none / jsdoc / 路径；shims: CLAUDE.md / GEMINI.md；vendor 填目录
-comments: none
-agents_dir: docs/agents/
-shims:
-vendor:
-```
-<!-- collab:config END -->
+<!-- collab:state BEGIN config_sha=e5cc035dfa0e source_sha=b738c195ac49 -->
+<!-- collab:state END -->
 
 ## 项目补充
 
