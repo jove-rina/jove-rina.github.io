@@ -342,7 +342,7 @@ ${projects}
 ${updates}
 ${focus}
 ${about}
-${renderFooter(loc, { repo: 'https://github.com/jove-rina' })}
+${renderFooter(loc, { repo: 'https://github.com/rinova-studio' })}
 </main>
 </div>
 ${renderCommandDock(loc, commands)}

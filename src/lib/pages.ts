@@ -29,12 +29,20 @@ export const projectSlugs = projects.map((project) => project.slug)
 
 export function resolvePage(relativePath: string): {
   title: string
+  titleEn: string
+  descriptionEn: string
   description: string
   markup: string | null
 } | null {
   if (relativePath === 'index.html') {
     const { markup } = renderHome(home, commands)
-    return { title: 'Jove Rina — Open Source Atelier', description: home.sub.zh, markup }
+    return {
+      title: home.brand + ' — 开源工坊',
+      titleEn: home.brand + ' — Open Source Atelier',
+      description: home.about.desc.zh,
+      descriptionEn: home.about.desc.en,
+      markup,
+    }
   }
 
   const match = /^projects\/([^/]+)\/index\.html$/.exec(relativePath)
@@ -47,5 +55,11 @@ export function resolvePage(relativePath: string): {
     return { name: item.name, href: `/projects/${item.slug}/` }
   }
   const { markup } = renderProject(project, { prev: at(index - 1), next: at(index + 1) }, commands)
-  return { title: project.title, description: project.description.zh, markup }
+  return {
+    title: project.title + ' | ' + home.brand,
+    titleEn: project.name + ' | ' + home.brand,
+    description: project.description.zh,
+    descriptionEn: project.description.en,
+    markup,
+  }
 }

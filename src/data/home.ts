@@ -4,7 +4,7 @@ export const home: HomeData = {
   badge: { zh: '开源工坊 · 始于 2025', en: 'Open Source Atelier · Est. 2025' },
   title1: { zh: '微光入夜', en: 'A glimmer enters the night.' },
   titleAccent: { zh: '字句生星。', en: 'Stars are born of words.' },
-  brand: 'Jove Rina',
+  brand: 'Rinova Studio',
   sub: {
     zh: '因好奇而起，在开源中生长。',
     en: 'Born of curiosity, growing in the open.',
@@ -15,7 +15,7 @@ export const home: HomeData = {
   },
   ctas: [
     { label: { zh: '探索项目', en: 'Explore Projects' }, href: '#projects', kind: 'primary' },
-    { label: { zh: 'GitHub 组织', en: 'GitHub Org' }, href: 'https://github.com/jove-rina', kind: 'secondary' },
+    { label: { zh: 'GitHub 组织', en: 'GitHub Org' }, href: 'https://github.com/rinova-studio', kind: 'secondary' },
   ],
   stats: [
     { num: '08', label: { zh: '开源项目', en: 'Open Source Projects' }, sub: { zh: '全部可克隆', en: 'Ready to clone' }, highlight: true },
@@ -28,10 +28,10 @@ export const home: HomeData = {
     count: '04',
     note: { zh: '全部开源 · 多种开放许可 · 持续交付', en: 'All open source · Multiple open licenses · Shipping continuously' },
     items: [
-      { name: 'Rinova Skills', meta: 'collab v3.0.1', href: '/projects/rinova-skills/', tone: 'orange' },
+      { name: 'Rinova Skills', meta: 'collab v3.4.0', href: '/projects/rinova-skills/', tone: 'orange' },
       { name: 'Rinova Devtools', meta: 'v1.0.1', href: '/projects/rinova-devtools/', tone: 'cyan' },
       { name: 'Rinova Playground', meta: 'npm 0.8.2', href: '/projects/rinova-playground/', tone: 'pink' },
-      { name: 'Void', meta: 'v0.4.0', href: '/projects/rinova-void/', tone: 'green' },
+      { name: 'Void', meta: 'Release v0.3.4', href: '/projects/rinova-void/', tone: 'green' },
     ],
   },
   marquee: ['Vue 3', 'Vite 8', 'Tauri 2', 'TypeScript', 'Less', 'Shadow DOM', 'MCP', 'shiki', 'Motion', 'Hermes Skills'],
@@ -92,10 +92,10 @@ export const home: HomeData = {
             icon: 'blocks',
             name: 'Rinova Skills',
             desc: {
-              zh: '面向 AI 编程代理的 Agent Skills 集合：把角色、文档与里程碑写进 AGENTS.md。',
-              en: 'A collection of Agent Skills for AI coding agents — roles, docs and milestones carried by AGENTS.md.',
+              zh: '面向 AI 编程代理的 Agent Skills 集合：用自然语言定义角色、权限和交接规则。',
+              en: 'A collection of Agent Skills for AI coding agents — define roles, permissions and handoffs in plain language.',
             },
-            meta: ['collab v3.0.1', 'MIT', '1 SKILL'],
+            meta: ['collab v3.4.0', 'MIT', '1 SKILL'],
             kicker: 'RINOVA TOOLCHAIN · NEW',
             tier: 'banner',
             map: {
@@ -114,7 +114,7 @@ export const home: HomeData = {
         id: 'skills',
         title: { zh: 'Jove Hermes Skills', en: 'Jove Hermes Skills' },
         count: { zh: '2 个技能', en: '2 skills' },
-        href: 'https://github.com/jove-rina/jove-hermes-skills',
+        href: 'https://github.com/rinova-studio/jove-hermes-skills',
         items: [
           {
             slug: 'hermes-windows-migration',
@@ -189,12 +189,21 @@ export const home: HomeData = {
     items: [
       {
         date: '2026-12',
-        project: 'Rinova Skills',
-        href: '/projects/rinova-skills/',
+        project: 'Collab v3.4.0',
+        href: '/projects/rinova-skills/#skill',
         new: true,
         text: {
-          zh: '首次进入站点：Agent Skills 集合，collab v3.0.1 已可用。',
-          en: 'Now on the site: an Agent Skills collection with collab v3.0.1 ready to install.',
+          zh: '设计可直接接收需求，按风险澄清关键取舍。团队可分别确认设计方向和最终交付。',
+          en: 'Designers can start from a direct request, clarify high-impact decisions and separate direction selection from final approval.',
+        },
+      },
+      {
+        date: '2026-12',
+        project: 'Rinova Skills',
+        href: '/projects/rinova-skills/',
+        text: {
+          zh: 'Rinova Skills 首次收录时，首个技能 Collab 的版本为 3.0.1。',
+          en: 'Rinova Skills joined the site with its first skill, Collab v3.0.1.',
         },
       },
       {
@@ -267,10 +276,10 @@ export const home: HomeData = {
   },
   about: {
     label: { zh: '关于', en: 'ABOUT' },
-    title: { zh: 'Jove Rina', en: 'Jove Rina' },
+    title: { zh: 'Rinova Studio', en: 'Rinova Studio' },
     desc: {
-      zh: '专注于高质量开源工具 —— 从 AI 技能、IDE 插件到前端框架与桌面应用。',
-      en: 'Building quality open-source tools — from AI skills and IDE plugins to front-end frameworks and desktop apps.',
+      zh: '我们专注于高质量开源工具 —— 从 AI 技能、IDE 插件到前端框架与桌面应用。',
+      en: 'We build quality open-source tools — from AI skills and IDE plugins to front-end frameworks and desktop apps.',
     },
     cards: [
       {
@@ -299,7 +308,7 @@ export const home: HomeData = {
     desc: { zh: '对项目有想法、建议或合作意向？欢迎联系', en: 'Ideas, suggestions or collaboration? Reach out.' },
     links: [
       { icon: 'mail', text: { zh: 'jove.rina@outlook.com', en: 'jove.rina@outlook.com' }, href: 'mailto:jove.rina@outlook.com' },
-      { icon: 'git-branch', text: { zh: 'GitHub · jove-rina', en: 'GitHub · jove-rina' }, href: 'https://github.com/jove-rina' },
+      { icon: 'git-branch', text: { zh: 'GitHub · rinova-studio', en: 'GitHub · rinova-studio' }, href: 'https://github.com/rinova-studio' },
     ],
   },
 }

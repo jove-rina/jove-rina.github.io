@@ -27,7 +27,7 @@
     </clipPath>
   </defs>
 
-  <!-- Canvas Backdrop matching Jove Rina Atelier bg-well -->
+  <!-- Canvas Backdrop matching Rinova Studio Atelier bg-well -->
   <rect width="640" height="162" rx="8" fill="url(#bgGrad)"/>
   <rect width="640" height="162" rx="8" fill="url(#grid20)"/>
   <rect width="640" height="162" rx="8" fill="url(#amberGlow)"/>

@@ -8,7 +8,7 @@ export const page: ProjectPage = {
     zh: '一行接入任意 Web 应用：环境配置、网络重放、存储、日志与快捷操作，内置中英双语、⌘K 命令面板和 5 套主题，UI 运行在 Shadow DOM。',
     en: 'A framework-agnostic debugging panel: config, request replay, storage, logs and actions — with built-in i18n, a ⌘K command palette and five themes, isolated in Shadow DOM.',
   },
-  repo: 'https://github.com/jove-rina/rinova-devtools',
+  repo: 'https://github.com/rinova-studio/rinova-devtools',
   hero: {
     icon: 'panel-left',
     title: 'Rinova Devtools',

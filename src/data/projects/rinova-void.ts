@@ -8,7 +8,7 @@ export const page: ProjectPage = {
     zh: '轻量桌面工具箱：Clash 订阅服务、屏幕取色器、图片编辑器，托盘常驻，macOS 与 Windows。',
     en: 'A lightweight desktop toolbox: Clash subscription service, screen color picker and image editor — tray-first, macOS and Windows.',
   },
-  repo: 'https://github.com/jove-rina/rinova-void',
+  repo: 'https://github.com/rinova-studio/rinova-void',
   hero: {
     icon: 'app-window',
     title: 'Void',
@@ -17,24 +17,24 @@ export const page: ProjectPage = {
       en: 'A Tauri 2 + Vue 3 desktop toolbox — lives in the tray, appears when needed, stays out of the way.',
     },
     badges: [
-      { icon: 'package', text: 'v0.4.0' },
+      { icon: 'package', text: 'Source v0.4.0' },
       { icon: 'cpu', text: 'Tauri 2', tone: 'green' },
       { icon: 'monitor', text: 'macOS', tone: 'cyan' },
       { icon: 'monitor', text: 'Windows', tone: 'pink' },
     ],
     facts: {
-      version: 'v0.4.0',
+      version: 'Release v0.3.4',
       platform: 'macOS · Windows',
       stack: 'Tauri 2 · Vue 3',
       license: { zh: '未声明', en: 'Not declared' },
     },
     secondary: {
       label: { zh: 'Releases ↗', en: 'Releases ↗' },
-      href: 'https://github.com/jove-rina/rinova-void/releases',
+      href: 'https://github.com/rinova-studio/rinova-void/releases',
     },
     install: {
       title: { zh: '安装', en: 'Install' },
-      copy: 'https://github.com/jove-rina/rinova-void/releases',
+      copy: 'https://github.com/rinova-studio/rinova-void/releases',
       blocks: [
         {
           kind: 'comment',
@@ -45,7 +45,7 @@ export const page: ProjectPage = {
           parts: [
             {
               text: { zh: 'GitHub Releases ↗', en: 'GitHub Releases ↗' },
-              href: 'https://github.com/jove-rina/rinova-void/releases',
+              href: 'https://github.com/rinova-studio/rinova-void/releases',
               cls: 'link',
             },
             { text: { zh: '（当前为 v0.3.4；v0.4.0 见仓库）', en: ' (currently v0.3.4; v0.4.0 lives in the repo)' } },
@@ -59,7 +59,7 @@ export const page: ProjectPage = {
           parts: [
             {
               text: { zh: '需要 Rust 工具链与 Tauri CLI ↗', en: 'Requires the Rust toolchain and Tauri CLI ↗' },
-              href: 'https://github.com/jove-rina/rinova-void#from-source-development--local-build',
+              href: 'https://github.com/rinova-studio/rinova-void#from-source-development--local-build',
               cls: 'link',
             },
           ],

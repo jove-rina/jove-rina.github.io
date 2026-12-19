@@ -8,6 +8,12 @@ export function getLang(): Lang {
 }
 
 function writeLangText(dict: Dict, lang: Lang): void {
+  document.head.querySelectorAll<HTMLElement>('[data-meta-zh]').forEach((el) => {
+    const value = lang === 'zh' ? el.dataset.metaZh : el.dataset.metaEn
+    if (!value) return
+    if (el instanceof HTMLMetaElement) el.content = value
+    else el.textContent = value
+  })
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n
     if (!key) return

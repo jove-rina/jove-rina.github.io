@@ -38,6 +38,6 @@ export function introCelestial(): string {
     <div class="intro-layer intro-inner"><svg viewBox="0 0 32 32" fill="none"><path d="M16 8.5 A7.5 7.5 0 1 1 8.5 16" stroke="#F4F4F6" stroke-width="1.75" stroke-linecap="round"/><circle cx="9.6" cy="11.2" r="1.7" fill="#E8A855"/></svg></div>
     <div class="intro-layer intro-core"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="3.4" fill="#E8A855"/></svg></div>
   </div>
-  <div class="intro-wordmark">JOVE RINA ATELIER</div>
+  <div class="intro-wordmark">RINOVA STUDIO</div>
 </div>`
 }

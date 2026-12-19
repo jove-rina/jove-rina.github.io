@@ -8,7 +8,7 @@ export const page: ProjectPage = {
     zh: '放一个 .vue 就是场景：侧栏、源码、输入/输出、API 契约表与 AI 可读的 manifest。',
     en: 'Drop a .vue file and it becomes a scene — sidebar, source, I/O, API contracts and an AI-readable manifest.',
   },
-  repo: 'https://github.com/jove-rina/rinova-playground',
+  repo: 'https://github.com/rinova-studio/rinova-playground',
   hero: {
     icon: 'blocks',
     title: 'Rinova Playground',
@@ -63,7 +63,7 @@ export const page: ProjectPage = {
           parts: [
             {
               text: { zh: '仓库与文档 ↗', en: 'Repository & docs ↗' },
-              href: 'https://github.com/jove-rina/rinova-playground',
+              href: 'https://github.com/rinova-studio/rinova-playground',
               cls: 'link',
             },
           ],

@@ -9,7 +9,7 @@ export const page: ProjectPage = {
     zh: '将 Hermes Agent 数据从 C 盘迁移到自定义目录：零删除、增量复制、自动环境变量。',
     en: 'Migrate Hermes Agent data from C: drive to any custom directory — zero deletion, incremental copy, auto env-var setup.',
   },
-  repo: 'https://github.com/jove-rina/jove-hermes-skills',
+  repo: 'https://github.com/rinova-studio/jove-hermes-skills',
   hero: {
     icon: 'hard-drive',
     title: 'Windows Migration',
@@ -29,13 +29,13 @@ export const page: ProjectPage = {
       license: 'CC0 1.0',
     },
     install: {
-      copy: 'hermes skills tap add jove-rina/jove-hermes-skills\nhermes skills install jove-rina/jove-hermes-skills/hermes-windows-migration\n/skill hermes-windows-migration',
+      copy: 'hermes skills tap add rinova-studio/jove-hermes-skills\nhermes skills install rinova-studio/jove-hermes-skills/hermes-windows-migration\n/skill hermes-windows-migration',
       blocks: [
         { kind: 'comment', text: { zh: '安装技能源', en: 'Add the skills tap' } },
-        { kind: 'code', text: 'hermes skills tap add jove-rina/jove-hermes-skills' },
+        { kind: 'code', text: 'hermes skills tap add rinova-studio/jove-hermes-skills' },
         { kind: 'gap' },
         { kind: 'comment', text: { zh: '安装迁移技能', en: 'Install the migration skill' } },
-        { kind: 'code', text: 'hermes skills install jove-rina/jove-hermes-skills/hermes-windows-migration' },
+        { kind: 'code', text: 'hermes skills install rinova-studio/jove-hermes-skills/hermes-windows-migration' },
         { kind: 'gap' },
         { kind: 'comment', text: { zh: '加载并执行', en: 'Load & run' } },
         { kind: 'code', text: '/skill hermes-windows-migration', cls: 'cmd' },

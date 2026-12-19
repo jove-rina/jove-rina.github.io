@@ -8,7 +8,7 @@ const SWAP_MS = 340
 const EXIT_MS = 420
 const KEY = 'jr_transition_target'
 const AT = 'jr_transition_at'
-const HOME = 'Jove Rina'
+const HOME = 'Rinova Studio'
 
 let busy = false
 let committing = false

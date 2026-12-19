@@ -1,9 +1,9 @@
 import type { ProjectPage } from '../../lib/types'
 
 const PROMPT_ZH = [
-  '只为当前项目安装 Collab，并配置它的协作协议。',
-  '从 https://github.com/jove-rina/rinova-skills 获取最新的稳定版 collab/vX.Y.Z 标签。',
-  '只把 skills/collab 安装到当前 AI 工具能识别的项目技能目录，并阅读 SKILL.md。',
+  '为当前项目配置 Collab 协作协议。',
+  '从 https://github.com/rinova-studio/rinova-skills 获取最新的稳定版 collab/vX.Y.Z 标签。',
+  '从临时目录使用 skills/collab，阅读 SKILL.md，保留个人安装。',
   '如果项目里已有 Collab，先检查版本和本地修改，再决定是否替换。',
   '查看项目结构、现有规则和测试命令，推荐合适的预设；对话和文档使用简体中文。',
   '把角色、测试、提交方式以及如何处理已有 AGENTS.md 等我需要确认的关键选择一次性问我。',
@@ -12,9 +12,9 @@ const PROMPT_ZH = [
 ].join('\n')
 
 const PROMPT_EN = [
-  'Install Collab for this project only and set up its collaboration protocol.',
-  'Get the latest stable collab/vX.Y.Z tag from https://github.com/jove-rina/rinova-skills.',
-  'Install only skills/collab into the project skills directory recognized by this AI tool and read SKILL.md.',
+  'Set up the Collab protocol for this project.',
+  'Get the latest stable collab/vX.Y.Z tag from https://github.com/rinova-studio/rinova-skills.',
+  'Use skills/collab from a temporary directory. Read SKILL.md and preserve personal installations.',
   'If Collab already exists, check its version and local edits before replacing anything.',
   'Inspect the project structure, existing rules and test commands. Recommend a preset and use English for chat and docs.',
   'Ask me to confirm key choices together, including roles, testing, commit mode and how to handle any existing AGENTS.md.',
@@ -34,29 +34,29 @@ export const page: ProjectPage = {
     zh: '面向 Claude Code、Codex、Cursor 等 AI 编程代理的 Agent Skills 集合：用 AGENTS.md 承载角色、文档与里程碑，让 AI 按同一套规则工作。',
     en: 'A collection of Agent Skills for Claude Code, Codex, Cursor and other AI coding agents — roles, docs and milestones carried by AGENTS.md, so AI works by the same rules.',
   },
-  repo: 'https://github.com/jove-rina/rinova-skills',
+  repo: 'https://github.com/rinova-studio/rinova-skills',
   hero: {
     icon: 'blocks',
     title: 'Rinova Skills',
     sub: {
-      zh: '面向 AI 编程代理的 Agent Skills 集合：先装 collab，把角色、文档、里程碑和提交规则写进项目。',
+      zh: '面向 AI 编程代理的 Agent Skills 集合：用 Collab，把角色、文档、里程碑和提交规则写进项目。',
       en: 'A collection of Agent Skills for AI coding agents: start with collab to put roles, docs, milestones and commit rules into your project.',
     },
     badges: [
-      { icon: 'package', text: 'collab v3.0.1' },
+      { icon: 'package', text: 'collab v3.4.0' },
       { icon: 'layers', text: 'Agent Skills', tone: 'green' },
       { icon: 'bot', text: 'Claude Code · Codex · Cursor', tone: 'cyan' },
       { icon: 'shield-check', text: 'MIT', tone: 'pink' },
     ],
     facts: {
-      version: 'collab v3.0.1',
+      version: 'collab v3.4.0',
       platform: 'Claude Code · Codex · Cursor',
       stack: 'Agent Skills',
       license: 'MIT',
     },
     secondary: {
       label: { zh: 'Releases ↗', en: 'Releases ↗' },
-      href: 'https://github.com/jove-rina/rinova-skills/releases',
+      href: 'https://github.com/rinova-studio/rinova-skills/releases',
     },
     install: {
       title: { zh: '安装', en: 'Install' },
@@ -67,8 +67,8 @@ export const page: ProjectPage = {
           kind: 'prompt',
           command: PROMPT,
           hint: {
-            zh: '粘贴到能编辑文件、运行命令的 AI 助手里。共享安装时，把第一行的「只为当前项目安装」换成「安装到当前工具的全局技能目录」。',
-            en: 'Paste this into an AI assistant that can edit files and run commands. For a shared install, replace “for this project only” on the first line with “in this tool’s global skills directory”.',
+            zh: '粘贴到可编辑文件并运行命令的 AI 助手。默认不保留项目副本，团队共享时才安装到 .agents/skills/collab/。',
+            en: 'Use an assistant with file and shell access. Keep a copy in .agents/skills/collab/ only for team use.',
           },
         },
         {
@@ -139,25 +139,25 @@ export const page: ProjectPage = {
         zh: 'collab 不是模板文件，而是一段会提问、会生成、会自检的协作流程。',
         en: 'collab is not a template pack — it is a collaboration flow that asks, generates and checks itself.',
       },
-      aside: '1 SKILL · COLLAB V3.0.1',
+      aside: '1 SKILL · COLLAB V3.4.0',
       skill: {
         name: 'collab',
-        version: 'v3.0.1',
+        version: 'v3.4.0',
         license: 'MIT',
         desc: {
-          zh: '把「角色 × 文档 × 里程碑」协作协议装进项目：先问清角色（产品 / 设计 / 开发 / 测试）、文档范围、测试、日志与语言，再由脚本生成精简的 AGENTS.md 和协议文档，让任何 AI 按同一套规则工作。',
-          en: 'collab installs a generic “roles × docs × milestones” collaboration protocol into a project: it asks about roles (PM / Designer / Developer / Tester), doc scope, testing, logging and language, then a bundled script renders a trimmed AGENTS.md and protocol docs that any AI can follow.',
+          zh: '用自然语言配置自定义角色、权限、交接和混合技术栈的模块规则。配置保存在 .collab/settings.json，由脚本生成 AGENTS.md 和中英文模板对应的协议文档。',
+          en: 'Describe custom roles, permissions, handoffs and module rules for mixed stacks. Collab saves settings in .collab/settings.json and generates AGENTS.md and guides in Chinese or English.',
         },
         meta: ['Python 3.8+', { zh: '中英双语', en: 'Chinese & English' }, 'solo · dev-test · team'],
         note: {
-          zh: '技能卡按 SKILL.md 入口组织；后续技能沿用同一结构，不把页面写死为 collab。',
-          en: 'Each skill is organized around its SKILL.md entry point; later skills reuse this card without hard-coding the page to collab.',
+          zh: '3.4.0 支持从直接需求或产品交接开始设计。简单改动可直接推进，关键取舍先澄清。选定方向后再核对交付条件，要求人工审核时自动接力会等待批准。',
+          en: 'In 3.4.0, design can start from a request or a product handoff. Simple edits can proceed immediately. Clarify consequential choices, then verify delivery criteria separately. Automatic handoffs pause for required human review.',
         },
         flowLabel: { zh: '运行方式', en: 'HOW IT RUNS' },
         flow: [
           {
             title: { zh: '安装', en: 'Install' },
-            desc: { zh: '把 skills/collab 放进工具识别的技能目录。', en: 'Put skills/collab into the skills directory your tool recognizes.' },
+            desc: { zh: '在临时目录中阅读 skills/collab/SKILL.md。', en: 'Read skills/collab/SKILL.md in a temporary directory.' },
           },
           {
             title: { zh: '确认', en: 'Confirm' },
@@ -181,7 +181,7 @@ export const page: ProjectPage = {
       type: 'presets',
       id: 'presets',
       label: { zh: '预设', en: 'PRESETS' },
-      title: { zh: '三种预设，按协作方式选', en: 'Three presets, one per way of working' },
+      title: { zh: '三种常用协作预设', en: 'Three common collaboration presets' },
       desc: {
         zh: '预设决定角色怎么分、什么时候交接。先选最接近团队现状的一种，之后还能改。',
         en: 'A preset decides how roles are split and when work changes hands. Start with the one closest to how you work today; you can change it later.',
@@ -228,28 +228,28 @@ export const page: ProjectPage = {
       label: { zh: '升级', en: 'UPGRADE' },
       title: { zh: '升级与维护', en: 'Upgrade and maintain' },
       desc: {
-        zh: '先预览，再指定标签。升级只改技能与协议文件，不替你提交。',
-        en: 'Preview first, then pin a tag. Upgrading only touches skill and protocol files — it never commits for you.',
+        zh: '以下示例仅升级项目协议。完整迁移请改用 --documents full --document-backups keep 保留备份。',
+        en: 'This example upgrades only the project protocol. For a full migration with backups, use --documents full --document-backups keep instead.',
       },
       aside: 'PREVIEW → APPLY',
       boxes: [
         {
           title: { zh: '预览版本与文件变化', en: 'Preview version and file changes' },
           tag: 'STEP 01',
-          code: ['SKILL=".agents/skills/collab"', 'python3 "$SKILL/scripts/update.py" --project .'].join('\n'),
+          code: ['SKILL=".agents/skills/collab"', 'python3 "$SKILL/scripts/update.py" --project . --project-only --tag collab/v3.4.0 --documents protocol'].join('\n'),
         },
         {
           title: { zh: '应用指定标签', en: 'Apply a pinned tag' },
           tag: 'STEP 02',
           code: [
-            'TAG="collab/vX.Y.Z"',
-            'python3 "$SKILL/scripts/update.py" --project . --tag "$TAG" --apply',
+            'SKILL=".agents/skills/collab"',
+            'python3 "$SKILL/scripts/update.py" --project . --project-only --tag collab/v3.4.0 --documents protocol --apply',
           ].join('\n'),
         },
       ],
       note: {
-        zh: '全局安装时把 SKILL 改为 "$HOME/.agents/skills/collab"。升级前确认标签与本地修改，避免覆盖项目自己的规则。',
-        en: 'For a global install, change SKILL to "$HOME/.agents/skills/collab". Confirm the tag and local edits before upgrading so project-specific rules are not overwritten.',
+        zh: '从项目根目录运行，按实际安装位置设置 SKILL。先用 --help 确认脚本支持这些参数，再核对预览。',
+        en: 'Run at the project root. Set SKILL to your installation path, verify option support with --help and review the preview before applying.',
       },
     },
     {

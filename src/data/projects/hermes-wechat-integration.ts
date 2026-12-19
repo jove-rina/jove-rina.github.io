@@ -9,7 +9,7 @@ export const page: ProjectPage = {
     zh: '将 Hermes Agent 连接到个人微信：官方 iLink Bot API、QR 登录、双层门控授权、多 Profile 隔离。',
     en: 'Connect Hermes Agent to personal WeChat — official iLink Bot API, QR login, two-gate authorization, multi-profile isolation.',
   },
-  repo: 'https://github.com/jove-rina/jove-hermes-skills',
+  repo: 'https://github.com/rinova-studio/jove-hermes-skills',
   hero: {
     icon: 'messages-square',
     title: 'WeChat Integration',
@@ -29,13 +29,13 @@ export const page: ProjectPage = {
       license: 'CC0 1.0',
     },
     install: {
-      copy: 'hermes skills tap add jove-rina/jove-hermes-skills\nhermes skills install jove-rina/jove-hermes-skills/hermes-wechat-integration\n/skill hermes-wechat-integration',
+      copy: 'hermes skills tap add rinova-studio/jove-hermes-skills\nhermes skills install rinova-studio/jove-hermes-skills/hermes-wechat-integration\n/skill hermes-wechat-integration',
       blocks: [
         { kind: 'comment', text: { zh: '添加技能源', en: 'Add the skills tap' } },
-        { kind: 'code', text: 'hermes skills tap add jove-rina/jove-hermes-skills' },
+        { kind: 'code', text: 'hermes skills tap add rinova-studio/jove-hermes-skills' },
         { kind: 'gap' },
         { kind: 'comment', text: { zh: '安装微信集成技能', en: 'Install the WeChat skill' } },
-        { kind: 'code', text: 'hermes skills install jove-rina/jove-hermes-skills/hermes-wechat-integration' },
+        { kind: 'code', text: 'hermes skills install rinova-studio/jove-hermes-skills/hermes-wechat-integration' },
         { kind: 'gap' },
         { kind: 'comment', text: { zh: '在对话中加载', en: 'Load in chat' } },
         { kind: 'code', text: '/skill hermes-wechat-integration', cls: 'cmd' },

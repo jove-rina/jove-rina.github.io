@@ -396,7 +396,6 @@ body[data-page='project'] .wrap {
 
 #about .section-aside {
   max-width: none;
-  white-space: nowrap;
 }
 
 .filters {
@@ -622,7 +621,6 @@ body[data-page='project'] .wrap {
   .footer { padding-bottom: 96px; }
   .footer-inner,
   .section-head { flex-direction: column; align-items: flex-start; }
-  #about .section-aside { white-space: normal; }
   .filters { justify-content: flex-start; }
   .hero-cta .btn-primary,
   .hero-cta .btn-secondary { width: 100%; height: 48px; }
@@ -631,4 +629,19 @@ body[data-page='project'] .wrap {
 @media (max-width: 640px) {
   .nav-sep,
   .nav-project { display: none; }
+}
+
+.nav-word { white-space: nowrap; }
+
+@media (max-width: 880px) {
+  .nav-inner .cmd-trigger { display: none; }
+}
+
+@media (max-width: 767px) {
+  body .nav-inner,
+  body[data-page='project'] .nav-inner {
+    width: calc(100% - 32px);
+    gap: 8px;
+  }
+  .nav-inner .nav-brand { gap: 6px; font-size: 15px; }
 }

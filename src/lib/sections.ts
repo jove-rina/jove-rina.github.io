@@ -92,7 +92,7 @@ export function renderHomeNav(loc: Loc): string {
   return `<nav class="nav" id="nav">
   <div class="nav-progress" aria-hidden="true"></div>
   <div class="nav-inner">
-    <a href="/" class="nav-brand">${solarisNav()}<span class="nav-word">Jove Rina</span></a>
+    <a href="/" class="nav-brand">${solarisNav()}<span class="nav-word">Rinova Studio</span></a>
     <div class="nav-links">
       <a href="#projects" ${loc.attr('nav.projects', COPY['nav.projects'])}>${COPY['nav.projects'].zh}</a>
       <a href="#updates" ${loc.attr('nav.updates', COPY['nav.updates'])}>${COPY['nav.updates'].zh}</a>
@@ -104,7 +104,7 @@ export function renderHomeNav(loc: Loc): string {
         ${loc.span('cmd.jump', COPY['cmd.jump'])}
       </button>
       ${langToggle()}
-      <a class="nav-chip" href="https://github.com/jove-rina" target="_blank" rel="noopener">${githubIcon('ico ico-xs')}<span>GitHub</span></a>
+      <a class="nav-chip" href="https://github.com/rinova-studio" target="_blank" rel="noopener">${githubIcon('ico ico-xs')}<span>GitHub</span></a>
     </div>
   </div>
 </nav>`
@@ -114,13 +114,13 @@ export function renderProjectNav(loc: Loc, name: string): string {
   return `<nav class="nav" id="nav">
   <div class="nav-progress" aria-hidden="true"></div>
   <div class="nav-inner">
-    <a href="/" class="nav-brand" data-transition-title="Jove Rina">${solarisNav()}<span class="nav-word">Jove Rina</span><span class="nav-sep">/</span><span class="nav-project">${esc(name)}</span></a>
+    <a href="/" class="nav-brand" data-transition-title="Rinova Studio">${solarisNav()}<span class="nav-word">Rinova Studio</span><span class="nav-sep">/</span><span class="nav-project">${esc(name)}</span></a>
     <div class="nav-tools">
       <button type="button" class="nav-chip cmd-trigger" data-cmd-open aria-haspopup="dialog" aria-expanded="false" aria-controls="cmdDialog">
         ${loc.span('cmd.jump', COPY['cmd.jump'])}
       </button>
       ${langToggle()}
-      <a class="nav-chip" href="/" data-transition-title="Jove Rina">${icon('arrow-left', 'ico ico-xs')} ${loc.span('nav.back', COPY['nav.back'])}</a>
+      <a class="nav-chip" href="/" data-transition-title="Rinova Studio">${icon('arrow-left', 'ico ico-xs')} ${loc.span('nav.back', COPY['nav.back'])}</a>
     </div>
   </div>
 </nav>`
@@ -144,7 +144,7 @@ export function renderFooter(loc: Loc, opts: { repo: string; license?: LocalText
   const repoLabel = opts.repo.replace('https://github.com/', '')
   return `<footer class="footer">
   <div class="footer-inner wrap">
-    <a class="footer-brand" href="/" data-transition-title="Jove Rina">${solaris(20)}<span>Jove Rina</span></a>
+    <a class="footer-brand" href="/" data-transition-title="Rinova Studio">${solaris(20)}<span>Rinova Studio</span></a>
     <p class="footer-meta">
       <span ${loc.attr('footer.made', COPY['footer.made'])}>${COPY['footer.made'].zh}</span>
       ${opts.license ? renderLocal(loc, 'footer.license', opts.license) : ''}

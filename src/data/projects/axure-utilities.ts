@@ -8,7 +8,7 @@ export const page: ProjectPage = {
     zh: 'Chrome / Edge 扩展：从蓝湖 Axure 原型框选提取内容，组装为结构化 Markdown 文档。',
     en: 'Chrome / Edge extension that turns Lanhu Axure prototypes into structured Markdown documents.',
   },
-  repo: 'https://github.com/jove-rina/lanhu-axure-extractor-ext',
+  repo: 'https://github.com/rinova-studio/lanhu-axure-extractor-ext',
   hero: {
     icon: 'puzzle',
     title: 'Axure Utilities',
@@ -30,10 +30,10 @@ export const page: ProjectPage = {
     },
     secondary: {
       label: { zh: 'Releases ↗', en: 'Releases ↗' },
-      href: 'https://github.com/jove-rina/lanhu-axure-extractor-ext/releases/tag/v2.0.0',
+      href: 'https://github.com/rinova-studio/lanhu-axure-extractor-ext/releases/tag/v2.0.0',
     },
     install: {
-      copy: 'https://github.com/jove-rina/lanhu-axure-extractor-ext/releases/tag/v2.0.0',
+      copy: 'https://github.com/rinova-studio/lanhu-axure-extractor-ext/releases/tag/v2.0.0',
       blocks: [
         { kind: 'comment', text: { zh: '从 GitHub Releases 下载预编译包', en: 'Download the prebuilt package from GitHub Releases' } },
         {
@@ -42,7 +42,7 @@ export const page: ProjectPage = {
             { text: { zh: '前往 ', en: 'Open ' } },
             {
               text: { zh: 'GitHub Releases v2.0.0', en: 'GitHub Releases v2.0.0' },
-              href: 'https://github.com/jove-rina/lanhu-axure-extractor-ext/releases/tag/v2.0.0',
+              href: 'https://github.com/rinova-studio/lanhu-axure-extractor-ext/releases/tag/v2.0.0',
               cls: 'link',
             },
             {

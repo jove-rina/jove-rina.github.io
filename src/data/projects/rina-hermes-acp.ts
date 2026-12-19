@@ -8,7 +8,7 @@ export const page: ProjectPage = {
     zh: '在 VS Code / Cursor 侧边栏中直接与 Hermes Agent 对话 —— 无需切换终端。',
     en: 'Chat with Hermes Agent directly inside VS Code / Cursor — no terminal switching required.',
   },
-  repo: 'https://github.com/jove-rina/rina-hermes-acp',
+  repo: 'https://github.com/rinova-studio/rina-hermes-acp',
   hero: {
     icon: 'panel-right',
     title: 'Rina Hermes ACP',

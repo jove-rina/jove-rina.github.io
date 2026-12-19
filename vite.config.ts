@@ -57,7 +57,13 @@ function pagePlugin(): Plugin {
         const relative = ctx.filename.replace(ROOT + '/', '')
         const page = resolvePage(relative)
         if (!page) return html
+        const titleAttrs = `data-meta-zh="${esc(page.title)}" data-meta-en="${esc(page.titleEn)}"`
+        const descAttrs = `data-meta-zh="${esc(page.description)}" data-meta-en="${esc(page.descriptionEn)}"`
         return html
+          .replace('<title>', `<meta property="og:site_name" content="Rinova Studio" />\n<title ${titleAttrs}>`)
+          .replace('property="og:title"', `property="og:title" ${titleAttrs}`)
+          .replace('property="og:description"', `property="og:description" ${descAttrs}`)
+          .replace('name="description"', `name="description" ${descAttrs}`)
           .replaceAll('<!--TITLE-->', esc(page.title))
           .replaceAll('<!--DESC-->', esc(page.description))
           .replace('<!--APP-->', page.markup ?? '')
